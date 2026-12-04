@@ -199,6 +199,21 @@ select.dec.Manter{color:var(--ok)}select.dec.Pausar{color:var(--bad)}select.dec.
 .c8{grid-column:span 8}@media (max-width:1180px){.c8{grid-column:span 12}}
 .tdc{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:8px}.tdc li{display:grid;grid-template-columns:24px 1fr auto;gap:10px;align-items:center;font-size:13px}.tdc b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .c3 .mix{flex-wrap:wrap;justify-content:center}.c3 .mix ul{min-width:0}
+.mwrap{display:grid;grid-template-columns:280px 1fr;gap:24px;align-items:start}
+.mstage{position:relative;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#14181c;box-shadow:var(--shadow)}
+.msc{position:absolute;inset:0;opacity:0;transition:opacity .45s}.msc.on{opacity:1}
+.mkb{position:absolute;inset:0;transform:scale(calc(1 + var(--p,0)*.14));transform-origin:50% 55%}.mkb img{width:100%;height:100%;object-fit:cover}
+.mshade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,0) 35%,rgba(0,0,0,0) 55%,rgba(0,0,0,.7))}
+.mtxt{position:absolute;left:14px;right:14px;bottom:70px;color:#fff;font-weight:700;font-size:17px;line-height:1.25;text-shadow:0 2px 10px rgba(0,0,0,.6);opacity:0;transform:translateY(14px);transition:opacity .5s .15s,transform .5s .15s}.msc.on .mtxt{opacity:1;transform:none}
+.mcam{position:absolute;left:14px;top:34px;right:14px;color:rgba(255,255,255,.85);font-size:10.5px}
+.mbars{position:absolute;top:10px;left:10px;right:10px;display:flex;gap:4px;z-index:3}.mbars i{height:4px;background:rgba(255,255,255,.35);border-radius:3px;overflow:hidden;cursor:pointer}.mbars u{display:block;height:100%;width:0;background:#fff}
+.mlogo{position:absolute;left:12px;top:20px;z-index:3;color:#fff;font-size:10px;background:rgba(0,0,0,.35);padding:2px 8px;border-radius:99px}
+.mend{position:absolute;inset:0;background:linear-gradient(160deg,#1d5b66,#14181c);display:grid;place-content:center;text-align:center;gap:8px;padding:24px;color:#fff;opacity:0;transition:opacity .5s;z-index:2}.mend b{font-size:19px;line-height:1.3}.mend small{color:rgba(255,255,255,.7)}.mstage.fin .mend{opacity:1}
+.mbig{position:absolute;inset:0;margin:auto;width:70px;height:70px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:#1b2024;display:grid;place-items:center;z-index:4;transition:opacity .2s}.mstage.playing .mbig{opacity:0;pointer-events:none}
+.mside{display:grid;gap:14px;align-content:start}.mnow b{font-size:22px;display:block}.mnow span{color:var(--mut);font-size:13px}
+@media (max-width:860px){.mwrap{grid-template-columns:1fr}.mstage{max-width:300px;margin:0 auto}}
+@media (prefers-reduced-motion:reduce){.mkb{transform:none!important}.msc,.mtxt{transition:none}}
+.mside .seg{justify-self:start}.mcam{top:48px}
 
 </style>
 </head>
@@ -1147,7 +1162,7 @@ function fichaVideo(t){
   const det=`<div class="scenedet"><div class="sfr art">${frameSvg(t.base||t.id,i)}<span class="stime">${a}–${b} s</span></div><div class="sinfo"><div class="shd"><small class="eyebrow">Cena ${i+1} de ${t.story.length} · ${papel(t,i)}</small>${cbtn(promptScene(t,i),'Copiar prompt da cena')}</div>
    <dl class="dl2"><dt>Início / fim</dt><dd>${a} s → ${b} s (${b-a} s)</dd><dt>Imagem</dt><dd>${esc(s.img)}</dd><dt>Movimento de câmera</dt><dd>${esc(s.mov)}</dd><dt>Animação técnica</dt><dd>${esc(animTec(t,s,i))}</dd><dt>Texto na tela</dt><dd>“${esc(s.txt)}”</dd><dt>Transição</dt><dd>${esc(transicao(t,i))}</dd><dt>Material necessário</dt><dd>${esc(s.mat)}</dd><dt>Finalidade comercial</dt><dd>${esc(finalidade(t,i))}</dd></dl></div></div>`;
   const stat=`<div class="vstat ${vs==='Concluído'?'done':'todo'}"><div><small>Situação do vídeo</small><b>${vs==='Concluído'?'Vídeo concluído':'Ainda não é um vídeo: existe só '+(vs==='Roteiro'?'o roteiro':'o storyboard')+(['Em produção','Em edição'].includes(vs)?' e a produção está em andamento':'')}</b></div><div class="steps">${VID_ST.map((x,k)=>`<button class="${VID_ST.indexOf(vs)>=k?'on':''} ${x===vs?'cur':''}" data-act="vstat" data-id="${t.id}" data-k="${x}">${x}</button>`).join('')}</div></div>`;
-  return `${stat}<section class="card pad">${shead('Linha do tempo · 1080 × 1920 · '+total+' s','Funciona sem áudio: todo o sentido está no texto de tela e na imagem.')}${tl}</section>
+  return `${stat}${motionHTML(t)}<section class="card pad">${shead('Linha do tempo · 1080 × 1920 · '+total+' s','Funciona sem áudio: todo o sentido está no texto de tela e na imagem.')}${tl}</section>
   <section class="card pad">${det}</section>
   <section class="card pad">${shead('Prompt do vídeo completo','Independente: cola em uma ferramenta de vídeo sem precisar de outros contextos.',cbtn(promptVid(t),'Copiar prompt do vídeo'))}<pre class="prompt tall">${esc(promptVid(t))}</pre></section>`;
 }
@@ -1386,6 +1401,45 @@ function vConfig(){
   <section class="card pad c6">${shead('Glossário','')}<dl class="dl2">${GLOSSARIO.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl></section></div>`;
 }
 
+/* ==== motion.js ==== */
+/* ============ MOTION: prévia animada do storyboard ============ */
+const MO={id:null,t:0,play:false,all:false,speed:1,raf:0,last:0};
+function motionHTML(t){
+  const total=dur(t);
+  const sc=t.story.map((s,i)=>{const [a,b]=sceneTimes(s);return `<div class="msc" data-i="${i}" data-a="${a}" data-b="${b}"><div class="mkb">${frameSvg(t.base||t.id,i)}</div><div class="mshade"></div><div class="mtxt">${esc(s.txt)}</div><div class="mcam">${esc(s.mov)}</div></div>`;}).join('');
+  const bars=t.story.map((s,i)=>{const [a,b]=sceneTimes(s);return `<i style="flex:${Math.max(1,b-a)}" data-i="${i}" data-act="mseek" data-t="${a}"><u></u></i>`;}).join('');
+  return `<section class="card pad mo" data-mo="${t.id}" data-total="${total}">
+  ${shead('Prévia animada · '+total+' s','Storyboard em movimento com tempo, texto de tela e câmera. É uma prévia para aprovar o roteiro: não é o vídeo final.',`<button class="btn" data-act="mall">${ic('play',14)} Assistir os 10 temas</button>`)}
+  <div class="mwrap"><div class="mstage"><div class="mbars">${bars}</div><span class="mlogo">área da marca HOPE</span>${sc}<div class="mend"><b>${esc(t.cta)}</b><small>WhatsApp · @hopedetailbr</small></div><button class="mbig" data-act="mplay" aria-label="Reproduzir ou pausar">${ic('play',34)}</button></div>
+  <div class="mside"><div class="mnow"><small class="eyebrow">Agora</small><b class="mn-scene">Cena 1</b><span class="mn-time">0 s</span></div><div class="row"><button class="btn pri" data-act="mplay">${ic('play',14)} <span class="mpl">Reproduzir</span></button><button class="btn" data-act="mrestart">Reiniciar</button></div><div class="seg">${[.5,1,2].map(x=>`<button data-act="mspeed" data-v="${x}" class="${MO.speed===x?'on':''}">${x}×</button>`).join('')}</div><p class="mut small">Clique nas barras para pular de cena. Todo o sentido está no texto de tela: funciona sem áudio.</p></div></div></section>`;
+}
+function motionStop(){cancelAnimationFrame(MO.raf);MO.raf=0;MO.play=false;}
+function motionPaint(root){
+  const total=+root.dataset.total,t=Math.min(MO.t,total);
+  let cur=0;root.querySelectorAll('.msc').forEach((e,i)=>{const a=+e.dataset.a,b=+e.dataset.b,on=t>=a&&(t<b||(i===root.querySelectorAll('.msc').length-1&&t<total));if(on){cur=i;const p=(t-a)/Math.max(1,b-a);e.style.setProperty('--p',p.toFixed(3));}e.classList.toggle('on',on);});
+  root.querySelectorAll('.mbars i').forEach((e,i)=>{const a=+e.dataset.t,sc=root.querySelectorAll('.msc')[i],b=+sc.dataset.b;e.querySelector('u').style.width=(t>=b?100:t<a?0:(t-a)/(b-a)*100)+'%';});
+  const fin=t>=total;root.querySelector('.mstage').classList.toggle('fin',fin);root.querySelector('.mstage').classList.toggle('playing',MO.play);
+  root.querySelector('.mn-scene').textContent=fin?'Chamada final':'Cena '+(cur+1)+' de '+root.querySelectorAll('.msc').length;
+  root.querySelector('.mn-time').textContent=t.toFixed(1).replace('.',',')+' s de '+total+' s';
+  const pl=root.querySelector('.mpl');if(pl)pl.textContent=MO.play?'Pausar':(fin?'Ver de novo':'Reproduzir');
+}
+function motionTick(ts){
+  const root=document.querySelector('.mo');if(!root){motionStop();return;}
+  const total=+root.dataset.total;
+  if(MO.last){MO.t+=(ts-MO.last)/1000*MO.speed;}MO.last=ts;
+  if(MO.t>=total+1.6){
+    if(MO.all){const L=allTemas(),k=L.findIndex(x=>x.id===MO.id);if(k<L.length-1){MO.id=L[k+1].id;UI.vt=MO.id;UI.vs=0;MO.t=0;MO.last=0;render();return;}MO.all=false;}
+    MO.t=total;motionStop();motionPaint(root);return;
+  }
+  motionPaint(root);MO.raf=requestAnimationFrame(motionTick);
+}
+function motionStart(){const root=document.querySelector('.mo');if(!root)return;if(MO.t>=+root.dataset.total)MO.t=0;MO.play=true;MO.last=0;cancelAnimationFrame(MO.raf);MO.raf=requestAnimationFrame(motionTick);}
+function motionInit(){
+  const root=document.querySelector('.mo');if(!root){motionStop();return;}
+  if(MO.id!==root.dataset.mo){motionStop();MO.id=root.dataset.mo;MO.t=0;}
+  motionPaint(root);if(MO.all||MO.play){motionStart();}
+}
+
 /* ==== app.js ==== */
 /* ============ APLICATIVO: rotas, casca, ações ============ */
 IC.chevl='<path d="m15 6-6 6 6 6"/>';IC.expand='<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>';IC.video=IC.videos;
@@ -1407,7 +1461,7 @@ function render(){
     route();renderNav();
     const m=$('#main');let html;
     if(ROUTE.startsWith('tema-'))html=vTema(ROUTE.slice(5));else html=VIEWS[ROUTE]();
-    m.innerHTML=subnav()+html;
+    m.innerHTML=subnav()+html;if(typeof motionInit==='function')motionInit();
     $('#modebadge').textContent=MODE==='demo'?'Demonstração':'Base real';$('#modebadge').className='mbadge '+MODE;
     document.body.dataset.mode=MODE;
     const mt=$('#monthlbl');if(mt)mt.textContent=mesTxt();
@@ -1511,6 +1565,11 @@ const ACT={
   deldup(el){S.dups=S.dups.filter(d=>d.id!==el.dataset.id);delete S.tema[el.dataset.id];save();go('conteudos');toast('Cópia excluída');},
   lb(el){lightbox(el.dataset.id);},newimg(){newImgDlg();},
   ifcat(el){IF.cat=el.dataset.k;rerender();},
+  mplay(){if(MO.play){MO.all=false;motionStop();motionInit();}else motionStart();},
+  mrestart(){MO.t=0;motionStart();},
+  mseek(el){MO.t=+el.dataset.t;const r=document.querySelector('.mo');if(r)motionPaint(r);},
+  mspeed(el){MO.speed=+el.dataset.v;document.querySelectorAll('[data-act=mspeed]').forEach(b=>b.classList.toggle('on',+b.dataset.v===MO.speed));},
+  mall(){MO.all=true;UI.vt='01';UI.vs=0;MO.id=null;MO.t=0;MO.play=true;if(ROUTE!=='videos')go('videos');else render();},
   vt(el){UI.vt=el.dataset.id;UI.vs=0;rerender();},
   scene(el){UI.vs=+el.dataset.i;if(ROUTE==='videos')UI.vt=el.dataset.tema;rerender();},
   vstat(el){S.vidSt[el.dataset.id]={st:el.dataset.k};save();rerender();},
