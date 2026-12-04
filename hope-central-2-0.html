@@ -190,6 +190,7 @@ select.dec.Manter{color:var(--ok)}select.dec.Pausar{color:var(--bad)}select.dec.
 .kpis .kpi small{padding-right:40px;display:block}
 .kpis.six{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media (max-width:900px){.kpis.six{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.subnav{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 16px}.subnav a{padding:7px 14px;border-radius:999px;background:var(--sf);border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--mut);text-decoration:none}.subnav a.on{background:var(--accent);color:#fff;border-color:var(--accent)}
 
 </style>
 </head>
@@ -1378,7 +1379,10 @@ function vConfig(){
 /* ==== app.js ==== */
 /* ============ APLICATIVO: rotas, casca, ações ============ */
 IC.chevl='<path d="m15 6-6 6 6 6"/>';IC.expand='<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>';IC.video=IC.videos;
-const NAV=[['visao','Visão geral','visao','Panorama'],['estrategia','Estratégia de vendas','estrategia'],['conteudos','Conteúdos da campanha','conteudos','Criar'],['imagens','Criação de imagens','imagens'],['videos','Produção de vídeos','videos'],['referencias','Referências visuais','refs'],['calendario','Calendário','cal','Planejar'],['anuncios','Anúncios e investimento','ads'],['clientes','Clientes e orçamentos','clientes','Vender'],['resultados','Resultados','result'],['config','Configurações','config','Sistema']];
+const NAV=[['visao','Visão geral','visao','',['visao','estrategia']],['conteudos','Conteúdos','conteudos','',['conteudos']],['calendario','Calendário','cal','',['calendario']],['anuncios','Anúncios e verba','ads','',['anuncios']],['clientes','Atendimento e orçamentos','clientes','',['clientes']],['imagens','Direção visual','imagens','',['imagens','videos','referencias']],['resultados','Dados e configurações','config','',['resultados','config']]];
+const SUBL={visao:'Visão geral',estrategia:'Estratégia de vendas',imagens:'Criação de imagens',videos:'Produção de vídeos',referencias:'Referências visuais',resultados:'Resultados',config:'Configurações'};
+const navOf=r=>NAV.find(n=>n[4].includes(r)||(n[0]==='conteudos'&&r.startsWith('tema-')));
+function subnav(){const n=navOf(ROUTE);if(!n||n[4].length<2)return '';return `<nav class="subnav">${n[4].map(r=>`<a href="#${r}" class="${r===ROUTE?'on':''}">${SUBL[r]}</a>`).join('')}</nav>`;}
 const VIEWS={visao:vVisao,estrategia:vEstrategia,conteudos:vConteudos,imagens:vImagens,videos:vVideos,referencias:vRefs,calendario:vCalendario,anuncios:vAnuncios,clientes:vClientes,resultados:vResultados,config:vConfig};
 let ROUTE='visao';
 function route(){
@@ -1386,14 +1390,14 @@ function route(){
   ROUTE=h.startsWith('tema-')?h:(VIEWS[h]?h:'visao');
 }
 function renderNav(){
-  $('#nav').innerHTML=NAV.map(([id,l,i,g],n)=>`${g?`<div class="ngrp">${g}</div>`:''}<a href="#${id}" class="${ROUTE===id||(id==='conteudos'&&ROUTE.startsWith('tema-'))?'on':''}"><span class="nn">${n+1}</span>${ic(i,17)}<span>${l}</span></a>`).join('');
+  const cur=navOf(ROUTE);$('#nav').innerHTML=NAV.map(([id,l,i],n)=>`<a href="#${id}" class="${cur&&cur[0]===id?'on':''}"><span class="nn">${n+1}</span>${ic(i,17)}<span>${l}</span></a>`).join('');
 }
 function render(){
   try{
     route();renderNav();
     const m=$('#main');let html;
     if(ROUTE.startsWith('tema-'))html=vTema(ROUTE.slice(5));else html=VIEWS[ROUTE]();
-    m.innerHTML=html;
+    m.innerHTML=subnav()+html;
     $('#modebadge').textContent=MODE==='demo'?'Demonstração':'Base real';$('#modebadge').className='mbadge '+MODE;
     document.body.dataset.mode=MODE;
     const mt=$('#monthlbl');if(mt)mt.textContent=mesTxt();
