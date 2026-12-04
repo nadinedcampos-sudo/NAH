@@ -11,3 +11,5 @@ Abra `index.html` em um servidor local (por exemplo, `python3 -m http.server` ne
 - `img/`: imagens dos temas e referências.
 
 Preços, garantia, película, prazos e verba seguem pendentes de validação em Configurações.
+
+Plano da campanha de Instagram de dezembro (objetivos, públicos, pauta, formatos, CTAs e métricas): `docs/plano-campanha-instagram-dez-2026.md`.
