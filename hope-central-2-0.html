@@ -214,6 +214,8 @@ select.dec.Manter{color:var(--ok)}select.dec.Pausar{color:var(--bad)}select.dec.
 @media (max-width:860px){.mwrap{grid-template-columns:1fr}.mstage{max-width:300px;margin:0 auto}}
 @media (prefers-reduced-motion:reduce){.mkb{transform:none!important}.msc,.mtxt{transition:none}}
 .mside .seg{justify-self:start}.mcam{top:48px}
+.pstrip{display:flex;gap:14px;overflow-x:auto;padding-bottom:8px}.pfig{margin:0;display:grid;gap:8px;flex:0 0 220px}.pfig figcaption{display:flex;justify-content:space-between;align-items:center;font-size:12.5px}
+.pimg{border-radius:10px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);background:#fff}.pimg svg{display:block;width:100%;height:auto}.g12 .pfig{flex:none;max-width:340px}.pfig.narrow{max-width:240px}
 
 </style>
 </head>
@@ -1440,14 +1442,64 @@ function motionInit(){
   motionPaint(root);if(MO.all||MO.play){motionStart();}
 }
 
+/* ==== studio.js ==== */
+/* ============ ESTÚDIO: carrosséis, imagens e stories prontos (arte tipográfica) ============ */
+const SZ={post:[1080,1350],story:[1080,1920]};
+const wrapTx=(s,n)=>{const w=String(s).split(/\s+/),L=[];let c='';w.forEach(x=>{if((c+' '+x).trim().length>n){L.push(c);c=x;}else c=(c+' '+x).trim();});if(c)L.push(c);return L;};
+const xe=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function slideSvg(o){
+  const [W,H]=SZ[o.fmt||'post'],dark=o.dark,bg=dark?['#1d5b66','#0f2a31']:['#f6efe3','#e9eef0'],ink=dark?'#ffffff':'#1b2024',mut=dark?'rgba(255,255,255,.72)':'#5b666f',acc=dark?'#e2c79b':'#9a4a1e';
+  const big=o.big||64,n=Math.floor(900/(big*.52)),lines=wrapTx(o.title,n),lh=big*1.16,y0=(o.fmt==='story'?640:(o.dark?520:430));
+  const tl=lines.map((l,i)=>`<text x="90" y="${y0+i*lh}" font-size="${big}" font-weight="700" fill="${ink}">${xe(l)}</text>`).join('');
+  const sub=o.sub?wrapTx(o.sub,46).map((l,i)=>`<text x="90" y="${y0+lines.length*lh+50+i*40}" font-size="30" fill="${mut}">${xe(l)}</text>`).join(''):'';
+  const cta=o.cta?`<rect x="90" y="${H-330}" width="900" height="96" rx="48" fill="${dark?'#fff':'#1d5b66'}"/><text x="540" y="${H-270}" text-anchor="middle" font-size="32" font-weight="700" fill="${dark?'#1d5b66':'#fff'}">${xe(o.cta)}</text>`:'';
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Inter,Helvetica,Arial,sans-serif"><defs><linearGradient id="g${o.k}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${bg[0]}"/><stop offset="1" stop-color="${bg[1]}"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#g${o.k})"/>
+  <g fill="none" stroke="${acc}" stroke-opacity=".35" stroke-width="2"><circle cx="${W}" cy="${H*.22}" r="320"/><circle cx="${W}" cy="${H*.22}" r="240"/><circle cx="${W}" cy="${H*.22}" r="160"/></g>
+  <text x="90" y="150" font-size="26" font-weight="700" letter-spacing="5" fill="${acc}">${xe(o.eyebrow||'HOPE AUTODETAIL')}</text><rect x="90" y="176" width="96" height="6" rx="3" fill="${acc}"/>
+  ${o.num?`<text x="${W-60}" y="${H-170}" text-anchor="end" font-size="300" font-weight="800" fill="${acc}" fill-opacity=".12">${o.num.split('/')[0]}</text>`:''}
+  ${o.num?`<text x="${W-90}" y="150" text-anchor="end" font-size="26" font-weight="600" fill="${mut}">${o.num}</text>`:''}
+  ${tl}${sub}${cta}
+  <text x="90" y="${H-110}" font-size="26" font-weight="700" fill="${ink}">HOPE Autodetail</text><text x="90" y="${H-72}" font-size="22" fill="${mut}">@hopedetailbr · Taquaral, Campinas/SP</text>
+  ${o.swipe?`<text x="${W-90}" y="${H-90}" text-anchor="end" font-size="24" font-weight="600" fill="${acc}">Deslize →</text>`:''}</svg>`;
+}
+function pecasOf(t){
+  const tx=t.textos,c=[];
+  c.push({k:t.id+'c0',dark:true,eyebrow:'PPF · PROTEÇÃO FRONTAL',title:t.titulo,sub:t.sub,big:74,swipe:true});
+  tx.forEach((s,i)=>c.push({k:t.id+'c'+(i+1),dark:false,eyebrow:'TEMA '+t.id,title:s,big:s.length>60?66:80,num:(i+1)+'/'+tx.length}));
+  c.push({k:t.id+'cz',dark:true,eyebrow:'FALE COM A HOPE',title:t.cta,sub:'WhatsApp +55 19 99394-7293',big:68,cta:'Chamar no WhatsApp'});
+  const post={k:t.id+'p',fmt:'post',dark:false,eyebrow:'PPF · TEMA '+t.id,title:t.gancho,sub:t.sub,big:78,cta:'Mande o modelo e o ano'};
+  const st={k:t.id+'s',fmt:'story',dark:true,eyebrow:'HOPE AUTODETAIL',title:t.gancho,sub:t.cta,big:80,cta:'Responder no WhatsApp'};
+  return {car:c,post,st};
+}
+async function svgToPng(svg,W,H){return new Promise((res,rej)=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=W;c.height=H;c.getContext('2d').drawImage(img,0,0);c.toBlob(b=>b?res(b):rej(new Error('png')),'image/png');};img.onerror=()=>rej(new Error('img'));img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);});}
+async function baixarPeca(id,i,fmt){
+  const t=temaById(id),P=pecasOf(t);let o;
+  if(fmt==='post')o=P.post;else if(fmt==='story')o=P.st;else o=P.car[i];
+  const svg=slideSvg(o),[W,H]=SZ[o.fmt||'post'],name=`hope-tema${id}-${fmt==='car'?'carrossel-'+(i+1):fmt}`;
+  try{const dl=await claude.use('downloads');if(dl){try{const b=await svgToPng(svg,W,H);await dl.save({filename:name+'.png',data:b});toast('PNG salvo');return;}catch(e){}await dl.save({filename:name+'.svg',data:svg});toast('SVG salvo (editável no Canva ou Figma)');return;}}catch(e){}
+  saveFile(name+'.svg',svg,'image/svg+xml');
+}
+function vPecas(){
+  const L=allTemas(),id=UI.pt||'01',t=temaById(id)||L[0],P=pecasOf(t);
+  const dl=(fmt,i)=>`<button class="btn sm" data-act="peca" data-id="${t.id}" data-f="${fmt}" data-i="${i||0}">${ic('down',13)} Baixar</button>`;
+  return `<div class="phead"><div><small class="eyebrow">Arte pronta com o texto de cada ficha</small><h1>Peças prontas</h1></div></div>
+  <div class="note warn">Arte tipográfica nas cores da HOPE, sem foto de terceiros e sem preço ou garantia. Para usar foto, troque o fundo por uma imagem da oficina (os arquivos abrem no Canva, Figma ou Photoshop). Revise o texto com a HOPE antes de publicar.</div>
+  <div class="vtabs">${L.map(x=>`<button class="vtab ${x.id===t.id?'on':''}" data-act="pt" data-id="${x.id}"><span class="mthumb art">${coverOf(x.id)}</span><b>${x.id}</b></button>`).join('')}</div>
+  <h2 class="vh">${t.id} · ${esc(t.titulo)}</h2>
+  <section class="card pad">${shead('Carrossel · '+P.car.length+' telas · 1080 × 1350','Capa, uma tela por texto da ficha e chamada final.')}<div class="pstrip">${P.car.map((o,i)=>`<figure class="pfig"><div class="pimg">${slideSvg(o)}</div><figcaption><b>${i===0?'Capa':i===P.car.length-1?'Chamada':'Tela '+i}</b>${dl('car',i)}</figcaption></figure>`).join('')}</div></section>
+  <div class="g12" style="margin-top:16px"><section class="card pad c6">${shead('Imagem para o feed · 1080 × 1350','Gancho do tema.')}<figure class="pfig"><div class="pimg">${slideSvg(P.post)}</div><figcaption>${dl('post')}</figcaption></figure></section>
+  <section class="card pad c6">${shead('Story · 1080 × 1920','Gancho e convite para o WhatsApp.')}<figure class="pfig narrow"><div class="pimg">${slideSvg(P.st)}</div><figcaption>${dl('story')}</figcaption></figure></section></div>
+  <section class="card pad">${shead('Vídeo','A prévia animada e o roteiro completo ficam em Produção de vídeos.','<a class="btn" href="#videos">'+ic('play',14)+' Abrir vídeo do tema</a>')}</section>`;
+}
+
 /* ==== app.js ==== */
 /* ============ APLICATIVO: rotas, casca, ações ============ */
 IC.chevl='<path d="m15 6-6 6 6 6"/>';IC.expand='<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>';IC.video=IC.videos;
-const NAV=[['visao','Visão geral','visao','',['visao','estrategia']],['conteudos','Conteúdos','conteudos','',['conteudos']],['calendario','Calendário','cal','',['calendario']],['anuncios','Anúncios e verba','ads','',['anuncios']],['clientes','Atendimento e orçamentos','clientes','',['clientes']],['imagens','Direção visual','imagens','',['imagens','videos','referencias']],['resultados','Dados e configurações','config','',['resultados','config']]];
-const SUBL={visao:'Visão geral',estrategia:'Estratégia de vendas',imagens:'Criação de imagens',videos:'Produção de vídeos',referencias:'Referências visuais',resultados:'Resultados',config:'Configurações'};
+const NAV=[['visao','Visão geral','visao','',['visao','estrategia']],['conteudos','Conteúdos','conteudos','',['conteudos']],['calendario','Calendário','cal','',['calendario']],['anuncios','Anúncios e verba','ads','',['anuncios']],['clientes','Atendimento e orçamentos','clientes','',['clientes']],['imagens','Direção visual','imagens','',['imagens','videos','pecas','referencias']],['resultados','Dados e configurações','config','',['resultados','config']]];
+const SUBL={visao:'Visão geral',estrategia:'Estratégia de vendas',imagens:'Criação de imagens',videos:'Produção de vídeos',pecas:'Peças prontas',referencias:'Referências visuais',resultados:'Resultados',config:'Configurações'};
 const navOf=r=>NAV.find(n=>n[4].includes(r)||(n[0]==='conteudos'&&r.startsWith('tema-')));
 function subnav(){const n=navOf(ROUTE);if(!n||n[4].length<2)return '';return `<nav class="subnav">${n[4].map(r=>`<a href="#${r}" class="${r===ROUTE?'on':''}">${SUBL[r]}</a>`).join('')}</nav>`;}
-const VIEWS={visao:vVisao,estrategia:vEstrategia,conteudos:vConteudos,imagens:vImagens,videos:vVideos,referencias:vRefs,calendario:vCalendario,anuncios:vAnuncios,clientes:vClientes,resultados:vResultados,config:vConfig};
+const VIEWS={visao:vVisao,estrategia:vEstrategia,conteudos:vConteudos,imagens:vImagens,videos:vVideos,pecas:vPecas,referencias:vRefs,calendario:vCalendario,anuncios:vAnuncios,clientes:vClientes,resultados:vResultados,config:vConfig};
 let ROUTE='visao';
 function route(){
   const h=(location.hash||'#visao').slice(1);
@@ -1570,6 +1622,8 @@ const ACT={
   mseek(el){MO.t=+el.dataset.t;const r=document.querySelector('.mo');if(r)motionPaint(r);},
   mspeed(el){MO.speed=+el.dataset.v;document.querySelectorAll('[data-act=mspeed]').forEach(b=>b.classList.toggle('on',+b.dataset.v===MO.speed));},
   mall(){MO.all=true;UI.vt='01';UI.vs=0;MO.id=null;MO.t=0;MO.play=true;if(ROUTE!=='videos')go('videos');else render();},
+  pt(el){UI.pt=el.dataset.id;rerender();},
+  peca(el){baixarPeca(el.dataset.id,+el.dataset.i,el.dataset.f);},
   vt(el){UI.vt=el.dataset.id;UI.vs=0;rerender();},
   scene(el){UI.vs=+el.dataset.i;if(ROUTE==='videos')UI.vt=el.dataset.tema;rerender();},
   vstat(el){S.vidSt[el.dataset.id]={st:el.dataset.k};save();rerender();},
