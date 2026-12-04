@@ -4,7 +4,16 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const uid = (p = 'r') => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-const num = v => { if (v === '' || v == null) return NaN; const n = typeof v === 'number' ? v : parseFloat(String(v).replace(/\./g, '').replace(',', '.')); return isNaN(n) ? NaN : n; };
+/* número em formato brasileiro ou internacional: "4.700", "4.990,50", "R$ 10.500,00", "9800.00" */
+const num = v => {
+  if (v === '' || v == null) return NaN; if (typeof v === 'number') return isNaN(v) ? NaN : v;
+  let t = String(v).replace(/[^\d,.\-]/g, ''); if (!/\d/.test(t)) return NaN;
+  const c = t.lastIndexOf(','), d = t.lastIndexOf('.');
+  if (c > -1 && d > -1) t = c > d ? t.replace(/\./g, '').replace(',', '.') : t.replace(/,/g, '');
+  else if (c > -1) t = /^-?\d{1,3}(,\d{3}){2,}$/.test(t) ? t.replace(/,/g, '') : t.replace(/,/g, '.');
+  else if (d > -1 && /^-?\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, '');
+  const n = parseFloat(t); return isNaN(n) ? NaN : n;
+};
 const has = v => !isNaN(num(v));
 const brl = (v, dec = 0) => isNaN(v) ? 'Sem dados' : 'R$ ' + v.toLocaleString('pt-BR', { minimumFractionDigits: dec, maximumFractionDigits: dec });
 const brlK = v => isNaN(v) ? 'Sem dados' : v >= 1000 ? 'R$ ' + (v / 1000).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + ' mil' : brl(v);
@@ -402,8 +411,8 @@ function bindGlobal() {
   $('#modeBtn').addEventListener('click', () => modeDrawer());
   $('#colBtn').addEventListener('click', () => { $('#app').classList.toggle('col'); setTimeout(() => drawCharts(), 250); });
   $('#mobBtn').addEventListener('click', () => $('#app').classList.toggle('mob'));
-  window.addEventListener('hashchange', () => { parseHash(); closeDrawer(); render(); });
-  if (innerWidth < 760) $('#mobBtn').style.display = '';
+  $('#mobShade').addEventListener('click', () => $('#app').classList.remove('mob'));
+  window.addEventListener('hashchange', () => { $('#app').classList.remove('mob'); parseHash(); closeDrawer(); render(); });
 }
 function modeDrawer() {
   openDrawer(`<div class="ey">Base de dados</div><h2>${MODE === 'demo' ? 'Demonstração' : 'Base real'}</h2>`,
