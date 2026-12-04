@@ -23,7 +23,9 @@
       <div class="tsp"></div>
       <div class="sel"><label for="selCamp">Campanha</label><select id="selCamp"></select></div>
       <div class="sel"><label for="selPer">Período</label><select id="selPer"></select></div>
+      <label class="cmpT" title="Comparar indicadores com o período anterior de mesmo tamanho"><input type="checkbox" id="cmpChk"> Comparar</label>
       <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="Buscar temas, tarefas, clientes…" autocomplete="off" aria-label="Busca global"><div class="sres" id="sres" hidden></div></div>
+      <button class="btn ghost sm" id="favBtn" type="button" aria-label="Favoritos e recentes" title="Favoritos e recentes"><svg viewBox="0 0 24 24" width="18" height="18" style="fill:none;stroke:currentColor;stroke-width:1.8"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8 6.8 19.6l1-5.8-4.3-4.1 5.9-.8z"/></svg></button>
       <button class="modepill" id="modeBtn" type="button"><i></i><span id="modeTxt">Base real</span></button>
     </header>
     <main class="view" id="view"><div class="wrap"><p class="mut">Carregando a central…</p></div></main>
@@ -39,6 +41,7 @@
 <script src="v-gestao.js"></script>
 <script src="v-marketing.js"></script>
 <script src="v-comercial.js"></script>
+<script src="v-extra.js"></script>
 <script>boot();</script>
 </body>
 </html>

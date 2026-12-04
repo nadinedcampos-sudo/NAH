@@ -80,6 +80,7 @@ VIEWS.visao = () => {
   const proj = elapsed > .15 && M.nV ? Math.round(M.nV / elapsed) : null;
   const st = opStages(); const sel = st.find(x => x.id === UI.vi.stage) || st[1];
   const g = gargalo(M); DEC = nextDecision();
+  const Mp0 = UI.cmp ? metrics(prevRange()) : null; const Mp = Mp0; const emptyP = Mp0 && !Mp0.conv && !Mp0.nV && !Mp0.anyInv; const P = f => Mp ? { cv: f(M), pv: emptyP ? NaN : f(Mp) } : {};
   const wk = W.filter(w => w[0] <= t), pw = wk.map(w => metrics(w)); const sp = f => pw.map(f);
   const BK = { estrategia: 'ame', producao: 'tur', publicacao: 'saf', aquisicao: 'cob', atendimento: 'tit', vendas: 'esm', resultados: 'cha' };
   const headline = M.nV ? `${M.nV} de ${c.meta} fechamentos${restam ? ` · faltam ${restam} em ${diasR} dias` : ' · meta atingida'}` : `Meta de ${c.meta} fechamentos · ${restam} a conquistar em ${diasR} dias`;
@@ -89,12 +90,12 @@ VIEWS.visao = () => {
   <div class="head"><div class="l"><span class="ey">${esc(c.campanha)} · ${rangeLabel()}${MODE === 'demo' ? ' · dados de demonstração' : ''}</span><h1>${headline}</h1></div>
    <div class="row">${isNaN(ritmo) ? '' : `<span class="chip" style="background:#F6EEDC;color:#7a5a2c">Ritmo necessário: ${nf(ritmo, 1)} venda/dia</span>`}${proj != null ? `<span class="chip st-exec">Projeção no ritmo atual: ${proj}</span>` : ''}</div></div>
   <div class="kpis">
-   ${kpiC({ lb: 'Fechamentos', v: `${M.nV}<span class="mut" style="font-size:15px"> / ${c.meta}</span>`, s: `mínimo ${c.metaMin} · alvo ${c.meta}`, k: 'cha', ic: 'meta', go: 'vendas', sp: sp(m => m.nV), dl: Math.round(M.nV / c.meta * 100) + '%' })}
-   ${kpiC({ lb: 'Receita fechada', v: M.nV ? brlK(M.fech) : 'Sem dados', s: M.nV ? `recebida ${brlK(M.rec)}` : 'registre vendas em Vendas', k: 'esm', ic: 'money', go: 'vendas', sp: sp(m => m.fech) })}
+   ${kpiC({ ...P(m => m.nV), lb: 'Fechamentos', v: `${M.nV}<span class="mut" style="font-size:15px"> / ${c.meta}</span>`, s: `mínimo ${c.metaMin} · alvo ${c.meta}`, k: 'cha', ic: 'meta', go: 'vendas', sp: sp(m => m.nV), dl: Math.round(M.nV / c.meta * 100) + '%' })}
+   ${kpiC({ ...P(m => m.fech), fmt: v => brlK(v), lb: 'Receita fechada', v: M.nV ? brlK(M.fech) : 'Sem dados', s: M.nV ? `recebida ${brlK(M.rec)}` : 'registre vendas em Vendas', k: 'esm', ic: 'money', go: 'vendas', sp: sp(m => m.fech) })}
    ${kpiC({ lb: 'Propostas abertas', v: `${M.abertas.length}`, s: M.abertas.length ? brlK(M.abertas.reduce((s, o) => s + (num(o.valorOrcado) || 0), 0)) + ' orçados' : 'nenhuma em aberto', k: 'ame', ic: 'doc', go: 'vendas', sp: sp(m => m.orc) })}
-   ${kpiC({ lb: 'Investimento', v: M.anyInv ? brl(M.inv) : 'Sem dados', s: `verba ${brl(c.verba)} · ${/hip/i.test(c.verbaStatus) ? 'hipótese' : 'aprovada'}`, k: 'cob', ic: 'ads', go: 'aquisicao', sp: sp(m => m.inv), dl: M.anyInv && c.verba ? Math.round(M.inv / c.verba * 100) + '%' : '' })}
-   ${kpiC({ lb: 'Conversão total', v: M.conv ? pc(nVend / M.conv, 1) : 'Sem dados', s: M.conv ? `${M.conv} conversas no período` : 'sem conversas registradas', k: 'saf', ic: 'conv', go: 'vendas', sp: sp(m => m.conv) })}
-   ${kpiC({ lb: 'ROAS', v: isNaN(M.roas) ? 'Sem dados' : nf(M.roas, 1) + '×', s: `atribuída ${brlK(M.atr)}`, k: 'tur', ic: 'roas', go: 'aquisicao', sp: sp(m => m.atr) })}
+   ${kpiC({ ...P(m => m.anyInv ? m.inv : NaN), fmt: v => brl(v), lb: 'Investimento', v: M.anyInv ? brl(M.inv) : 'Sem dados', s: `verba ${brl(c.verba)} · ${/hip/i.test(c.verbaStatus) ? 'hipótese' : 'aprovada'}`, k: 'cob', ic: 'ads', go: 'aquisicao', sp: sp(m => m.inv), dl: M.anyInv && c.verba ? Math.round(M.inv / c.verba * 100) + '%' : '' })}
+   ${kpiC({ ...P(m => m.conv ? m.coh.filter(o => o.etapa === 'Venda').length / m.conv * 100 : NaN), fmt: v => nf(v, 1) + ' p.p.', lb: 'Conversão total', v: M.conv ? pc(nVend / M.conv, 1) : 'Sem dados', s: M.conv ? `${M.conv} conversas no período` : 'sem conversas registradas', k: 'saf', ic: 'conv', go: 'vendas', sp: sp(m => m.conv) })}
+   ${kpiC({ ...P(m => m.roas), fmt: v => nf(v, 1) + '×', lb: 'ROAS', v: isNaN(M.roas) ? 'Sem dados' : nf(M.roas, 1) + '×', s: `atribuída ${brlK(M.atr)}`, k: 'tur', ic: 'roas', go: 'aquisicao', sp: sp(m => m.atr) })}
   </div>
   <div class="g12" style="margin-top:14px">
    <section class="card c3" style="${gv('cha')}"><div class="ch"><h3>Meta comercial</h3></div>
