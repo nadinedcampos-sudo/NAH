@@ -192,6 +192,14 @@ select.dec.Manter{color:var(--ok)}select.dec.Pausar{color:var(--bad)}select.dec.
 @media (max-width:900px){.kpis.six{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .subnav{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 16px}.subnav a{padding:7px 14px;border-radius:999px;background:var(--sf);border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--mut);text-decoration:none}.subnav a.on{background:var(--accent);color:#fff;border-color:var(--accent)}
 
+.vctrl{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-end;margin:0 0 14px}.segc{display:grid;gap:4px}.segc small{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-weight:600}
+.seg{display:inline-flex;background:var(--bg2);border-radius:999px;padding:3px;gap:2px}.seg button{border:0;background:transparent;padding:6px 14px;border-radius:999px;font:inherit;font-size:13px;font-weight:600;color:var(--mut);cursor:pointer}.seg button.on{background:var(--sf);color:var(--accent);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.kpis.five{grid-template-columns:repeat(5,minmax(0,1fr))}.kpi b em{font-style:normal;font-size:.55em;color:var(--mut);margin-left:3px}
+@media (max-width:1180px){.kpis.five{grid-template-columns:repeat(3,minmax(0,1fr))}}@media (max-width:860px){.kpis.five{grid-template-columns:1fr 1fr}}
+.c8{grid-column:span 8}@media (max-width:1180px){.c8{grid-column:span 12}}
+.tdc{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:8px}.tdc li{display:grid;grid-template-columns:24px 1fr auto;gap:10px;align-items:center;font-size:13px}.tdc b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.c3 .mix{flex-wrap:wrap;justify-content:center}.c3 .mix ul{min-width:0}
+
 </style>
 </head>
 <body>
@@ -998,8 +1006,7 @@ function vVisao(){
   const pil=`<section class="card"><div class="chead"><div><small class="eyebrow">Pilares da campanha</small><h3>Do primeiro olhar ao orçamento</h3></div><a class="btn sm" href="#conteudos">Abrir</a></div><div class="mix">${donut(pilL.map(p=>({v:p.n.length,c:p.c})),'10','temas')}<ul class="pil">${pilL.map(p=>`<li><i style="background:${p.c}"></i><b>${p.k}</b><span class="pth">${p.n.map(t=>`<a class="chip" href="#tema-${t.id}" title="${esc(t.titulo||t.nome||t.id)}">${t.id}</a>`).join('')}</span></li>`).join('')}</ul></div></section>`;
   const cnt=f=>S.cal.filter(x=>x.tipo==='pub'&&x.status===f).length;
   const pipe=`<section class="card"><div class="chead"><div><small class="eyebrow">Pipeline de conteúdo</small><h3>${S.cal.filter(x=>x.tipo==='pub').length} peças na campanha</h3></div><a class="btn sm" href="#calendario">Calendário</a></div><div class="pipe">${FLUXO.map((f,i)=>`<div class="ps ${stCls(f)||'pl'}"><b>${cnt(f)}</b><span>${f}</span></div>`).join('<i>›</i>')}</div><div class="nxt">${nextPieces(3).map(p=>`<a class="nx" href="#tema-${p.tema}"><span class="nth art">${coverOf(p.tema)}</span><span class="nb"><b>${esc(p.titulo)}</b><small>${WD[pd(p.data).getDay()]} ${fd(p.data)} · ${p.canal}</small></span><span class="chip ${stCls(p.status)}">${p.status}</span></a>`).join('')||''}</div></section>`;
-  const hoje=`<section class="card today"><div class="chead"><div><small class="eyebrow">O que fazer hoje</small><h3>${todo.length} ações por prioridade</h3></div><span class="mut small">${WD[new Date().getDay()]}, ${fd(today())}</span></div>
-  <ol class="todo">${todo.map((a,i)=>`<li class="p${a.pri}"><span class="tn">${i+1}</span><div class="tb"><b>${esc(a.txt)}</b><small>${esc(a.sub)}${a.resp?' · '+esc(a.resp):''}</small></div><span class="chip ${a.tag==='Atrasada'||a.tag==='Vencido'?'bad':a.tag==='Validar'?'warn':a.tag==='Hoje'?'acc':''}">${a.tag}</span><span class="tp">${a.prazo?fd(a.prazo):''}${a.hora?' · '+a.hora:''}</span><span class="tact">${a.cal?`<button class="btn sm" data-act="advance" data-id="${a.cal}" title="Avançar status">${ic('check',14)}</button>`:''}<button class="btn sm" data-act="openlk" data-t="${a.lk[0]}" data-id="${a.lk[1]}">${ic('arrow',14)} Abrir</button></span></li>`).join('')||`<li class="none">${empty('Nada pendente','Todas as ações do período estão em dia.')}</li>`}</ol></section>`;
+  const hoje=`<section class="card today"><div class="chead"><div><small class="eyebrow">O que fazer hoje</small><h3>${todo.length} ações</h3></div><span class="mut small">${WD[new Date().getDay()]}, ${fd(today())}</span></div><ol class="tdc">${todo.slice(0,5).map((a,i)=>`<li class="p${a.pri}"><span class="tn">${i+1}</span><b>${esc(a.txt)}</b><span class="chip ${a.tag==='Atrasada'||a.tag==='Vencido'?'bad':a.tag==='Validar'?'warn':a.tag==='Hoje'?'acc':''}">${a.tag}</span></li>`).join('')}</ol></section>`;
   const meta=`<section class="card"><div class="chead"><div><small class="eyebrow">Progresso da meta</small><h3>${mesTxt()}</h3></div></div><div class="metabox">${gaugeSemi(M.vendas.length,M.alvo,M.meta)}</div>
    <div class="track"><i style="width:${Math.min(100,M.alvo?M.vendas.length/M.alvo*100:0)}%"></i><u style="left:${M.alvo?M.meta/M.alvo*100:0}%"><em>${M.meta}</em></u></div><div class="tl"><span>0</span><span>meta ${M.meta}</span><span>alvo ${M.alvo}</span></div>
    <div class="kv2"><div><small>Ritmo necessário</small><b>${(()=>{const t=today(),R=M.R;if(t>R[1])return '—';const dias=Math.max(1,Math.round((pd(R[1])-pd(t<R[0]?R[0]:t))/864e5)+1);return M.falta?(M.falta/dias*7).toFixed(1).replace('.',',')+' vendas/semana':'meta atingida';})()}</b></div><div><small>Orçamentos em aberto</small><b>${M.aberto.length} · ${brl(M.abertoVal)}</b></div></div></section>`;
@@ -1026,12 +1033,15 @@ function vVisao(){
   if(!c.precoOk)pend.push(['warn','Preços não confirmados','Peças mostram “Consulte” até a aprovação',['view','config']]);
   if(!c.garantiaOk)pend.push(['warn','Garantia e escopo sem aprovação','Não publicar alegações de garantia',['view','config']]);
   const pc=`<section class="card"><div class="chead"><div><small class="eyebrow">Pendências comerciais</small><h3>${pend.length} itens de atenção</h3></div></div><ul class="pend">${pend.slice(0,7).map(p=>`<li><button data-act="openlk" data-t="${p[3][0]}" data-id="${p[3][1]}"><i class="dot ${p[0]}"></i><span><b>${esc(p[1])}</b><small>${esc(p[2])}</small></span>${ic('chev',14)}</button></li>`).join('')||`<li>${empty('Sem pendências','Nenhuma ação comercial atrasada.')}</li>`}</ul></section>`;
-  return `<div class="phead"><div><small class="eyebrow">Campanha de proteção PPF · ${mesTxt()}</small><h1>Visão geral</h1></div>${DEMO_FLAG()}</div>${hero}${vfbar}${kp}${media}
-  <div class="g12"><div class="c5">${hoje}</div><div class="c3">${meta}</div><div class="c4">${sem}</div>
+  const seg=(k,l,opts)=>`<div class="segc"><small>${l}</small><div class="seg">${opts.map(o=>`<button data-act="vfset" data-k="${k}" data-v="${o[0]}" class="${(VF[k]||'')===o[0]?'on':''}">${o[1]}</button>`).join('')}</div></div>`;
+  const perOn=VF.de&&VF.ate?'7':'';
+  const ctrl=`<div class="vctrl">${seg('cob','Cobertura',[['','Todas'],['Frontal','Frontal'],['Full','Full']])}${seg('origem','Origem',[['','Todas'],...ORIGENS.slice(0,4).map(o=>[o,o])])}<div class="segc"><small>Período</small><div class="seg"><button data-act="vfper" data-d="" class="${perOn?'':'on'}">Mês</button><button data-act="vfper" data-d="7" class="${perOn?'on':''}">7 dias</button></div></div>${vfOn()?'<button class="btn sm" data-act="vfclear">Limpar</button>':''}</div>`;
+  const kp5=`<div class="kpis five">${kpi('Vendas / meta',`${M.vendas.length}<em>/${M.meta}</em>`,M.has?`${pctt(M.vendas.length,M.meta)} da meta`:'sem registros',pbar(M.meta?M.vendas.length/M.meta:0),{icon:'flag',spark:M.has?spark(sv,'var(--ok)'):''})}${kpi('Receita fechada',brl(M.receita),`recebido ${brl(M.recebido)}`,'',{icon:'result'})}${kpi('Orçamentos em aberto',M.aberto.length,brl(M.abertoVal),'',{icon:'doc',spark:M.has?spark(so,'var(--info)'):''})}${kpi('Investimento',brl(M.invest),`de ${brl(c.verba)}`,pbar(num(c.verba)?M.invest/num(c.verba):0,'var(--accent2)'),{icon:'ads'})}${kpi('ROAS · custo/venda',M.roas?M.roas.toFixed(1).replace('.',',')+'×':'—',M.cpv?brl(M.cpv)+' por venda':'sem dados',' ',{icon:'bolt'})}</div>`;
+  return `<div class="phead"><div><small class="eyebrow">${mesTxt()} · campanha PPF</small><h1>Visão geral</h1></div>${DEMO_FLAG()}</div>${ctrl}${kp5}
+  <div class="g12"><div class="c4">${meta}</div><div class="c8">${sem}</div>
   <div class="c5">${fun}</div><div class="c3">${ff}</div><div class="c4">${ori}</div>
   <div class="c4">${inv}</div><div class="c4">${des}</div><div class="c4">${pr}</div>
-  <div class="c7">${pc}</div><div class="c5">${pil}</div>
-  <div class="c12">${pipe}</div></div>`;
+  <div class="c4">${pil}</div><div class="c4">${pc}</div><div class="c4">${hoje}</div></div>`;
 }
 
 /* ============ ESTRATÉGIA DE VENDAS ============ */
@@ -1520,6 +1530,8 @@ const ACT={
   exportcsv(){saveFile(`hope-clientes-${MODE}-${today()}.csv`,csvOpps());},
   reset(el){if(el.dataset.sure!=='1'){el.dataset.sure='1';el.textContent='Toque de novo para confirmar';setTimeout(()=>{el.dataset.sure='';el.textContent='Apagar dados deste modo';},3500);return;}lsSet(MODE==='demo'?K_DEMO:K_REAL,'');load();save();render();toast('Dados apagados');},
   closedlg(){closeDlg();},
+  vfset(el){VF[el.dataset.k]=el.dataset.v;render();},
+  vfper(el){const d=el.dataset.d;if(!d){VF.de='';VF.ate='';}else{VF.ate=today();const x=pd(today());x.setDate(x.getDate()-(+d-1));VF.de=dstr(x);}render();},
   vfclear(){Object.assign(VF,{de:'',ate:'',cob:'',origem:'',camp:''});render();},
   caldist(){S.cal=applyDist(S.cal);save();rerender();toast('Datas redistribuídas');},
   livrenew(){openDlg(livreDlg({id:uid()},true));},
