@@ -180,3 +180,82 @@ function sunburst(root) {
     return s + '</svg>';
   };
 }
+
+/* ===== camada visual 2 ===== */
+/* minigráfico de área para indicadores */
+function spark(vals, k, w = 120, h = 34) {
+  const u = GID(), n = vals.length; if (!n) return '';
+  const mx = Math.max(1e-9, ...vals), X = i => n === 1 ? w / 2 : i / (n - 1) * w, Y = v => h - 3 - (v / mx) * (h - 8);
+  const pts = vals.map((v, i) => [X(i), Y(v)]); const line = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
+  return `<svg class="spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" width="100%" height="${h}"><defs><linearGradient id="${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${G[k][1]}" stop-opacity=".5"/><stop offset="1" stop-color="${G[k][1]}" stop-opacity="0"/></linearGradient><linearGradient id="${u}l" x1="0" x2="1"><stop offset="0" stop-color="${G[k][0]}"/><stop offset="1" stop-color="${G[k][1]}"/></linearGradient></defs><path d="${line} L${w},${h} L0,${h} Z" fill="url(#${u})"/><path d="${line}" fill="none" stroke="url(#${u}l)" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>`;
+}
+/* medidor semicircular */
+function gauge(o) {
+  return (W, H) => {
+    const u = GID(), r = Math.min(W / 2 - 6, H - 28), cx = W / 2, cy = r + 6, th = Math.max(10, r * .2), p = Math.max(0, Math.min(1, o.p || 0));
+    let s = `<svg viewBox="0 0 ${W} ${H}">${gdefs(u)}<path d="${arcP(cx, cy, r - th / 2, Math.PI, 2 * Math.PI - .0001)}" fill="none" stroke="#ECE9E2" stroke-width="${th}" stroke-linecap="round"/>`;
+    if (o.has !== false && p > 0) s += `<path d="${arcP(cx, cy, r - th / 2, Math.PI, Math.PI + Math.max(.02, p) * Math.PI)}" fill="none" stroke="url(#${u}${o.k})" stroke-width="${th}" stroke-linecap="round" ${tipA(o.tip || o.n)}/>`;
+    if (o.mark != null) { const a = Math.PI + o.mark * Math.PI, r0 = r - th - 3, r1 = r + 3; s += `<line x1="${cx + r0 * Math.cos(a)}" y1="${cy + r0 * Math.sin(a)}" x2="${cx + r1 * Math.cos(a)}" y2="${cy + r1 * Math.sin(a)}" stroke="#1D2530" stroke-width="2"/>`; }
+    s += `<text x="${cx}" y="${cy - 4}" text-anchor="middle" font-family="Manrope" font-weight="800" font-size="${Math.max(16, r * .36)}" fill="#1D2530">${esc(o.has === false ? '—' : o.lbl ?? Math.round(p * 100) + '%')}</text><text x="${cx}" y="${H - 4}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6A7380">${esc(o.n)}</text>`;
+    return s + '</svg>';
+  };
+}
+/* radial multicamadas: cada anel é um indicador contra sua meta */
+function multiRadial(rings, center) {
+  return (W, H) => {
+    const u = GID(), s0 = Math.min(W * .62, H), cx = s0 / 2 + 2, cy = H / 2, n = rings.length, th = Math.max(7, s0 * .048), g = Math.max(3, th * .4); const rIn = s0 / 2 - 2 - n * (th + g);
+    let s = `<svg viewBox="0 0 ${W} ${H}">${gdefs(u)}`;
+    rings.forEach((r, i) => { const R = s0 / 2 - 2 - th / 2 - i * (th + g), p = r.max ? Math.max(0, Math.min(.9999, r.v / r.max)) : 0;
+      s += `<path d="${arcP(cx, cy, R, -Math.PI / 2, -Math.PI / 2 + 1.5 * Math.PI)}" fill="none" stroke="#EEEBE4" stroke-width="${th}" stroke-linecap="round"/>`;
+      if (p > 0) s += `<path d="${arcP(cx, cy, R, -Math.PI / 2, -Math.PI / 2 + Math.max(.015, p) * 1.5 * Math.PI)}" fill="none" stroke="url(#${u}${r.k})" stroke-width="${th}" stroke-linecap="round" ${tipA(r.tip || `${r.n}: ${r.lbl}`)}/>`;
+      const ly = 18 + i * ((H - 26) / n); s += `<g ${tipA(r.tip || r.n)}><rect x="${s0 + 14}" y="${ly - 9}" width="10" height="10" rx="3" fill="url(#${u}${r.k})"/><text x="${s0 + 30}" y="${ly}" font-size="12" font-weight="600" fill="#38424F">${esc(r.n)}</text><text x="${s0 + 30}" y="${ly + 15}" font-size="11.5" fill="#6A7380">${esc(r.lbl)}</text></g>`; });
+    if (center) s += `<text x="${cx}" y="${cy + 2}" text-anchor="middle" font-family="Manrope" font-weight="800" font-size="${Math.min(s0 * .13, rIn * .62)}" fill="#1D2530">${esc(center[0])}</text><text x="${cx}" y="${cy + Math.min(s0 * .1, rIn * .5)}" text-anchor="middle" font-size="11" fill="#6A7380">${esc(center[1])}</text>`;
+    return s + '</svg>';
+  };
+}
+/* funil em camadas com volume (efeito 3D) */
+function funnel3d(st) {
+  return (W, H) => {
+    const u = GID(), n = st.length, gap = 5, rh = (H - gap * (n - 1)) / n, lw = Math.min(130, W * .34), fw = W - lw - 8, top = fw, bot = fw * .28, cx = lw + fw / 2;
+    const wAt = y => top - (top - bot) * (y / H);
+    let s = `<svg viewBox="0 0 ${W} ${H}">${gdefs(u)}`;
+    st.forEach((x, i) => { const y0 = i * (rh + gap), y1 = y0 + rh, w0 = wAt(y0), w1 = wAt(y1), e = Math.min(9, rh * .22);
+      s += `<g ${tipA(`${x.n}: ${nf(x.v)}${x.sub ? ' · ' + x.sub : ''}`)} opacity="${x.v ? 1 : .35}"><path d="M${cx - w0 / 2},${y0} L${cx + w0 / 2},${y0} L${cx + w1 / 2},${y1} A${w1 / 2},${e} 0 0 1 ${cx - w1 / 2},${y1} Z" fill="url(#${u}${x.k})"/><ellipse cx="${cx}" cy="${y0}" rx="${w0 / 2}" ry="${e}" fill="${G[x.k][1]}" opacity=".55"/>`;
+      s += `<text x="${cx}" y="${y0 + rh / 2 + 6}" text-anchor="middle" font-family="Manrope" font-weight="800" font-size="${Math.min(17, rh * .4)}" fill="#fff">${x.lbl ?? nf(x.v)}</text></g>`;
+      s += `<text x="0" y="${y0 + rh / 2}" font-size="12.5" font-weight="650" fill="#1D2530">${esc(x.n)}</text>${x.sub ? `<text x="0" y="${y0 + rh / 2 + 15}" font-size="11" fill="${G[x.k][0]}" font-weight="600">${esc(x.sub)}</text>` : ''}`; });
+    return s + '</svg>';
+  };
+}
+/* matriz de prioridades (impacto × urgência) */
+function prioMatrix(items, onTip) {
+  return (W, H) => {
+    const u = GID(), m = { l: 22, b: 20, t: 4, r: 4 }, w = W - m.l - m.r, h = H - m.t - m.b, hw = w / 2, hh = h / 2;
+    const Q = [[0, 0, 'ame', 'Planejar', 'importante · sem pressa'], [1, 0, 'saf', 'Fazer agora', 'importante · urgente'], [0, 1, 'tit', 'Agrupar', 'rotina'], [1, 1, 'cha', 'Encaixar', 'urgente · menor impacto']];
+    let s = `<svg viewBox="0 0 ${W} ${H}">${gdefs(u)}`;
+    Q.forEach(([qx, qy, k, t, d]) => { const x = m.l + qx * hw, y = m.t + qy * hh; s += `<rect x="${x + 2}" y="${y + 2}" width="${hw - 4}" height="${hh - 4}" rx="10" fill="url(#${u}${k})" opacity=".92"/><text x="${x + 12}" y="${y + 20}" font-family="Manrope" font-weight="800" font-size="12.5" fill="#fff">${t}</text>${hw > 150 ? `<text x="${x + 12}" y="${y + 34}" font-size="10" fill="rgba(255,255,255,.8)">${d}</text>` : ''}`; });
+    s += `<text x="${m.l + w / 2}" y="${H - 4}" text-anchor="middle" font-size="10.5" fill="#6A7380" font-weight="600">urgência →</text><text transform="translate(12 ${m.t + h / 2}) rotate(-90)" text-anchor="middle" font-size="10.5" fill="#6A7380" font-weight="600">impacto →</text>`;
+    const cnt = {}; items.forEach(it => { const qx = it.urg ? 1 : 0, qy = it.imp ? 0 : 1, key = qx + '' + qy, j = cnt[key] = (cnt[key] || 0) + 1;
+      const per = Math.max(1, Math.floor((hw - 24) / 24)), col = (j - 1) % per, row = Math.floor((j - 1) / per);
+      const x = m.l + qx * hw + 20 + col * 24, y = m.t + qy * hh + 52 + row * 24;
+      if (y < m.t + (qy + 1) * hh - 8) s += `<g class="pm" data-pm="${it.id}" style="cursor:pointer" ${tipA(it.t)}><circle cx="${x}" cy="${y}" r="9.5" fill="#fff" ${it.on ? 'stroke="#1D2530" stroke-width="2.5"' : ''}/><circle cx="${x}" cy="${y}" r="5.5" fill="${it.done ? '#68C4A5' : it.blk ? '#9D4A35' : '#25313F'}"/></g>`; });
+    return s + '</svg>';
+  };
+}
+/* jornada em onda: cinco etapas sobre uma curva contínua */
+function waveJourney(stages, sel) {
+  return (W, H) => {
+    const u = GID(), n = stages.length, X = i => 50 + (W - 100) * i / (n - 1), mid = H * .42, A = H * .16, Y = i => mid + (i % 2 ? A : -A);
+    let d = `M0,${mid}`; for (let i = 0; i < n; i++) { const px = i ? X(i - 1) : 0, py = i ? Y(i - 1) : mid; d += ` C${(px + X(i)) / 2},${py} ${(px + X(i)) / 2},${Y(i)} ${X(i)},${Y(i)}`; } d += ` C${(X(n - 1) + W) / 2},${Y(n - 1)} ${(X(n - 1) + W) / 2},${mid} ${W},${mid}`;
+    let s = `<svg viewBox="0 0 ${W} ${H}">${gdefs(u)}<linearGradient id="${u}w" x1="0" x2="1">${stages.map((st, i) => `<stop offset="${i / (n - 1)}" stop-color="${G[st.k][1]}"/>`).join('')}</linearGradient><path d="${d}" fill="none" stroke="url(#${u}w)" stroke-width="14" stroke-linecap="round" opacity=".9"/><path d="${d}" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="2 8" opacity=".8"/>`;
+    stages.forEach((st, i) => { const x = X(i), y = Y(i), on = st.id === sel, up = !(i % 2);
+      s += `<g class="wj" data-wj="${st.id}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="${on ? 22 : 18}" fill="url(#${u}${st.k})" stroke="#fff" stroke-width="4"/><text x="${x}" y="${y + 5}" text-anchor="middle" font-family="Manrope" font-weight="800" font-size="13" fill="#fff">${i + 1}</text>
+       <text x="${x}" y="${up ? y + 44 : y - 48}" text-anchor="middle" font-family="Manrope" font-weight="800" font-size="13.5" fill="${on ? G[st.k][0] : '#1D2530'}">${esc(st.n)}</text><text x="${x}" y="${up ? y + 60 : y - 32}" text-anchor="middle" font-size="11.5" fill="#6A7380">${esc(st.s)}</text></g>`; });
+    return s + '</svg>';
+  };
+}
+/* barras horizontais empilhadas de composição (ex.: formatos) */
+function stackBar(parts) {
+  return (W, H) => { const u = GID(), tot = parts.reduce((a, p) => a + p.v, 0) || 1; let x = 0, s = `<svg viewBox="0 0 ${W} ${H}">${gdefs(u)}`;
+    parts.forEach(p => { const w = p.v / tot * W; if (w > 0) s += `<rect x="${x + 1}" y="0" width="${Math.max(0, w - 2)}" height="${H}" rx="5" fill="url(#${u}${p.k})" ${tipA(`${p.n}: ${p.v}`)}/>${w > 40 ? `<text x="${x + 8}" y="${H / 2 + 4}" font-size="11" font-weight="700" fill="#fff">${p.v}</text>` : ''}`; x += w; });
+    return s + '</svg>'; };
+}

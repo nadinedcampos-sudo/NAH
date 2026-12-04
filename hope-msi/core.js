@@ -306,7 +306,7 @@ function render() {
 }
 function renderNav() {
   const cnt = { operacao: tasks().filter(t => t.date === opDefault() && taskState(t) !== 'concluida').length, vendas: S.opps.filter(o => o.proximoRetorno && o.proximoRetorno < TODAY() && !['Venda', 'Perdida'].includes(o.etapa)).length };
-  $('#nav').innerHTML = DEPTS.map(d => `<div class="dep"><div class="dh" data-ctxd="${d.n}" tabindex="0"><i style="background:${G[d.k][1]}"></i><span>${d.n}</span></div>${d.envs.map(e => `<button class="ni ${UI.r === e ? 'on' : ''}" style="--acc:${G[ENV[e].k][0]}" data-go="${e}" data-ctxe="${e}" type="button">${ICO[e]}<span>${ENV[e].n}</span>${cnt[e] ? `<em class="cnt">${cnt[e]}</em>` : ''}</button>`).join('')}</div>`).join('');
+  $('#nav').innerHTML = DEPTS.map(d => `<div class="dep"><div class="dh" data-ctxd="${d.n}" tabindex="0"><i style="background:${G[d.k][1]}"></i><span>${d.n}</span></div>${d.envs.map(e => `<button class="ni ${UI.r === e ? 'on' : ''}" style="--acc:${G[ENV[e].k][0]};--acc2:${G[ENV[e].k][1]}" data-go="${e}" data-ctxe="${e}" type="button">${ICO[e]}<span>${ENV[e].n}</span>${cnt[e] ? `<em class="cnt">${cnt[e]}</em>` : ''}</button>`).join('')}</div>`).join('');
 }
 function renderTop() {
   const E = ENV[UI.r]; const T = UI.r === 'estudio' && UI.st.tema ? temaById(UI.st.tema) : null;
@@ -454,3 +454,26 @@ const themePiecesSeed = id => D.PECAS.filter(p => p.tema === id);
 
 /* ---------- inicialização ---------- */
 function boot() { load(); loadUI(); parseHash(); if (!location.hash) location.hash = UI.r; bindGlobal(); render(); setTimeout(initDb, 50); }
+
+/* ===== indicadores visuais ===== */
+const KI = {
+  meta: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>',
+  money: '<svg viewBox="0 0 24 24"><path d="M12 3v18M17 7.5c0-1.9-2.2-3-5-3s-5 1.1-5 3 2.2 2.7 5 3.2 5 1.4 5 3.3-2.2 3.3-5 3.3-5-1.2-5-3.1"/></svg>',
+  doc: '<svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>',
+  ads: '<svg viewBox="0 0 24 24"><path d="M3 11v2l13 5V6z"/><path d="M16 9a3 3 0 010 6M7 13l1.5 6h3L10 14"/></svg>',
+  conv: '<svg viewBox="0 0 24 24"><path d="M4 5h16l-6 8v6l-4-2v-4z"/></svg>',
+  roas: '<svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>',
+  chat: '<svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>',
+  user: '<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>',
+  cal: '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+  play: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l6 3.5-6 3.5z"/></svg>',
+  check: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg>',
+  tool: '<svg viewBox="0 0 24 24"><path d="M14 6a4 4 0 105 5l-8 8-3-3z"/></svg>',
+  clock: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  alert: '<svg viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg>'
+};
+function kpiC(o) {
+  const tag = o.go ? 'button' : 'div';
+  return `<${tag} class="kpi" ${o.go ? `type="button" data-kgo="${o.go}"` : ''} style="${gv(o.k)}${o.go ? '' : ';cursor:default'}"><div class="top2"><span class="ic">${KI[o.ic] || KI.meta}</span><div class="lb">${o.lb}</div>${o.dl ? `<span class="dl">${o.dl}</span>` : ''}</div><div class="v num">${o.v}</div><div class="s">${o.s || ''}</div><div class="spk">${o.sp && o.sp.some(x => x > 0) ? spark(o.sp, o.k) : '<svg class="spark" viewBox="0 0 120 34" preserveAspectRatio="none" width="100%" height="34"><line x1="0" y1="30" x2="120" y2="30" stroke="#D6D1C6" stroke-dasharray="3 4" vector-effect="non-scaling-stroke"/></svg>'}</div></${tag}>`;
+}
+function miniC(v, l, k, ic) { return `<div class="mini" style="${gv(k)}"><span class="ic">${KI[ic] || KI.meta}</span><div><div class="v num">${v}</div><div class="l">${l}</div></div></div>`; }
