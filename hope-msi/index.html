@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HOPE Marketing &amp; Sales Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app" id="app">
+  <aside class="side" id="side">
+    <div class="brand"><div class="mk">HO</div><div><b>HOPE</b><span>Marketing &amp; Sales Intelligence</span></div></div>
+    <nav class="nav" id="nav" aria-label="Departamentos"></nav>
+    <div class="sfoot"><button class="ni" id="colBtn" type="button" aria-label="Recolher menu"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><span>Recolher menu</span></button></div>
+  </aside>
+  <div class="main">
+    <header class="top" id="top">
+      <button class="btn ghost sm" id="mobBtn" type="button" aria-label="Menu" style="display:none">☰</button>
+      <div class="crumb" id="crumb"></div>
+      <div class="tsp"></div>
+      <div class="sel"><label for="selCamp">Campanha</label><select id="selCamp"></select></div>
+      <div class="sel"><label for="selPer">Período</label><select id="selPer"></select></div>
+      <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="Buscar temas, tarefas, clientes…" autocomplete="off" aria-label="Busca global"><div class="sres" id="sres" hidden></div></div>
+      <button class="modepill" id="modeBtn" type="button"><i></i><span id="modeTxt">Base real</span></button>
+    </header>
+    <main class="view" id="view"><div class="wrap"><p class="mut">Carregando a central…</p></div></main>
+    <aside class="drawer" id="drawer" aria-label="Painel de detalhes"><div class="dwh" id="dwh"></div><div class="dwb" id="dwb"></div></aside>
+  </div>
+</div>
+<div id="ctx" class="ctx" hidden></div>
+<div id="tip" class="tip" hidden></div>
+<div id="toast" class="toast" hidden></div>
+<script src="data.js"></script>
+<script src="core.js"></script>
+<script src="charts.js"></script>
+<script src="v-gestao.js"></script>
+<script src="v-marketing.js"></script>
+<script src="v-comercial.js"></script>
+<script>boot();</script>
+</body>
+</html>
