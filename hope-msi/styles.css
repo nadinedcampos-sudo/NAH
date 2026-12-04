@@ -404,3 +404,58 @@ h1{font-size:28px}
 .crumb{flex:none}
 .search{width:min(250px,18vw)}
 @media (max-width:1560px){.sel label{display:none}}
+
+/* menu de seções dentro de cartões (Configurações): fora do menu lateral escuro */
+.card .ni{color:var(--ink2,#3A4656)}
+.card .ni svg{stroke:currentColor}
+.card .ni:hover{background:var(--mineral)}
+.card .ni.on{background:var(--mineral);color:var(--ink);box-shadow:none}
+.card .ni .cnt{background:#F3E3CF;color:#9D4A35}
+
+/* =================== celular (até 760px) =================== */
+#mobBtn{display:none}
+.mobShade{display:none}
+@media (max-width:760px){
+  .app{display:block;height:100dvh}
+  .main{height:100dvh;min-width:0}
+  .side{display:none}
+  .app.mob .side{display:flex;position:fixed;inset:0 auto 0 0;z-index:90;width:min(280px,84vw);height:100dvh;overflow-y:auto}
+  .app.mob .mobShade{display:block;position:fixed;inset:0;z-index:89;background:rgba(20,26,34,.45)}
+  .app.mob .ni span,.app.mob .dep>.dh span,.app.mob .ni .cnt{display:revert}
+  .app.mob .brand div:not(.mk){display:block}
+  .app.mob .ni{justify-content:flex-start}
+  .app.mob .sfoot{display:none}
+  #mobBtn{display:inline-flex!important;flex:none;font-size:18px;width:38px;height:38px;justify-content:center}
+  .top{gap:8px;padding:0 10px}
+  .top .sel,.top .cmpT,.tsp{display:none}
+  .crumb{flex:1 1 auto;min-width:0;overflow:hidden}
+  .crumb .d,.crumb .sep{display:none}
+  .crumb b{overflow:hidden;text-overflow:ellipsis;font-size:14px}
+  .search{width:auto;min-width:0;flex:0 1 128px}
+  .search input{font-size:16px;padding-left:30px}
+  .search input::placeholder{font-size:13px}
+  .search:focus-within{position:absolute;left:10px;right:10px;top:12px;z-index:60;flex:none}
+  .sres{right:0;max-height:60vh}
+  .modepill{display:inline-flex!important;flex:none;padding:0 8px}
+  .modepill span{display:none}
+  .drawer,.drawer.wide{width:100vw;border-left:0}
+  .ctx{width:min(330px,calc(100vw - 20px))}
+  .tip{max-width:min(280px,calc(100vw - 20px))}
+
+  .seg,.wtabs{display:flex;max-width:100%;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .seg::-webkit-scrollbar,.wtabs::-webkit-scrollbar{display:none}
+  .seg button,.wtabs button{flex:none}
+  .ch{flex-wrap:wrap;align-items:flex-start;padding:12px 14px 0}
+  .ch>*{min-width:0}
+  .ch .legend{width:100%}
+  .psum{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .psum>.wide{grid-column:span 2}
+  .mobx{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .mobx>.fig{min-width:var(--mw,640px)}
+  .kpi{position:relative}
+  .kpi .dl{position:absolute;top:8px;right:8px}
+  .kpi .lb{min-width:0}
+  .scroll>table{min-width:620px}
+  nav.card.c3{display:flex;overflow-x:auto;gap:4px;scrollbar-width:none}
+  nav.card.c3 .ni{flex:none;width:auto;white-space:nowrap}
+}

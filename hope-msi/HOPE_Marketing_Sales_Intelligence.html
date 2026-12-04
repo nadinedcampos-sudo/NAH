@@ -415,6 +415,61 @@ h1{font-size:28px}
 .search{width:min(250px,18vw)}
 @media (max-width:1560px){.sel label{display:none}}
 
+/* menu de seções dentro de cartões (Configurações): fora do menu lateral escuro */
+.card .ni{color:var(--ink2,#3A4656)}
+.card .ni svg{stroke:currentColor}
+.card .ni:hover{background:var(--mineral)}
+.card .ni.on{background:var(--mineral);color:var(--ink);box-shadow:none}
+.card .ni .cnt{background:#F3E3CF;color:#9D4A35}
+
+/* =================== celular (até 760px) =================== */
+#mobBtn{display:none}
+.mobShade{display:none}
+@media (max-width:760px){
+  .app{display:block;height:100dvh}
+  .main{height:100dvh;min-width:0}
+  .side{display:none}
+  .app.mob .side{display:flex;position:fixed;inset:0 auto 0 0;z-index:90;width:min(280px,84vw);height:100dvh;overflow-y:auto}
+  .app.mob .mobShade{display:block;position:fixed;inset:0;z-index:89;background:rgba(20,26,34,.45)}
+  .app.mob .ni span,.app.mob .dep>.dh span,.app.mob .ni .cnt{display:revert}
+  .app.mob .brand div:not(.mk){display:block}
+  .app.mob .ni{justify-content:flex-start}
+  .app.mob .sfoot{display:none}
+  #mobBtn{display:inline-flex!important;flex:none;font-size:18px;width:38px;height:38px;justify-content:center}
+  .top{gap:8px;padding:0 10px}
+  .top .sel,.top .cmpT,.tsp{display:none}
+  .crumb{flex:1 1 auto;min-width:0;overflow:hidden}
+  .crumb .d,.crumb .sep{display:none}
+  .crumb b{overflow:hidden;text-overflow:ellipsis;font-size:14px}
+  .search{width:auto;min-width:0;flex:0 1 128px}
+  .search input{font-size:16px;padding-left:30px}
+  .search input::placeholder{font-size:13px}
+  .search:focus-within{position:absolute;left:10px;right:10px;top:12px;z-index:60;flex:none}
+  .sres{right:0;max-height:60vh}
+  .modepill{display:inline-flex!important;flex:none;padding:0 8px}
+  .modepill span{display:none}
+  .drawer,.drawer.wide{width:100vw;border-left:0}
+  .ctx{width:min(330px,calc(100vw - 20px))}
+  .tip{max-width:min(280px,calc(100vw - 20px))}
+
+  .seg,.wtabs{display:flex;max-width:100%;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .seg::-webkit-scrollbar,.wtabs::-webkit-scrollbar{display:none}
+  .seg button,.wtabs button{flex:none}
+  .ch{flex-wrap:wrap;align-items:flex-start;padding:12px 14px 0}
+  .ch>*{min-width:0}
+  .ch .legend{width:100%}
+  .psum{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .psum>.wide{grid-column:span 2}
+  .mobx{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .mobx>.fig{min-width:var(--mw,640px)}
+  .kpi{position:relative}
+  .kpi .dl{position:absolute;top:8px;right:8px}
+  .kpi .lb{min-width:0}
+  .scroll>table{min-width:620px}
+  nav.card.c3{display:flex;overflow-x:auto;gap:4px;scrollbar-width:none}
+  nav.card.c3 .ni{flex:none;width:auto;white-space:nowrap}
+}
+
 </style>
 </head>
 <body>
@@ -424,9 +479,10 @@ h1{font-size:28px}
     <nav class="nav" id="nav" aria-label="Departamentos"></nav>
     <div class="sfoot"><button class="ni" id="colBtn" type="button" aria-label="Recolher menu"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><span>Recolher menu</span></button></div>
   </aside>
+  <div class="mobShade" id="mobShade"></div>
   <div class="main">
     <header class="top" id="top">
-      <button class="btn ghost sm" id="mobBtn" type="button" aria-label="Menu" style="display:none">☰</button>
+      <button class="btn ghost sm" id="mobBtn" type="button" aria-label="Abrir menu">☰</button>
       <div class="crumb" id="crumb"></div>
       <div class="tsp"></div>
       <div class="sel"><label for="selCamp">Campanha</label><select id="selCamp"></select></div>
@@ -453,7 +509,16 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const uid = (p = 'r') => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-const num = v => { if (v === '' || v == null) return NaN; const n = typeof v === 'number' ? v : parseFloat(String(v).replace(/\./g, '').replace(',', '.')); return isNaN(n) ? NaN : n; };
+/* número em formato brasileiro ou internacional: "4.700", "4.990,50", "R$ 10.500,00", "9800.00" */
+const num = v => {
+  if (v === '' || v == null) return NaN; if (typeof v === 'number') return isNaN(v) ? NaN : v;
+  let t = String(v).replace(/[^\d,.\-]/g, ''); if (!/\d/.test(t)) return NaN;
+  const c = t.lastIndexOf(','), d = t.lastIndexOf('.');
+  if (c > -1 && d > -1) t = c > d ? t.replace(/\./g, '').replace(',', '.') : t.replace(/,/g, '');
+  else if (c > -1) t = /^-?\d{1,3}(,\d{3}){2,}$/.test(t) ? t.replace(/,/g, '') : t.replace(/,/g, '.');
+  else if (d > -1 && /^-?\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, '');
+  const n = parseFloat(t); return isNaN(n) ? NaN : n;
+};
 const has = v => !isNaN(num(v));
 const brl = (v, dec = 0) => isNaN(v) ? 'Sem dados' : 'R$ ' + v.toLocaleString('pt-BR', { minimumFractionDigits: dec, maximumFractionDigits: dec });
 const brlK = v => isNaN(v) ? 'Sem dados' : v >= 1000 ? 'R$ ' + (v / 1000).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + ' mil' : brl(v);
@@ -851,8 +916,8 @@ function bindGlobal() {
   $('#modeBtn').addEventListener('click', () => modeDrawer());
   $('#colBtn').addEventListener('click', () => { $('#app').classList.toggle('col'); setTimeout(() => drawCharts(), 250); });
   $('#mobBtn').addEventListener('click', () => $('#app').classList.toggle('mob'));
-  window.addEventListener('hashchange', () => { parseHash(); closeDrawer(); render(); });
-  if (innerWidth < 760) $('#mobBtn').style.display = '';
+  $('#mobShade').addEventListener('click', () => $('#app').classList.remove('mob'));
+  window.addEventListener('hashchange', () => { $('#app').classList.remove('mob'); parseHash(); closeDrawer(); render(); });
 }
 function modeDrawer() {
   openDrawer(`<div class="ey">Base de dados</div><h2>${MODE === 'demo' ? 'Demonstração' : 'Base real'}</h2>`,
@@ -1515,7 +1580,7 @@ VIEWS.estrategia = () => {
   const seg = segH('es.mode', m, [['mapa', 'Mapa de conexões'], ['jornada', 'Jornada'], ['treemap', 'Treemap'], ['sunburst', 'Sunburst'], ['matriz', 'Matriz'], ['reverso', 'Plano reverso']]);
   const stageBar = `<div class="jblocks">${STAGES.map(([n, ids, k]) => `<button type="button" class="jb ${sel === n ? 'on' : sel ? 'dim' : ''}" data-stg="${sel === n ? '' : n}" style="${gv(k)}"><b>${STAGE_LABEL[n]}</b><span class="d">${esc(short(D.ETAPAS_CONTEUDO[n] || '', 64))}</span><span class="n">${ids.join(' • ')}</span></button>`).join('')}</div>`;
   let body = '';
-  if (m === 'mapa') body = `<section class="card c8"><div class="ch"><h3>Do objetivo à conversão</h3><span class="small mut">clique em um tema para abrir a ficha</span></div><div class="pad">${fig(stratMap(sel), 560)}</div></section>${stagePanel(sel)}`;
+  if (m === 'mapa') body = `<section class="card c8"><div class="ch"><h3>Do objetivo à conversão</h3><span class="small mut">clique em um tema para abrir a ficha</span></div><div class="pad mobx" style="--mw:700px">${fig(stratMap(sel), 560)}</div></section>${stagePanel(sel)}`;
   if (m === 'treemap') body = `<section class="card c8"><div class="ch"><h3>Os dez temas por etapa</h3><span class="small mut">área proporcional ao número de peças programadas</span></div><div class="pad">${fig(treemap(TEMAS.map(t => { const st = stageOf(t.id); return { id: t.id, code: 'Tema ' + t.id, n: t.titulo, v: themePieces(t.id).length + 1, k: st[2], dim: sel && st[0] !== sel, tip: `${t.titulo} · ${t.duvida}`, foot: `${themePieces(t.id).length} peças · ${themeStatus(t.id)[0]}` }; })), 520)}</div></section>${stagePanel(sel)}`;
   if (m === 'sunburst') body = `<section class="card c8"><div class="ch"><h3>Campanha → etapa → tema → formato</h3></div><div class="pad">${fig(sunburst({ n: 'Campanha PPF', sub: `${events().filter(e => e.tema).length} peças`, children: STAGES.map(([n, ids, k]) => ({ n: STAGE_LABEL[n], k, tip: n, children: ids.map(id => ({ n: 'Tema ' + id, tema: id, k, tip: temaById(id).titulo, children: themePieces(id).map(e => ({ n: e.formato, short: e.formato.slice(0, 3), k, v: 1, tema: id, tip: `${e.titulo} · ${fd(e.data)}` })) })) })) }), 540)}</div></section>${stagePanel(sel)}`;
   if (m === 'matriz') body = `<section class="card c8"><div class="ch"><h3>Matriz estratégica</h3><span class="small mut">posição na jornada × prova exigida</span></div><div class="pad">${fig(stratMatrix(sel), 520)}</div></section>${stagePanel(sel)}`;
@@ -2072,6 +2137,23 @@ function mensagens() {
 /* ======================= CONFIGURAÇÕES ======================= */
 const CSV_COLS = ['nome', 'contato', 'modelo', 'ano', 'pintura', 'uso', 'prazo', 'origem', 'campanha', 'cobertura', 'etapa', 'dataEntrada', 'dataQualificada', 'dataOrcamento', 'dataFechamento', 'valorOrcado', 'valorFechado', 'valorRecebido', 'responsavel', 'proximoRetorno'];
 const toCSV = rows => [CSV_COLS.join(';')].concat(rows.map(r => CSV_COLS.map(k => { const v = String(r[k] ?? ''); return /[;"\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(';'))).join('\n');
+/* importação: Excel no Windows salva em Windows-1252; o modelo e o Google Planilhas, em UTF-8 */
+function decodeCSV(buf) { let t; try { t = new TextDecoder('utf-8', { fatal: true }).decode(buf); } catch (e) { t = new TextDecoder('windows-1252').decode(buf); } return t.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n'); }
+const fold = v => String(v || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const CSV_ALIAS = { cliente: 'nome', nomedocliente: 'nome', whatsapp: 'contato', telefone: 'contato', celular: 'contato', fone: 'contato', veiculo: 'modelo', carro: 'modelo', anomodelo: 'ano', condicaodapintura: 'pintura', rotina: 'uso', canal: 'origem', pacote: 'cobertura', status: 'etapa', estagio: 'etapa', entrada: 'dataEntrada', qualificacao: 'dataQualificada', fechamento: 'dataFechamento', orcado: 'valorOrcado', valordoorcamento: 'valorOrcado', fechado: 'valorFechado', valordavenda: 'valorFechado', recebido: 'valorRecebido', retorno: 'proximoRetorno', dataderetorno: 'proximoRetorno' };
+const CSV_KEY = Object.fromEntries(CSV_COLS.map(k => [fold(k), k]));
+const csvCol = x => { const f = fold(x).replace(/[^a-z0-9]/g, ''); return CSV_KEY[f] || CSV_ALIAS[f] || CSV_KEY[f.replace(/^(data|valor)(de|da|do)/, '$1')] || ''; };
+const csvDate = v => { if (!v) return ''; let y, mo, d, m = v.match(/^(\d{4})-(\d{1,2})-(\d{1,2})(T[\d:.]+Z?)?$/); if (m) [y, mo, d] = [m[1], m[2], m[3]]; else { m = v.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2}|\d{4})$/); if (!m) return null; [d, mo, y] = [m[1], m[2], m[3].length === 2 ? '20' + m[3] : m[3]]; }
+  const iso = `${y}-${mo.padStart(2, '0')}-${d.padStart(2, '0')}`, t = new Date(iso + 'T12:00:00'); return !isNaN(t) && t.getMonth() + 1 === +mo && t.getDate() === +d ? iso : null; };
+function csvClean(o) {
+  const warn = [];
+  ['dataEntrada', 'dataQualificada', 'dataOrcamento', 'dataFechamento', 'proximoRetorno'].forEach(k => { if (!o[k]) return; const d = csvDate(o[k]); if (d === null) { warn.push(`data “${o[k]}” não lida`); o[k] = ''; } else o[k] = d; });
+  ['valorOrcado', 'valorFechado', 'valorRecebido'].forEach(k => { if (!o[k]) return; const n = num(o[k]); if (isNaN(n)) { warn.push(`valor “${o[k]}” não lido`); o[k] = ''; } else o[k] = String(n).replace('.', ','); });
+  if (o.etapa) { const g = fold(o.etapa).trim(), e = Object.keys(ORD).find(x => fold(x) === g) || (/conversa|contato|novo/.test(g) ? 'Conversa' : /qualific/.test(g) ? 'Qualificada' : /orcament|proposta/.test(g) ? 'Orçamento' : /fechad|vendid|venda|ganh/.test(g) ? 'Venda' : /perd/.test(g) ? 'Perdida' : ''); if (!e) { warn.push(`etapa “${o.etapa}” desconhecida, ficou Conversa`); o.etapa = ''; } else o.etapa = e; }
+  if (o.cobertura) { const c = ['Frontal', 'Full', 'A definir'].find(x => fold(x) === fold(o.cobertura).trim()) || (/complet|full/.test(fold(o.cobertura)) ? 'Full' : /front/.test(fold(o.cobertura)) ? 'Frontal' : ''); if (!c) { warn.push(`cobertura “${o.cobertura}” desconhecida`); o.cobertura = ''; } else o.cobertura = c; }
+  if (o.etapa === 'Venda' && !o.dataFechamento) warn.push('venda sem data de fechamento');
+  return { o, warn };
+}
 function parseCSV(txt) { const rows = []; let row = [], f = '', q = false; const sep = txt.split('\n')[0].includes(';') ? ';' : ','; for (let i = 0; i < txt.length; i++) { const c = txt[i]; if (q) { if (c === '"' && txt[i + 1] === '"') { f += '"'; i++; } else if (c === '"') q = false; else f += c; } else if (c === '"') q = true; else if (c === sep) { row.push(f); f = ''; } else if (c === '\n') { row.push(f.replace(/\r$/, '')); rows.push(row); row = []; f = ''; } else f += c; } if (f || row.length) { row.push(f); rows.push(row); } return rows.filter(r => r.some(x => x.trim())); }
 VIEWS.config = () => {
   const c = S.config, sec = UI.cf.sec || 'empresa'; const P = pendencias();
@@ -2114,11 +2196,14 @@ VIEWS.config_after = () => {
   const ct = $('#csvTpl'); if (ct) ct.onclick = () => offerDownload('hope-oportunidades-modelo.csv', toCSV([]), 'text/csv');
   const ce = $('#csvExp'); if (ce) ce.onclick = () => offerDownload(`hope-oportunidades-${st}.csv`, toCSV(S.opps), 'text/csv');
   const bi = $('#bkImp'); if (bi) bi.onchange = async () => { const f = bi.files[0]; if (!f) return; try { const d = JSON.parse(await f.text()); if (!d || !d.config) throw 0; $('#impPrev').innerHTML = `<div class="callout saf"><div class="t">Prévia do backup</div><p class="small">${(d.opps || []).length} oportunidades · ${(d.ads || []).length} anúncios · ${Object.keys(d.tk || {}).length} tarefas com registro · atualizado em ${d.updated ? new Date(d.updated).toLocaleString('pt-BR') : '—'}</p><div class="row" style="margin-top:8px"><button class="btn pri sm" type="button" id="bkOk">Substituir a base atual</button><button class="btn sm" type="button" id="bkNo">Cancelar</button></div></div>`; $('#bkOk').onclick = () => { S = normalize(d); save('Backup restaurado'); render(); }; $('#bkNo').onclick = () => $('#impPrev').innerHTML = ''; } catch (e) { toast('Arquivo inválido.'); } };
-  const ci = $('#csvImp'); if (ci) ci.onchange = async () => { const f = ci.files[0]; if (!f) return; const rows = parseCSV(await f.text()); if (rows.length < 2) { toast('CSV vazio.'); return; } const h = rows[0].map(x => x.trim()); const recs = rows.slice(1).map(r => Object.fromEntries(h.map((k, i) => [k, (r[i] || '').trim()])));
-    const key = o => (o.contato || '').replace(/\D/g, '') || ((o.nome || '') + '|' + (o.modelo || '')).toLowerCase(); const ex = new Set(S.opps.map(key)); const seen = new Set();
-    const L = recs.map(o => { const k = key(o); const dup = ex.has(k) || seen.has(k); seen.add(k); const bad = !o.nome && !o.contato; return { o, dup, bad }; });
-    const okL = L.filter(x => !x.dup && !x.bad);
-    $('#impPrev').innerHTML = `<div class="callout saf"><div class="t">Prévia da importação</div><p class="small">${L.length} linhas · ${okL.length} novas · ${L.filter(x => x.dup).length} duplicadas (ignoradas) · ${L.filter(x => x.bad).length} sem nome e contato (ignoradas)</p><div class="scroll" style="max-height:220px;margin-top:8px"><table><thead><tr><th>Nome</th><th>Contato</th><th>Modelo</th><th>Etapa</th><th>Situação</th></tr></thead><tbody>${L.slice(0, 50).map(x => `<tr><td>${esc(x.o.nome)}</td><td>${esc(x.o.contato)}</td><td>${esc(x.o.modelo)}</td><td>${esc(x.o.etapa)}</td><td>${x.bad ? 'Incompleta' : x.dup ? 'Duplicada' : 'Nova'}</td></tr>`).join('')}</tbody></table></div><div class="row" style="margin-top:8px"><button class="btn pri sm" type="button" id="csvOk" ${okL.length ? '' : 'disabled'}>Importar ${okL.length}</button><button class="btn sm" type="button" id="csvNo">Cancelar</button></div></div>`;
+  const ci = $('#csvImp'); if (ci) ci.onchange = async () => { const f = ci.files[0]; ci.value = ''; if (!f) return; const rows = parseCSV(decodeCSV(await f.arrayBuffer())); if (rows.length < 2) { toast('CSV vazio.'); return; }
+    const h = rows[0].map(csvCol); const unk = rows[0].filter((x, i) => x.trim() && !h[i]);
+    if (!h.some(k => k === 'nome') && !h.some(k => k === 'contato')) { $('#impPrev').innerHTML = `<div class="callout cob"><div class="t">Cabeçalho não reconhecido</div><p class="small">A primeira linha precisa ter ao menos as colunas <b>nome</b> ou <b>contato</b>. Colunas lidas: ${esc(rows[0].join(' · '))}. Baixe o “Modelo CSV” para ver todas as colunas aceitas.</p></div>`; return; }
+    const recs = rows.slice(1).map(r => { const o = {}; h.forEach((k, i) => { if (k && !o[k]) o[k] = (r[i] || '').trim(); }); return csvClean(o); });
+    const key = o => (o.contato || '').replace(/\D/g, '').replace(/^55(?=\d{10,11}$)/, '') || ((o.nome || '') + '|' + (o.modelo || '')).toLowerCase(); const ex = new Set(S.opps.map(key)); const seen = new Set();
+    const L = recs.map(({ o, warn }) => { const bad = !o.nome && !o.contato; let dup = false; if (!bad) { const k = key(o); dup = ex.has(k) || seen.has(k); seen.add(k); } return { o, dup, bad, warn }; });
+    const okL = L.filter(x => !x.dup && !x.bad); const nw = okL.filter(x => x.warn.length).length;
+    $('#impPrev').innerHTML = `<div class="callout saf"><div class="t">Prévia da importação</div><p class="small">${L.length} linhas · ${okL.length} novas · ${L.filter(x => x.dup).length} duplicadas (ignoradas) · ${L.filter(x => x.bad).length} sem nome e contato (ignoradas)${nw ? ` · ${nw} com campos ajustados ou descartados` : ''}</p>${unk.length ? `<p class="xs mut">Colunas ignoradas: ${esc(unk.join(', '))}</p>` : ''}<div class="scroll" style="max-height:220px;margin-top:8px"><table><thead><tr><th>Nome</th><th>Contato</th><th>Modelo</th><th>Etapa</th><th class="r">Orçado</th><th class="r">Fechado</th><th>Situação</th></tr></thead><tbody>${L.slice(0, 50).map(x => `<tr><td>${esc(x.o.nome)}</td><td>${esc(x.o.contato)}</td><td>${esc(x.o.modelo)}</td><td>${esc(x.o.etapa)}</td><td class="r">${x.o.valorOrcado ? brl(num(x.o.valorOrcado)) : ''}</td><td class="r">${x.o.valorFechado ? brl(num(x.o.valorFechado)) : ''}</td><td>${x.bad ? 'Incompleta' : x.dup ? 'Duplicada' : 'Nova'}${x.warn.length && !x.bad && !x.dup ? `<div class="xs" style="color:var(--cob1)">${esc(x.warn.join('; '))}</div>` : ''}</td></tr>`).join('')}</tbody></table></div><div class="row" style="margin-top:8px"><button class="btn pri sm" type="button" id="csvOk" ${okL.length ? '' : 'disabled'}>Importar ${okL.length}</button><button class="btn sm" type="button" id="csvNo">Cancelar</button></div></div>`;
     $('#csvOk').onclick = () => { okL.forEach(({ o }) => S.opps.push(Object.assign({ id: uid('O'), origem: 'Sem atribuição', cobertura: 'A definir', etapa: 'Conversa', dataEntrada: TODAY(), responsavel: S.config.responsaveis[0], hist: [{ d: TODAY(), t: 'Importada por CSV' }] }, Object.fromEntries(Object.entries(o).filter(([k, v]) => CSV_COLS.includes(k) && v))))); save(`${okL.length} oportunidades importadas`); render(); };
     $('#csvNo').onclick = () => $('#impPrev').innerHTML = ''; };
   const md = $('#mdBtn'); if (md) md.onclick = () => setMode(MODE === 'demo' ? 'real' : 'demo');
