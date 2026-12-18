@@ -30,3 +30,6 @@ Arquivo único: `HOPE_Central_Estrategica_v4.html`. Abra no navegador. Os dados 
 - Perfil do Instagram (simulação): feed, destaques, fixados, filtros por situação/formato, evolução por semana. Seguidores, curtidas e resultados aparecem como "—": nada é inventado. Prévias tracejadas = ainda não publicadas.
 - Imagens de referência: só direção visual, direitos não liberados. Nada foi publicado, nenhum anúncio ativado.
 - Não feito: fichas próprias de Stories/Anúncio (usam o desenho anterior), grupos "Interações" e "Aparência", composições específicas por ambiente, teste em celular.
+
+## v4.2 a v4.4
+Banner por ambiente; filtros recolhidos; player de storyboard em Reel/Motion; palco de carrossel; mapas de dados (proporção, fluxo, calor); funil comercial visual; fichas em tela inteira de Stories e Anúncio; grupo Interações (hover e velocidade) na personalização. Arquivo único: HOPE_Central_Estrategica_UNICO.html na raiz.

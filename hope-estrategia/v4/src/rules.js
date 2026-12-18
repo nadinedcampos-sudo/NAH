@@ -37,7 +37,8 @@ function ruleCss(p,target){const o=[],add=(k,v)=>o.push(k+':'+v+'!important'),px
   if(p.opacity!=null&&p.opacity!=='')add('opacity',p.opacity/100);if(p.hid)add('display','none');if(p.sw!=null&&p.sw!=='')add('stroke-width',p.sw);if(p.stk)add('stroke',p.stk);return o.join(';')}
 function applyRules(){let st=document.getElementById('userRules');if(!st){st=document.createElement('style');st.id='userRules';document.head.appendChild(st)}
   const ord={g:0,p:1,t:2,m:3,k:4},rs=((S.ui&&S.ui.rules)||[]).slice().sort((a,b)=>ord[(a.scope||'g')[0]]-ord[(b.scope||'g')[0]]);
-  st.textContent=rs.map(r=>{const s=ruleSel(r),c=ruleCss(r.p||{},r.target);return s&&c?`${s}{${c}}`:''}).join('\n');applySel()}
+  const HV={lift:'transform:translateY(-3px)!important;box-shadow:0 12px 26px #0003!important',glow:'box-shadow:0 0 0 2px #C5A575,0 8px 24px #c5a57566!important',zoom:'transform:scale(1.025)!important',dim:'filter:brightness(.85)!important'};
+  st.textContent=rs.map(r=>{const s=ruleSel(r),p=r.p||{},c=ruleCss(p,r.target);let x=s&&c?`${s}{${c}}`:'';if(s&&p.hv&&HV[p.hv])x+=`\n${s}{transition:all ${p.tr||180}ms ease!important}\n${s}:hover{${HV[p.hv]}}`;else if(s&&p.tr!=null&&p.tr!=='')x+=`\n${s}{transition:all ${p.tr}ms ease!important}`;return x}).join('\n');applySel()}
 function applySel(){let st=document.getElementById('selHl');if(!st){st=document.createElement('style');st.id='selHl';document.head.appendChild(st)}
   const i=U.insp;st.textContent=(U.mode==='personalizar'&&i&&i.kind==='el')?`${ruleSel({target:i.target,scope:scopeOf(i)})}{outline:2px dashed var(--gold)!important;outline-offset:2px!important}`:''}
 /* ---- escopo da seleção ---- */
