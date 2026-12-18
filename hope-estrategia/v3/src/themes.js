@@ -67,7 +67,7 @@ contraste:{nome:'Alto contraste',desc:'Preto sobre branco, bordas grossas e core
 const STYORDER=Object.keys(STY);
 const SHADOWS={nenhuma:'none',sutil:'0 1px 3px #0000001a',media:'0 6px 18px #0000001f',forte:'0 14px 34px #0000003d',deslocada:'4px 4px 0 #00000026',brilho:'0 0 22px #4CC9F033'};
 /* ---- tema salvo no estado: { base, mix:{grupo:estiloId}, ov:{variável:valor}, nome } ---- */
-const defaultTheme=()=>({base:'executivo',mix:{},ov:{}});
+const defaultTheme=()=>({base:'editorial',mix:{},ov:{}});
 function resolveTheme(th){th=th||defaultTheme();const b=STY[th.base]||STY.executivo;const g=k=>(STY[(th.mix||{})[k]]||b)[k];
   const v=Object.assign({},g('pal'),g('tipo'),g('sup'),g('comp'),g('menu'),th.ov||{});return v}
 function themeCss(v){const m={};const px=k=>v[k]+'px';

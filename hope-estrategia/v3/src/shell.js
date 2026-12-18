@@ -25,7 +25,7 @@ function parseHash(){const m=location.hash.match(/^#([a-z]+)(?:\/([a-z]+))?(?:\?
 /* ===== tema ===== */
 /* ===== peças da tela ===== */
 function logoHtml(){return S.ui.logo?`<img class="logo" src="${S.ui.logo}" alt="Logotipo HOPE Autodetail">`:`<span class="logo mark" aria-label="Logotipo provisório"><b>H</b></span>`}
-function sidebar(){const pend=pendReal().length;return `<nav class="side" aria-label="Ambientes"><div class="brand">${logoHtml()}<div><b>HOPE Autodetail</b><small>Central estratégica</small></div></div>
+function sidebar(){const pend=pendReal().length;return `<nav class="side" aria-label="Ambientes"><div class="brand">${logoHtml()}<div><b>HOPE Autodetail</b><small>Central · v3</small></div></div>
  <ul>${orderedPages().map(p=>`<li><button class="nv${U.page===p.id?' on':''}" data-nav="${p.id}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${IC[S.ui.icons[p.id]]||IC[p.id]}"/></svg><span>${esc(pgName(p))}</span>${p.id==='biblioteca'&&pend?`<em title="Pendências que bloqueiam conteúdos">${pend}</em>`:''}</button></li>`).join('')}</ul>
  <div class="sidefoot"><p>Dados somente neste navegador. Nada é publicado, nenhum anúncio é ativado e nenhum gasto é autorizado por esta central.</p></div></nav>`}
 function topbar(){const p=curPage();return `<header class="top"><div class="ttl"><h1>${esc(pgName(p))}</h1><p>${esc(p.desc)}</p></div>

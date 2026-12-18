@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>HOPE Autodetail · Central Estratégica</title><meta name="claude:search" content="Central estratégica interativa de marketing para uma campanha de proteção automotiva no Instagram: estratégia, públicos, calendário de 30 conteúdos, produção, atendimento, funil e resultados. Tem modo Personalizar com 14 estilos visuais e inspetor de edição. Painel executivo editável, parecido com um dashboard de BI.">
 <style>
-/* HOPE Central Estratégica v2 — editorial, automotivo premium */
+/* HOPE Central Estratégica v3 — editorial, automotivo premium */
 :root{--card:#fff;--sunk:#F1EDE4;--sunk2:#EFEBE2;--sand:#EFE6D4;--line2:#ECE8DF;--tintb:#E3ECEF;--tintg:#E2F0E9;--tinto:#FBF0E4;--onink:#fff;--fm:ui-monospace,monospace;--tt:none;--ls:-.01em;--h1s:2rem;--lbl:none;--kw:600;--rs:8px;--bw:1px;--shadow:none;--side-bg:#1E2023;--side-ink:#EFEBE2;--side-mut:#B9B4A8;--side-line:#ffffff22;--side-hl:#ffffff1f;--bg:#F4F1EB;--paper:#FFFDF9;--ink:#25282C;--mut:#565B61;--line:#D6D3CD;--gold:#C5A575;--brown:#884421;--blue:#356780;--green:#28634E;--purple:#70518C;--r:14px;--base:14px;--ft:Georgia,serif;--fx:system-ui,sans-serif;--dark:#1E2023;--dark2:#2A2D31;--gap:18px;--pad:18px;--side:228px}
 [data-dens=compacta]{--gap:12px;--pad:12px}[data-dens=ampla]{--gap:26px;--pad:26px}
 *{box-sizing:border-box}html{font-size:var(--base)}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--fx);line-height:1.45;-webkit-font-smoothing:antialiased}
@@ -1051,7 +1051,7 @@ contraste:{nome:'Alto contraste',desc:'Preto sobre branco, bordas grossas e core
 const STYORDER=Object.keys(STY);
 const SHADOWS={nenhuma:'none',sutil:'0 1px 3px #0000001a',media:'0 6px 18px #0000001f',forte:'0 14px 34px #0000003d',deslocada:'4px 4px 0 #00000026',brilho:'0 0 22px #4CC9F033'};
 /* ---- tema salvo no estado: { base, mix:{grupo:estiloId}, ov:{variável:valor}, nome } ---- */
-const defaultTheme=()=>({base:'executivo',mix:{},ov:{}});
+const defaultTheme=()=>({base:'editorial',mix:{},ov:{}});
 function resolveTheme(th){th=th||defaultTheme();const b=STY[th.base]||STY.executivo;const g=k=>(STY[(th.mix||{})[k]]||b)[k];
   const v=Object.assign({},g('pal'),g('tipo'),g('sup'),g('comp'),g('menu'),th.ov||{});return v}
 function themeCss(v){const m={};const px=k=>v[k]+'px';
@@ -1073,7 +1073,7 @@ function miniDash(th){const v=resolveTheme(th),m=themeCss(v);const st=Object.ent
 function setTheme(fn,msg){mutateUI(()=>{S.ui.theme=S.ui.theme||defaultTheme();fn(S.ui.theme)},msg||'Estilo atualizado')}
 function themeSnapshot(nome){const t=clone(S.ui.theme||defaultTheme());return {id:'tm'+Date.now().toString(36),nome:nome||'Meu tema',base:t.base,mix:t.mix||{},ov:t.ov||{},rules:clone(S.ui.rules||[]),fav:false}}
 
-/* ===== HOPE Central Estratégica v2 — núcleo: estado, nomes, persistência, mídia ===== */
+/* ===== HOPE Central Estratégica v3 — núcleo: estado, nomes, persistência, mídia ===== */
 const KEY='hope_central_v3',KEY_V2='hope_central_v2',KEY_V1='hope_estrategia_v1',IDB='hope_central_v2_media';
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1168,7 +1168,7 @@ function load(){
   try{const raw=localStorage.getItem(KEY_V1);if(raw){const o=JSON.parse(raw);if(o&&o.contents){S=o;S.v=2;migrate();S.log.unshift({t:nowStamp(),m:'Dados da versão anterior importados para a nova versão'});save();return 'importado'}}}catch(e){}
   buildInitial();return 'novo'}
 function migrate(){const lg=S.ui||{};const d=defaultUI();S.ui=Object.assign(d,lg);S.ui.layout=S.ui.layout||{};S.ui.hist=S.ui.hist||[];S.ui.tree=S.ui.tree||{};S.ui.rules=S.ui.rules||[];S.ui.themes=S.ui.themes||[];S.ui.custom=S.ui.custom||{};S.ui.hiddenPages=S.ui.hiddenPages||[];S.ui.hiddenTabs=S.ui.hiddenTabs||{};S.ui.icons=S.ui.icons||{};
-  if(!lg.theme||!STY[lg.theme.base]){const th=defaultTheme();if(lg.preset==='editorial')th.base='editorial';
+  if(!lg.theme||!STY[lg.theme.base]){const th=defaultTheme();th.base='editorial';
     if(lg.cores){Object.entries(lg.cores).forEach(([k,v])=>{if(v&&P0[k]&&String(v).toUpperCase()!==String(STY[th.base].pal[k]||P0[k]).toUpperCase())th.ov[k]=v})}
     if(lg.raio!=null&&lg.raio!==STY[th.base].sup.r)th.ov.r=lg.raio;if(lg.base&&lg.base!==STY[th.base].comp.base)th.ov.base=lg.base;
     if(lg.fonteTitulo&&lg.fonteTitulo!==STY[th.base].tipo.ft)th.ov.ft=lg.fonteTitulo;if(lg.fonteTexto&&lg.fonteTexto!==STY[th.base].tipo.fx)th.ov.fx=lg.fonteTexto;
@@ -1562,7 +1562,7 @@ function parseHash(){const m=location.hash.match(/^#([a-z]+)(?:\/([a-z]+))?(?:\?
 /* ===== tema ===== */
 /* ===== peças da tela ===== */
 function logoHtml(){return S.ui.logo?`<img class="logo" src="${S.ui.logo}" alt="Logotipo HOPE Autodetail">`:`<span class="logo mark" aria-label="Logotipo provisório"><b>H</b></span>`}
-function sidebar(){const pend=pendReal().length;return `<nav class="side" aria-label="Ambientes"><div class="brand">${logoHtml()}<div><b>HOPE Autodetail</b><small>Central estratégica</small></div></div>
+function sidebar(){const pend=pendReal().length;return `<nav class="side" aria-label="Ambientes"><div class="brand">${logoHtml()}<div><b>HOPE Autodetail</b><small>Central · v3</small></div></div>
  <ul>${orderedPages().map(p=>`<li><button class="nv${U.page===p.id?' on':''}" data-nav="${p.id}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${IC[S.ui.icons[p.id]]||IC[p.id]}"/></svg><span>${esc(pgName(p))}</span>${p.id==='biblioteca'&&pend?`<em title="Pendências que bloqueiam conteúdos">${pend}</em>`:''}</button></li>`).join('')}</ul>
  <div class="sidefoot"><p>Dados somente neste navegador. Nada é publicado, nenhum anúncio é ativado e nenhum gasto é autorizado por esta central.</p></div></nav>`}
 function topbar(){const p=curPage();return `<header class="top"><div class="ttl"><h1>${esc(pgName(p))}</h1><p>${esc(p.desc)}</p></div>

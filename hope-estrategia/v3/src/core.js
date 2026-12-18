@@ -1,4 +1,4 @@
-/* ===== HOPE Central Estratégica v2 — núcleo: estado, nomes, persistência, mídia ===== */
+/* ===== HOPE Central Estratégica v3 — núcleo: estado, nomes, persistência, mídia ===== */
 const KEY='hope_central_v3',KEY_V2='hope_central_v2',KEY_V1='hope_estrategia_v1',IDB='hope_central_v2_media';
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -93,7 +93,7 @@ function load(){
   try{const raw=localStorage.getItem(KEY_V1);if(raw){const o=JSON.parse(raw);if(o&&o.contents){S=o;S.v=2;migrate();S.log.unshift({t:nowStamp(),m:'Dados da versão anterior importados para a nova versão'});save();return 'importado'}}}catch(e){}
   buildInitial();return 'novo'}
 function migrate(){const lg=S.ui||{};const d=defaultUI();S.ui=Object.assign(d,lg);S.ui.layout=S.ui.layout||{};S.ui.hist=S.ui.hist||[];S.ui.tree=S.ui.tree||{};S.ui.rules=S.ui.rules||[];S.ui.themes=S.ui.themes||[];S.ui.custom=S.ui.custom||{};S.ui.hiddenPages=S.ui.hiddenPages||[];S.ui.hiddenTabs=S.ui.hiddenTabs||{};S.ui.icons=S.ui.icons||{};
-  if(!lg.theme||!STY[lg.theme.base]){const th=defaultTheme();if(lg.preset==='editorial')th.base='editorial';
+  if(!lg.theme||!STY[lg.theme.base]){const th=defaultTheme();th.base='editorial';
     if(lg.cores){Object.entries(lg.cores).forEach(([k,v])=>{if(v&&P0[k]&&String(v).toUpperCase()!==String(STY[th.base].pal[k]||P0[k]).toUpperCase())th.ov[k]=v})}
     if(lg.raio!=null&&lg.raio!==STY[th.base].sup.r)th.ov.r=lg.raio;if(lg.base&&lg.base!==STY[th.base].comp.base)th.ov.base=lg.base;
     if(lg.fonteTitulo&&lg.fonteTitulo!==STY[th.base].tipo.ft)th.ov.ft=lg.fonteTitulo;if(lg.fonteTexto&&lg.fonteTexto!==STY[th.base].tipo.fx)th.ov.fx=lg.fonteTexto;

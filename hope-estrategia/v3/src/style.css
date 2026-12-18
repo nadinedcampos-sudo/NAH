@@ -1,4 +1,4 @@
-/* HOPE Central Estratégica v2 — editorial, automotivo premium */
+/* HOPE Central Estratégica v3 — editorial, automotivo premium */
 :root{--card:#fff;--sunk:#F1EDE4;--sunk2:#EFEBE2;--sand:#EFE6D4;--line2:#ECE8DF;--tintb:#E3ECEF;--tintg:#E2F0E9;--tinto:#FBF0E4;--onink:#fff;--fm:ui-monospace,monospace;--tt:none;--ls:-.01em;--h1s:2rem;--lbl:none;--kw:600;--rs:8px;--bw:1px;--shadow:none;--side-bg:#1E2023;--side-ink:#EFEBE2;--side-mut:#B9B4A8;--side-line:#ffffff22;--side-hl:#ffffff1f;--bg:#F4F1EB;--paper:#FFFDF9;--ink:#25282C;--mut:#565B61;--line:#D6D3CD;--gold:#C5A575;--brown:#884421;--blue:#356780;--green:#28634E;--purple:#70518C;--r:14px;--base:14px;--ft:Georgia,serif;--fx:system-ui,sans-serif;--dark:#1E2023;--dark2:#2A2D31;--gap:18px;--pad:18px;--side:228px}
 [data-dens=compacta]{--gap:12px;--pad:12px}[data-dens=ampla]{--gap:26px;--pad:26px}
 *{box-sizing:border-box}html{font-size:var(--base)}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--fx);line-height:1.45;-webkit-font-smoothing:antialiased}
