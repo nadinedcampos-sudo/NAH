@@ -5,7 +5,8 @@ const SEC=(si,t,sub)=>({id:'sec'+si,title:false,span:12,html:()=>`<div class="se
 const MERGE={
  'central.visao':[{it:['central.:cad','central.:hero','N:funil6','N:reg','central.:semana','central.:producao','central.:distrib']}],
  'central.prior':[{it:['central.:acoes','central.:bloqueios','central.:proximas','central.:gravacoes','central.:pub']}],
- 'estrategia.arq':[{t:'Posicionamento e arquitetura',s:'Do posicionamento ao conteúdo: o que sustenta cada camada.',it:['estrategia.mapa:*','estrategia.hier:*']},{t:'Públicos e mensagens',s:'Quem a campanha procura e o que dizer a cada pessoa.',it:['estrategia.msg:*']},{t:'Aquisição',s:'Como cada estratégia se transforma em contrato.',it:['estrategia.alav:*']}],
+ 'estrategia.arq':[{t:'Posicionamento e arquitetura',s:'Do posicionamento ao conteúdo: o que sustenta cada camada.',it:['estrategia.mapa:*','estrategia.hier:*']},{t:'Públicos e mensagens',s:'Quem a campanha procura e o que dizer a cada pessoa.',it:['estrategia.msg:*']}],
+ 'estrategia.aq':[{t:'Aquisição',s:'Como cada estratégia se transforma em contrato.',it:['estrategia.alav:*']}],
  'estrategia.jornada':[{t:'Jornada e níveis de consciência',s:'O que a pessoa pergunta, o que precisa ouvir e qual conteúdo responde.',it:['estrategia.jornada:*','estrategia.obj:niv']},{t:'Objeções',s:'Cada objeção, a resposta e o conteúdo que a enfrenta.',it:['estrategia.obj:obj','estrategia.obj:regra']},{t:'Como tudo se alimenta',it:['estrategia.fluxo:*']}],
  'estrategia.mapas':[{it:['estrategia.explorar:*','estrategia.dash:*']}],
  'editorial.cal':[{it:['editorial.cal:*','editorial.frentes:sem']}],
@@ -28,14 +29,16 @@ const MERGE={
  'config.pers':[{it:['config.aparencia:*']}],
  'config.dados':[{it:['config.estrutura:*','config.dados:*']}]
 };
-function baseMods(key){const M=MERGE[key];if(!M)return MODS[key]||[];const out=[];
+const SPANS={'central.visao':{funil6:8,reg:4,'central_~producao':6,'central_~distrib':6},'estrategia.aq':{'estrategia_alav~mix':6,'estrategia_alav~seg':6}};
+function baseMods(key){const o=baseMods0(key),sp=SPANS[key];if(sp)o.forEach((m,i)=>{if(sp[m.id])o[i]=Object.assign({},m,{span:sp[m.id]})});return o}
+function baseMods0(key){const M=MERGE[key];if(!M)return MODS[key]||[];const out=[];
   M.forEach((s,si)=>{if(s.t)out.push(SEC(si,s.t,s.s));s.it.forEach(r=>{const[k,id]=r.split(':');if(k==='N'){if(NEWM[id])out.push(NEWM[id]);return}
     (MODS[k]||[]).forEach(m=>{if(id==='*'||id===m.id)out.push(Object.assign({},m,{id:k.replace(/\./,'_')+'~'+m.id}))})})});return out}
 /* ===== páginas ===== */
 (function(){const T=(id,nome,desc,tabs)=>({id,nome,desc,tabs});
  const P=[
   T('central','Central de comando','Situação real da campanha, o que fazer agora e o que bloqueia a execução.',[['visao','Visão executiva'],['prior','Prioridades']]),
-  T('estrategia','Estratégia','Posicionamento, públicos, mensagens e jornada: tudo o que orienta os conteúdos.',[['arq','Arquitetura estratégica'],['jornada','Jornada do consumidor'],['mapas','Mapas e análises']]),
+  T('estrategia','Estratégia','Posicionamento, públicos, mensagens e jornada: tudo o que orienta os conteúdos.',[['arq','Posicionamento e públicos'],['aq','Aquisição'],['jornada','Jornada do consumidor'],['mapas','Mapas e análises']]),
   T('editorial','Planejamento','Calendário, cronograma, dependências e distribuição das 30 peças.',[['cal','Calendário integrado'],['cron','Cronograma'],['dist','Distribuição']]),
   T('studio','Estúdio de conteúdo','Galeria das peças, fichas completas e produção.',[['galeria','Galeria'],['perfil','Perfil do Instagram'],['producao','Produção']]),
   T('showroom','Showroom PPF','Ferramenta para explicar o PPF ao cliente: coberturas, camadas e pedido de orçamento.',[['cobertura','Cobertura e camadas'],['pacote','Frontal ou Full e orçamento']]),
@@ -47,7 +50,7 @@ function baseMods(key){const M=MERGE[key];if(!M)return MODS[key]||[];const out=[
  PAGES.length=0;P.forEach(p=>PAGES.push(p))})();
 IC.showroom='M4 15l2-5h12l2 5M6 15v3M18 15v3M3 15h18M8 10l1.5-3h5L16 10';
 /* nomes antigos de abas continuam funcionando em links e endereços salvos */
-const ALIAS={'central.':'visao','estrategia.mapa':'arq','estrategia.hier':'arq','estrategia.msg':'arq','estrategia.alav':'arq','estrategia.fluxo':'jornada','estrategia.jornada':'jornada','estrategia.obj':'jornada','estrategia.explorar':'mapas','estrategia.dash':'mapas',
+const ALIAS={'central.':'visao','estrategia.mapa':'arq','estrategia.hier':'arq','estrategia.msg':'arq','estrategia.alav':'aq','estrategia.fluxo':'jornada','estrategia.jornada':'jornada','estrategia.obj':'jornada','estrategia.explorar':'mapas','estrategia.dash':'mapas',
  'editorial.cal':'cal','editorial.frentes':'cron','editorial.dep':'cron','editorial.perfil':'dist','studio.conteudos':'galeria','studio.painel':'producao','studio.sessoes':'producao',
  'publicidade.painel':'camp','publicidade.verba':'desemp','publicidade.estrutura':'camp','publicidade.teste':'desemp','comercial.painel':'painel','comercial.contatos':'painel','comercial.contratos':'contratos','comercial.atend':'atend',
  'resultados.':'ind','biblioteca.pend':'mat','biblioteca.diverg':'mat','biblioteca.refs':'refs','biblioteca.imgs':'mat','config.aparencia':'pers','config.estrutura':'dados','config.dados':'dados'};
@@ -56,6 +59,7 @@ const fixTab=(p,t)=>{const pp=PAGES.find(x=>x.id===p);if(!pp)return t;if(pp.tabs
 const ORIENT={
  'central.visao':['Mostra a situação real da campanha e o caminho até os 20 contratos.','O progresso de contratos e as seis etapas do funil.','Registre a conversa do dia ou abra a próxima publicação.'],
  'central.prior':['Reúne o que precisa de ação, a decisão ou a confirmação que trava conteúdos.','A primeira ação da lista e as pendências que bloqueiam peças.','Resolva uma pendência ou abra a ficha da próxima peça.'],
+ 'estrategia.aq':['Dez estratégias, nove alavancas e três motores de contrato.','A proporção entre plano e realidade.','Abra a estratégia para ver as peças ligadas.'],
  'estrategia.arq':['Liga posicionamento, públicos, mensagens e estratégias de aquisição.','Como cada público recebe uma mensagem diferente.','Selecione um público para ver conteúdos, objeções e anúncios ligados a ele.'],
  'estrategia.jornada':['Mostra o caminho da pessoa, da descoberta ao contrato.','A pergunta de cada nível de consciência e o conteúdo que responde.','Abra uma objeção para ver a resposta e as peças que a enfrentam.'],
  'estrategia.mapas':['Visualizações para enxergar concentração, falta e prioridade.','Onde há muito conteúdo e onde falta.','Clique em um bloco do mapa para listar as peças.'],
@@ -89,8 +93,8 @@ NEWM.funil6={id:'funil6',title:'Do primeiro contato à instalação',sub:'Soment
  const wk=SEMANAS.map((w,i)=>{const fut=w[0]>hoje(),c=cs.filter(x=>x.data>=w[0]&&x.data<=w[1]).length,ct=S.com.contratos.filter(x=>x.status!=='Cancelado'&&x.data>=w[0]&&x.data<=w[1]).length;return {i,fut,c,ct}});
  const wm=Math.max(1,...wk.map(x=>x.c));
  return `<div class="f6"><div class="f6g">${st.map((x,i)=>`<div class="f6s" style="--c:${x[2]}"><small>${i+1}</small><b>${x[1]}</b><span>${x[0]}</span><i style="width:${Math.round(x[1]/mx*100)}%"></i></div>`).join('')}</div>
- <div class="f6r">${ring(k,m,{size:118,color:'var(--green)',txt:k+'/'+m,sub:'contratos',label:'Contratos formalizados'})}<div><p>${k?`Faltam <b>${Math.max(0,m-k)}</b> contratos para a meta de ${m} até ${fmtDL(S.cfg.fim)}.`:`Meta: <b>${m} contratos</b> até ${fmtDL(S.cfg.fim)}. Nenhum contrato registrado ainda.`}</p><p class="small mut">${cs.length?`Conversão real: ${(k/cs.length*100).toFixed(1).replace('.',',')}% (${k} de ${cs.length} conversas).`:'Sem conversas registradas, nenhuma taxa real é calculada.'} Os cenários de 10%, 15% e 20% ficam em Comercial e são hipóteses.</p></div></div>
- <div class="f6w" role="img" aria-label="Conversas registradas por semana"><small>Conversas por semana · semanas futuras aparecem como “a registrar”, não como queda</small><div>${wk.map(x=>`<div class="${x.fut?'fut':''}"><span style="height:${x.fut?0:Math.round(x.c/wm*100)}%"></span><b>${x.fut?'—':x.c}</b><em>Sem. ${x.i+1}</em></div>`).join('')}</div></div></div>`}};
+ <div class="f6b"><div class="f6r">${ring(k,m,{size:118,color:'var(--green)',txt:k+'/'+m,sub:'contratos',label:'Contratos formalizados'})}<div><p>${k?`Faltam <b>${Math.max(0,m-k)}</b> contratos para a meta de ${m} até ${fmtDL(S.cfg.fim)}.`:`Meta: <b>${m} contratos</b> até ${fmtDL(S.cfg.fim)}. Nenhum contrato registrado ainda.`}</p><p class="small mut">${cs.length?`Conversão real: ${(k/cs.length*100).toFixed(1).replace('.',',')}% (${k} de ${cs.length} conversas).`:'Sem conversas registradas, nenhuma taxa real é calculada.'} Os cenários de 10%, 15% e 20% ficam em Comercial e são hipóteses.</p></div></div>
+ <div class="f6w" role="img" aria-label="Conversas registradas por semana"><small>Conversas por semana · semanas futuras aparecem como “a registrar”, não como queda</small><div>${wk.map(x=>`<div class="${x.fut?'fut':''}"><span style="height:${x.fut?0:Math.round(x.c/wm*100)}%"></span><b>${x.fut?'—':x.c}</b><em>Sem. ${x.i+1}</em></div>`).join('')}</div></div></div></div>`}};
 NEWM.reg={id:'reg',title:'Registrar conversa',sub:'Registro rápido do Direct, sem sair da Central',span:12,html:()=>`<div class="form">${fld('Modelo do carro *','<input id="o_m" placeholder="Ex.: Corolla">',3)}${fld('Ano','<input id="o_y" type="number" min="1990" max="2030">',2)}${fld('Origem',`<select id="o_o">${ORIGENS.map(x=>`<option>${x}</option>`).join('')}</select>`,3)}${fld('Conteúdo de origem',`<select id="o_c"><option value="">—</option>${S.contents.map(c=>`<option value="${c.id}">${esc(trunc(c.titulo,40))}</option>`).join('')}</select>`,4)}${fld('Interesse','<select id="o_i"><option>Indefinido</option><option>Frontal</option><option>Full</option></select>',2)}${fld('Etapa',`<select id="o_e">${ESTAGIOS.map(x=>`<option>${x}</option>`).join('')}</select>`,3)}${fld('Motivo (se perdida)',`<select id="o_p"><option value="">—</option>${MOTIVOS.map(x=>`<option>${x}</option>`).join('')}</select>`,4)}<input type="hidden" id="o_d" value="${hoje()}"><input type="hidden" id="o_a" value=""><input type="hidden" id="o_v" value=""><input type="hidden" id="o_n" value=""><div class="w3"><button class="btn primary" data-act="addcontato">Registrar conversa</button></div></div><p class="mut small">Registrada hoje (${fmtD(hoje())}). Valor, motivo de perda e notas se completam em Comercial › Conversas e funil.</p>`};
 NEWM.diag={id:'diag',title:'Diagnóstico',sub:'O que os dados registrados já permitem afirmar',span:12,html:()=>{const cs=S.com.contatos,k=contratosAtivos().length,ms=S.metricas.length,ads=S.ads.length;const l=[];
  l.push(ms?`${ms} registro(s) de métricas digitados.`:'Nenhuma métrica registrada: os indicadores ficam em branco em vez de estimados.');
