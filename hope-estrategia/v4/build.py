@@ -2,7 +2,7 @@
 """Monta HOPE_Central_Estrategica_v4.html a partir de v4/src (CSS + JS em um único arquivo)."""
 import os,re
 d=os.path.dirname(os.path.abspath(__file__));s=os.path.join(d,'src')
-order=['seed_core','seed_c1','seed_c2','seed_misc','seed_v10','imgs','themes','core','charts','viz2','ui','rules','nav4','shell','pg_central','pg_estrategia','pg_editorial','pg_studio','ficha','studio4','pg_pub','pg_com','pg_bib','pg_style','pg_v10','refimgs','arq','ig4','pg_show','v5','events']
+order=['seed_core','seed_c1','seed_c2','seed_misc','seed_v10','imgs','themes','core','charts','viz2','ui','rules','nav4','shell','pg_central','pg_estrategia','pg_editorial','pg_studio','ficha','studio4','pg_pub','pg_com','pg_bib','pg_style','pg_v10','refimgs','arq','ig4','pg_show','v5','v6','events']
 js='\n'.join(open(os.path.join(s,n+'.js'),encoding='utf8').read() for n in order).replace('</script>','<\\/script>')
 css=open(os.path.join(s,'style.css'),encoding='utf8').read()
 html=f'''<!DOCTYPE html>
