@@ -47,3 +47,7 @@ NEWM.show_orc={id:'orc',title:'Montar o pedido de orçamento',sub:'Gera a mensag
  <button class="btn" data-orcgen="1">Montar mensagem</button></div>
  <pre class="orcm">${esc(msg)}</pre><button class="btn primary" data-cptxt="${esc(msg)}">Copiar para o Direct</button>
  <p class="mut sm">Chamada: Peça seu orçamento pelo Direct. A HOPE responde com valor e prazo depois de avaliar o carro.</p>`}};
+
+/* v4: numera os indicadores de cada bloco para personalização individual */
+function stampKpis(){document.querySelectorAll('.page .mod').forEach(m=>{let i=0;m.querySelectorAll('.k,.kpis>div,.f6s,.kcard.ct,.kpi').forEach(k=>{k.dataset.ki=i++})})}
+const _render4=render;render=function(){_render4.apply(this,arguments);stampKpis()};

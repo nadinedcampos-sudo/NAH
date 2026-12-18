@@ -121,6 +121,8 @@ document.addEventListener('click',async e=>{
    case'dupmod':dupMod();break;
    case'delmod':modal('Excluir bloco','<p>Este bloco criado por você será removido desta aba. Dá para desfazer.</p>','Excluir',()=>{delMod()});break;
    case'resetstyle':modal('Restaurar estilo','<p>Volta ao estilo Executivo e remove ajustes de cor, fonte e superfície da plataforma. As regras por elemento são mantidas.</p>','Restaurar',()=>{mutateUI(()=>{S.ui.theme=defaultTheme()},'Estilo restaurado')});break;
+   case'cpstyle':if(U.insp&&U.insp.kind==='el'){const r=findRule(scopeOf(U.insp),U.insp.target);if(r&&Object.keys(r.p).length){U.cpStyle=JSON.parse(JSON.stringify(r.p));toast('Estilo copiado. Selecione outro componente e use Colar estilo.')}else toast('Este elemento ainda não tem estilo próprio para copiar.','warn');render()}break;
+   case'pastestyle':if(U.insp&&U.insp.kind==='el'&&U.cpStyle){const sc=scopeOf(U.insp),tg=U.insp.target,cp=U.cpStyle;mutateUI(()=>{S.ui.rules=S.ui.rules||[];let r=S.ui.rules.find(x=>x.scope===sc&&x.target===tg);if(!r){r={id:'r'+Date.now().toString(36),scope:sc,target:tg,p:{}};S.ui.rules.push(r)}Object.assign(r.p,JSON.parse(JSON.stringify(cp)))},'Estilo colado')}break;
    case'resetel':if(U.insp&&U.insp.kind==='el'){const sc=scopeOf(U.insp),tg=U.insp.target;mutateUI(()=>{S.ui.rules=S.ui.rules.filter(r=>!(r.scope===sc&&r.target===tg))},'Elemento restaurado')}break;
    case'resetnames':mutateUI(()=>{S.ui.labels={};S.ui.order=null},'Nomes e ordem restaurados');break;
    case'resethome':mutateUI(()=>{delete S.ui.layout['central.']},'Tela inicial restaurada');break;

@@ -282,6 +282,8 @@ main#main[data-pg=central]{--acc:var(--gold)}main#main[data-pg=estrategia]{--acc
 @media(max-width:1100px){.orient{grid-template-columns:1fr}.f6g{grid-template-columns:repeat(3,minmax(0,1fr))}.cobbox{grid-template-columns:1fr}}
 .cchain{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:0;margin:0 0 16px;border:1px solid var(--line);border-radius:var(--rs);overflow:hidden}.cchain>div{padding:8px 10px;background:var(--card);border-right:1px solid var(--line);min-width:0}.cchain>div:last-child{border-right:0}.cchain small{display:block;font-size:.66rem;text-transform:uppercase;letter-spacing:.07em;color:var(--mut)}.cchain b{display:block;font-size:.8rem;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media(max-width:1100px){.cchain{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.stg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}.stf{display:flex;flex-direction:column;gap:3px;font-size:.8rem}.stf small{color:var(--mut);font-size:.72rem}.stp{position:relative;aspect-ratio:9/16;border-radius:12px;background:linear-gradient(160deg,var(--dark),var(--dark2) 60%,var(--purple));color:#fff;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:14% 10%}.stp .m1,.stp .m2{position:absolute;left:0;right:0;border:0 dashed #ffffff55}.stp .m1{top:13%;border-top-width:1px}.stp .m2{bottom:17.7%;border-top-width:1px}.stt{font-family:var(--ft);font-size:.9rem;text-align:center;line-height:1.3}.sts{position:absolute;bottom:22%;left:12%;right:12%;background:#fff;color:var(--ink);border-radius:999px;padding:5px 8px;font-size:.68rem;text-align:center;font-weight:600}
+.stf .btn{white-space:normal;text-align:left;height:auto}
 
 </style>
 </head>
@@ -1394,7 +1396,7 @@ const TG={
  texto:{n:'Textos corridos',in:'.mbody p,.mbody li,.modnote',sc:'mtpg'},
  botao:{n:'Botões',in:'.btn',sc:'mtpg'},
  cartao:{n:'Cartões de conteúdo',in:'.ccard,.gcard,.mini,.pit,.swp,.sessao,.pf,.gref',sc:'mtpg'},
- indicador:{n:'Indicadores',in:'.k',sc:'mtpg'},
+ indicador:{n:'Indicadores',in:'.k,.kpis>div,.f6s,.kcard.ct,.kpi',sc:'kmtpg'},
  chip:{n:'Etiquetas',in:'.chip',sc:'mtpg'},
  tabela:{n:'Tabelas e listas',in:'table,.declist,.plain',sc:'mtpg'},
  grafico:{n:'Gráficos',in:'.bars,.stack,svg',sc:'mtpg'},
@@ -1402,7 +1404,7 @@ const TG={
  menu:{n:'Menu lateral',abs:'.side',sc:'g'},
  menuitem:{n:'Itens do menu',abs:'.side .nv',sc:'g'},
  fundo:{n:'Fundo da página',abs:'main#main',sc:'tpg'}};
-const SCN={m:'Somente este bloco',t:'Todos os blocos desta aba',p:'Todas as abas desta página',g:'Toda a plataforma'};
+const SCN={k:'Somente este indicador',m:'Somente este bloco',t:'Todos os blocos desta aba',p:'Todas as abas desta página',g:'Toda a plataforma'};
 const hex2rgb=h=>{h=String(h||'').replace('#','');if(h.length===3)h=h.split('').map(x=>x+x).join('');if(h.length!==6)return null;const n=parseInt(h,16);return isNaN(n)?null:[(n>>16)&255,(n>>8)&255,n&255]};
 const rgba=(h,op)=>{const c=hex2rgb(h);if(!c)return h;const a=op==null||op===''?1:Math.max(0,Math.min(100,+op))/100;return a>=1?h:`rgba(${c[0]},${c[1]},${c[2]},${a})`};
 function ruleSel(r){const t=TG[r.target];if(!t)return'';const sc=r.scope||'g';
@@ -1410,6 +1412,7 @@ function ruleSel(r){const t=TG[r.target];if(!t)return'';const sc=r.scope||'g';
   if(r.target==='fundo')return sc==='g'?'main#main':sc[0]==='p'?`main#main[data-pg="${sc.slice(2)}"]`:`main#main[data-key="${sc.slice(2)}"]`;
   let pre='main#main ';if(sc[0]==='p')pre=`main#main[data-pg="${sc.slice(2)}"] `;else if(sc[0]==='t')pre=`main#main[data-key="${sc.slice(2)}"] `;
   if(r.target==='aba')return pre+t.in;
+  if(sc[0]==='k'){const[k,m,x]=sc.slice(2).split('|');return `main#main[data-key="${k}"] .mod[data-mod="${m}"] [data-ki="${x}"]`}
   if(sc[0]==='m'){const[k,m]=sc.slice(2).split('|');const mod=`main#main[data-key="${k}"] .mod[data-mod="${m}"]`;return r.target==='modulo'?mod:t.in.split(',').map(s=>mod+' '+s.trim()).join(',')}
   return r.target==='modulo'?pre+'.mod':t.in.split(',').map(s=>pre+'.page '+s.trim()).join(',')}
 function ruleCss(p,target){const o=[],add=(k,v)=>o.push(k+':'+v+'!important'),px=v=>v+'px';
@@ -1423,13 +1426,13 @@ function ruleCss(p,target){const o=[],add=(k,v)=>o.push(k+':'+v+'!important'),px
   if(p.w!=null&&p.w!=='')add('width',px(p.w));if(p.h!=null&&p.h!=='')add(target==='modulo'||target==='fundo'?'min-height':'height',px(p.h));
   if(p.opacity!=null&&p.opacity!=='')add('opacity',p.opacity/100);if(p.hid)add('display','none');return o.join(';')}
 function applyRules(){let st=document.getElementById('userRules');if(!st){st=document.createElement('style');st.id='userRules';document.head.appendChild(st)}
-  const ord={g:0,p:1,t:2,m:3},rs=((S.ui&&S.ui.rules)||[]).slice().sort((a,b)=>ord[(a.scope||'g')[0]]-ord[(b.scope||'g')[0]]);
+  const ord={g:0,p:1,t:2,m:3,k:4},rs=((S.ui&&S.ui.rules)||[]).slice().sort((a,b)=>ord[(a.scope||'g')[0]]-ord[(b.scope||'g')[0]]);
   st.textContent=rs.map(r=>{const s=ruleSel(r),c=ruleCss(r.p||{},r.target);return s&&c?`${s}{${c}}`:''}).join('\n');applySel()}
 function applySel(){let st=document.getElementById('selHl');if(!st){st=document.createElement('style');st.id='selHl';document.head.appendChild(st)}
   const i=U.insp;st.textContent=(U.mode==='personalizar'&&i&&i.kind==='el')?`${ruleSel({target:i.target,scope:scopeOf(i)})}{outline:2px dashed var(--gold)!important;outline-offset:2px!important}`:''}
 /* ---- escopo da seleção ---- */
 function scopeOf(i){if(!i||i.kind!=='el')return'g';const t=TG[i.target];let sc=i.sc||(i.m?'m':'t');if(!t.sc.includes(sc))sc=t.sc[0];
-  if(sc==='g')return'g';if(sc==='p')return'p:'+U.page;if(sc==='t')return't:'+(i.key||curKey());return'm:'+i.key+'|'+i.m}
+  if(sc==='k'&&(i.ki==null||!i.m))sc='m';if(sc==='g')return'g';if(sc==='p')return'p:'+U.page;if(sc==='t')return't:'+(i.key||curKey());return sc==='k'?'k:'+i.key+'|'+i.m+'|'+i.ki:'m:'+i.key+'|'+i.m}
 const findRule=(scope,target,mk)=>{S.ui.rules=S.ui.rules||[];let r=S.ui.rules.find(x=>x.scope===scope&&x.target===target);if(!r&&mk){r={id:'r'+Date.now().toString(36)+Math.random().toString(36).slice(2,4),scope,target,p:{}};S.ui.rules.push(r)}return r};
 const rpv=p=>{const i=U.insp;if(!i||i.kind!=='el')return'';const r=findRule(scopeOf(i),i.target);return r&&r.p[p]!=null?r.p[p]:''};
 /* ---- edição ao vivo: um gesto vira um único passo de desfazer ---- */
@@ -1466,8 +1469,8 @@ function inspector(){const i=U.insp;if(U.mode!=='personalizar'||!i)return'';cons
   let body='';
   if(i.kind==='plat')body=tab==='estilo'?platForm():platContent();
   else{const sc=TG[i.target].sc,cur=(i.sc&&sc.includes(i.sc)?i.sc:i.m&&sc.includes('m')?'m':sc[0]);
-    const scSel=sc.length>1?fld('Aplicar a',`<select data-iscope>${sc.split('').map(s=>`<option value="${s}"${cur===s?' selected':''}>${SCN[s]}</option>`).join('')}</select>`,12):'';
-    body=`<div class="form">${scSel}</div>`+(tab==='estilo'?elStyle(i):tab==='conteudo'?elContent(i):elPos(i))}
+    const nAff=(()=>{try{return document.querySelectorAll(ruleSel({target:i.target,scope:scopeOf(i)})).length}catch(e){return 0}})();const aff=`<p class="mut small w12 affn">Afeta <b>${nAff}</b> elemento(s) agora. Eles aparecem com contorno tracejado antes de qualquer ajuste.</p><div class="w12 btns"><button class="btn sm" data-act="cpstyle">Copiar estilo</button><button class="btn sm" data-act="pastestyle"${U.cpStyle?'':' disabled'}>Colar estilo${U.cpStyle?'':' (nada copiado)'}</button></div>`;const scSel=sc.length>1?fld('Aplicar a',`<select data-iscope>${sc.split('').map(s=>`<option value="${s}"${cur===s?' selected':''}>${SCN[s]}</option>`).join('')}</select>`,12):'';
+    body=`<div class="form">${scSel}${aff}</div>`+(tab==='estilo'?elStyle(i):tab==='conteudo'?elContent(i):elPos(i))}
   return `<aside class="drawer insp" aria-label="Inspetor"><div class="dhead"><div><small>${esc(sub)}</small><h3>${title}</h3></div><button class="btn sm" data-act="closeinsp" title="Voltar para a plataforma">Plataforma</button></div>
   <div class="itabs" role="tablist">${tabs.map(x=>`<button role="tab" class="${tab===x?'on':''}" data-itab="${x}">${{estilo:'Estilo',conteudo:'Conteúdo',posicao:'Posição'}[x]}</button>`).join('')}</div>
   <div class="dbody insbody">${body}</div><div class="dfoot">${i.kind==='plat'?'<button class="btn sm" data-act="resetstyle">Restaurar estilo da plataforma</button>':'<button class="btn sm" data-act="resetel">Restaurar este elemento</button>'}<span class="mut small">Alterações aplicadas e salvas na hora</span></div></aside>`}
@@ -1527,7 +1530,7 @@ function delMod(){const i=U.insp,key=i.key;mutateUI(()=>{S.ui.custom[key]=(S.ui.
 function pickTarget(el){const order=['botao','chip','indicador','cartao','grafico','tabela','titulo'];for(const k of order){const h=el.closest(TG[k].in);if(h&&h.closest('.page'))return k}return el.closest('.mbody p,.mbody li,.modnote')?'texto':'modulo'}
 document.addEventListener('click',e=>{if(U.mode!=='personalizar')return;const pgEl=e.target.closest&&e.target.closest('.page');if(!pgEl)return;if(e.target.closest('.mbar,.cw'))return;
   e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();const mod=e.target.closest('.mod'),tg=mod?pickTarget(e.target):'fundo',key=curKey();
-  U.insp={kind:'el',target:tg,key,m:mod?mod.dataset.mod:null,sc:mod?'m':'p'};U.itab=U.itab||'estilo';render()},true);
+  const kel=mod&&tg==='indicador'?e.target.closest('[data-ki]'):null;U.insp={kind:'el',target:tg,key,m:mod?mod.dataset.mod:null,sc:kel?'k':mod?'m':'p',ki:kel?kel.dataset.ki:null};U.itab=U.itab||'estilo';render()},true);
 document.addEventListener('click',e=>{if(U.mode!=='personalizar'||!e.target.closest)return;
   const nv=e.target.closest('.side .nv'),tb=e.target.closest('.tabs button'),sd=e.target.closest('.side');
   let tg=null,sc='g';if(nv){tg='menuitem'}else if(tb){tg='aba';sc='p'}else if(sd&&!e.target.closest('button,a,input,select')){tg='menu'}
@@ -2184,7 +2187,7 @@ const MERGE={
  'editorial.cron':[{t:'Frentes e cronograma',it:['editorial.frentes:fr','editorial.frentes:mf','editorial.frentes:gantt']},{t:'Dependências e prioridades',it:['editorial.dep:*']}],
  'editorial.dist':[{t:'Perfil e destaques',s:'O que a pessoa encontra ao abrir o perfil da HOPE.',it:['editorial.perfil:*']},{t:'Orgânico e anúncio',s:'Qual conteúdo permanece orgânico e qual pode receber investimento.',it:['publicidade.painel:rel','publicidade.estrutura:orig']}],
  'studio.galeria':[{it:['studio.conteudos:*']}],
- 'studio.producao':[{t:'Painel de produção',it:['studio.painel:*']},{t:'Sessões de gravação',it:['studio.sessoes:*']}],
+ 'studio.producao':[{t:'Painel de produção',it:['studio.painel:*']},{t:'Stories: quadros 1080 × 1920',s:'Cada Story com a interação, a posição e a peça que ele aprofunda.',it:['N:stories']},{t:'Sessões de gravação',it:['studio.sessoes:*']}],
  'publicidade.camp':[{t:'Argumentos e campanhas',it:['publicidade.painel:topo','publicidade.painel:args','publicidade.painel:comp','publicidade.estrutura:arv']},{t:'Quando ajustar',it:['publicidade.painel:cri']}],
  'publicidade.desemp':[{t:'Resultados reais',it:['publicidade.painel:res']},{t:'Verba (teto de referência, não é gasto)',it:['publicidade.verba:*']},{t:'Decisão',it:['publicidade.estrutura:crit','publicidade.estrutura:dec','publicidade.teste:*']}],
  'comercial.painel':[{t:'Situação das conversas',it:['comercial.painel:meta','N:funil6','comercial.painel:funil','comercial.painel:orig','comercial.painel:perd']},{t:'Registro e acompanhamento',it:['comercial.contatos:novo','comercial.contatos:quadro','comercial.painel:prop']}],
@@ -2268,6 +2271,10 @@ NEWM.diag={id:'diag',title:'Diagnóstico',sub:'O que os dados registrados já pe
  l.push(`${ads} argumentos publicitários prontos; nenhum anúncio ativado por esta central.`);
  return `<ul class="plain">${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`}};
 
+NEWM.stories={id:'stories',title:false,span:12,html:()=>{const L=S.stories.slice().sort((x,y)=>x.date<y.date?-1:1);
+ const ICON={'Caixa de perguntas':'Pergunta','Enquete':'Enquete','Chamada para o Direct':'Link para o Direct'};
+ return `<p class="mut small">Quadros ilustrativos em 9:16. Faixas tracejadas: margens seguras (250 px no topo, 340 px embaixo). O texto é o exato previsto; a arte final ainda precisa ser montada.</p><div class="stg">${L.map(s=>{const c=byId('contents',s.aprofunda);return `<div class="stf"><div class="stp"><i class="m1"></i><i class="m2"></i><div class="stt">“${esc((s.texto||'').replace(/[“”"]/g,''))}”</div><div class="sts">${esc(ICON[s.tipo]||s.tipo)}</div></div><b>${esc(s.tipo)}</b><small>${fmtD(s.date)} · destaque: ${esc(s.destaque)}</small><small>Conversa no Direct: ${esc(s.direct==='—'?'não abre conversa':s.direct)}</small>${c&&c.id?`<button class="btn sm" data-open="${c.id}">Aprofunda: ${esc(trunc(c.titulo,26))}</button>`:''}<small class="mut">${esc(trunc(s.proposito,70))}</small></div>`}).join('')}</div>`}};
+
 /* ===== v4: Showroom PPF e galeria de referências ===== */
 const GCATS={cine:['Cinematografia','Luz, enquadramento e movimento de câmera'],eng:['Engenharia e camadas','Como mostrar a estrutura da película'],motion:['Movimento','Ritmo, transições e texto animado'],mapas:['Mapas de cobertura','Carro visto de cima com zonas'],demo:['Demonstração','Antes, depois e comparação'],cromatica:['Identidade cromática','Paletas e atmosferas'],analise:['Análises e esquemas','Wireframes e leitura de layout']};
 const GUSO={cine:'Direção de luz e plano dos Reels e Motions.',eng:'Carrosséis e Motions que explicam camadas.',motion:'Transições, texto e ritmo dos Motions.',mapas:'Artes de cobertura Frontal e Full.',demo:'Peças de demonstração e comparação.',cromatica:'Ajuste de atmosfera e cor das peças.',analise:'Estrutura de layout dos carrosséis.'};
@@ -2317,6 +2324,10 @@ NEWM.show_orc={id:'orc',title:'Montar o pedido de orçamento',sub:'Gera a mensag
  <button class="btn" data-orcgen="1">Montar mensagem</button></div>
  <pre class="orcm">${esc(msg)}</pre><button class="btn primary" data-cptxt="${esc(msg)}">Copiar para o Direct</button>
  <p class="mut sm">Chamada: Peça seu orçamento pelo Direct. A HOPE responde com valor e prazo depois de avaliar o carro.</p>`}};
+
+/* v4: numera os indicadores de cada bloco para personalização individual */
+function stampKpis(){document.querySelectorAll('.page .mod').forEach(m=>{let i=0;m.querySelectorAll('.k,.kpis>div,.f6s,.kcard.ct,.kpi').forEach(k=>{k.dataset.ki=i++})})}
+const _render4=render;render=function(){_render4.apply(this,arguments);stampKpis()};
 
 /* ===== dados auxiliares, exportação, eventos e inicialização ===== */
 const FIELDL={titulo:'Título',msg:'Mensagem principal',dor:'Dor',prova:'Prova',obj:'Objetivo',cta:'Chamada para ação',just:'Justificativa',aud:'Público principal',aud2:'Público secundário',nivel:'Nível de consciência',fn:'Função principal',fn2:'Função secundária',serie:'Série',terr:'Território',briefing:'Briefing',caption:'Legenda',resp:'Responsável',recursos:'Recursos',disp:'Disponibilidade',lote:'Sessão de gravação',status:'Situação',aprov:'Aprovação',versao:'Versão',notas:'Observações',prio:'Prioridade',hora:'Horário'};
@@ -2441,6 +2452,8 @@ document.addEventListener('click',async e=>{
    case'dupmod':dupMod();break;
    case'delmod':modal('Excluir bloco','<p>Este bloco criado por você será removido desta aba. Dá para desfazer.</p>','Excluir',()=>{delMod()});break;
    case'resetstyle':modal('Restaurar estilo','<p>Volta ao estilo Executivo e remove ajustes de cor, fonte e superfície da plataforma. As regras por elemento são mantidas.</p>','Restaurar',()=>{mutateUI(()=>{S.ui.theme=defaultTheme()},'Estilo restaurado')});break;
+   case'cpstyle':if(U.insp&&U.insp.kind==='el'){const r=findRule(scopeOf(U.insp),U.insp.target);if(r&&Object.keys(r.p).length){U.cpStyle=JSON.parse(JSON.stringify(r.p));toast('Estilo copiado. Selecione outro componente e use Colar estilo.')}else toast('Este elemento ainda não tem estilo próprio para copiar.','warn');render()}break;
+   case'pastestyle':if(U.insp&&U.insp.kind==='el'&&U.cpStyle){const sc=scopeOf(U.insp),tg=U.insp.target,cp=U.cpStyle;mutateUI(()=>{S.ui.rules=S.ui.rules||[];let r=S.ui.rules.find(x=>x.scope===sc&&x.target===tg);if(!r){r={id:'r'+Date.now().toString(36),scope:sc,target:tg,p:{}};S.ui.rules.push(r)}Object.assign(r.p,JSON.parse(JSON.stringify(cp)))},'Estilo colado')}break;
    case'resetel':if(U.insp&&U.insp.kind==='el'){const sc=scopeOf(U.insp),tg=U.insp.target;mutateUI(()=>{S.ui.rules=S.ui.rules.filter(r=>!(r.scope===sc&&r.target===tg))},'Elemento restaurado')}break;
    case'resetnames':mutateUI(()=>{S.ui.labels={};S.ui.order=null},'Nomes e ordem restaurados');break;
    case'resethome':mutateUI(()=>{delete S.ui.layout['central.']},'Tela inicial restaurada');break;

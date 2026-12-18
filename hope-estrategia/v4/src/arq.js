@@ -12,7 +12,7 @@ const MERGE={
  'editorial.cron':[{t:'Frentes e cronograma',it:['editorial.frentes:fr','editorial.frentes:mf','editorial.frentes:gantt']},{t:'Dependências e prioridades',it:['editorial.dep:*']}],
  'editorial.dist':[{t:'Perfil e destaques',s:'O que a pessoa encontra ao abrir o perfil da HOPE.',it:['editorial.perfil:*']},{t:'Orgânico e anúncio',s:'Qual conteúdo permanece orgânico e qual pode receber investimento.',it:['publicidade.painel:rel','publicidade.estrutura:orig']}],
  'studio.galeria':[{it:['studio.conteudos:*']}],
- 'studio.producao':[{t:'Painel de produção',it:['studio.painel:*']},{t:'Sessões de gravação',it:['studio.sessoes:*']}],
+ 'studio.producao':[{t:'Painel de produção',it:['studio.painel:*']},{t:'Stories: quadros 1080 × 1920',s:'Cada Story com a interação, a posição e a peça que ele aprofunda.',it:['N:stories']},{t:'Sessões de gravação',it:['studio.sessoes:*']}],
  'publicidade.camp':[{t:'Argumentos e campanhas',it:['publicidade.painel:topo','publicidade.painel:args','publicidade.painel:comp','publicidade.estrutura:arv']},{t:'Quando ajustar',it:['publicidade.painel:cri']}],
  'publicidade.desemp':[{t:'Resultados reais',it:['publicidade.painel:res']},{t:'Verba (teto de referência, não é gasto)',it:['publicidade.verba:*']},{t:'Decisão',it:['publicidade.estrutura:crit','publicidade.estrutura:dec','publicidade.teste:*']}],
  'comercial.painel':[{t:'Situação das conversas',it:['comercial.painel:meta','N:funil6','comercial.painel:funil','comercial.painel:orig','comercial.painel:perd']},{t:'Registro e acompanhamento',it:['comercial.contatos:novo','comercial.contatos:quadro','comercial.painel:prop']}],
@@ -95,3 +95,7 @@ NEWM.diag={id:'diag',title:'Diagnóstico',sub:'O que os dados registrados já pe
  l.push(cs.length?`${cs.length} conversa(s) e ${k} contrato(s) registrados.`:'Nenhuma conversa registrada: a conversão real ainda não existe.');
  l.push(`${ads} argumentos publicitários prontos; nenhum anúncio ativado por esta central.`);
  return `<ul class="plain">${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`}};
+
+NEWM.stories={id:'stories',title:false,span:12,html:()=>{const L=S.stories.slice().sort((x,y)=>x.date<y.date?-1:1);
+ const ICON={'Caixa de perguntas':'Pergunta','Enquete':'Enquete','Chamada para o Direct':'Link para o Direct'};
+ return `<p class="mut small">Quadros ilustrativos em 9:16. Faixas tracejadas: margens seguras (250 px no topo, 340 px embaixo). O texto é o exato previsto; a arte final ainda precisa ser montada.</p><div class="stg">${L.map(s=>{const c=byId('contents',s.aprofunda);return `<div class="stf"><div class="stp"><i class="m1"></i><i class="m2"></i><div class="stt">“${esc((s.texto||'').replace(/[“”"]/g,''))}”</div><div class="sts">${esc(ICON[s.tipo]||s.tipo)}</div></div><b>${esc(s.tipo)}</b><small>${fmtD(s.date)} · destaque: ${esc(s.destaque)}</small><small>Conversa no Direct: ${esc(s.direct==='—'?'não abre conversa':s.direct)}</small>${c&&c.id?`<button class="btn sm" data-open="${c.id}">Aprofunda: ${esc(trunc(c.titulo,26))}</button>`:''}<small class="mut">${esc(trunc(s.proposito,70))}</small></div>`}).join('')}</div>`}};

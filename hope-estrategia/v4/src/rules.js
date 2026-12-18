@@ -6,7 +6,7 @@ const TG={
  texto:{n:'Textos corridos',in:'.mbody p,.mbody li,.modnote',sc:'mtpg'},
  botao:{n:'Botões',in:'.btn',sc:'mtpg'},
  cartao:{n:'Cartões de conteúdo',in:'.ccard,.gcard,.mini,.pit,.swp,.sessao,.pf,.gref',sc:'mtpg'},
- indicador:{n:'Indicadores',in:'.k',sc:'mtpg'},
+ indicador:{n:'Indicadores',in:'.k,.kpis>div,.f6s,.kcard.ct,.kpi',sc:'kmtpg'},
  chip:{n:'Etiquetas',in:'.chip',sc:'mtpg'},
  tabela:{n:'Tabelas e listas',in:'table,.declist,.plain',sc:'mtpg'},
  grafico:{n:'Gráficos',in:'.bars,.stack,svg',sc:'mtpg'},
@@ -14,7 +14,7 @@ const TG={
  menu:{n:'Menu lateral',abs:'.side',sc:'g'},
  menuitem:{n:'Itens do menu',abs:'.side .nv',sc:'g'},
  fundo:{n:'Fundo da página',abs:'main#main',sc:'tpg'}};
-const SCN={m:'Somente este bloco',t:'Todos os blocos desta aba',p:'Todas as abas desta página',g:'Toda a plataforma'};
+const SCN={k:'Somente este indicador',m:'Somente este bloco',t:'Todos os blocos desta aba',p:'Todas as abas desta página',g:'Toda a plataforma'};
 const hex2rgb=h=>{h=String(h||'').replace('#','');if(h.length===3)h=h.split('').map(x=>x+x).join('');if(h.length!==6)return null;const n=parseInt(h,16);return isNaN(n)?null:[(n>>16)&255,(n>>8)&255,n&255]};
 const rgba=(h,op)=>{const c=hex2rgb(h);if(!c)return h;const a=op==null||op===''?1:Math.max(0,Math.min(100,+op))/100;return a>=1?h:`rgba(${c[0]},${c[1]},${c[2]},${a})`};
 function ruleSel(r){const t=TG[r.target];if(!t)return'';const sc=r.scope||'g';
@@ -22,6 +22,7 @@ function ruleSel(r){const t=TG[r.target];if(!t)return'';const sc=r.scope||'g';
   if(r.target==='fundo')return sc==='g'?'main#main':sc[0]==='p'?`main#main[data-pg="${sc.slice(2)}"]`:`main#main[data-key="${sc.slice(2)}"]`;
   let pre='main#main ';if(sc[0]==='p')pre=`main#main[data-pg="${sc.slice(2)}"] `;else if(sc[0]==='t')pre=`main#main[data-key="${sc.slice(2)}"] `;
   if(r.target==='aba')return pre+t.in;
+  if(sc[0]==='k'){const[k,m,x]=sc.slice(2).split('|');return `main#main[data-key="${k}"] .mod[data-mod="${m}"] [data-ki="${x}"]`}
   if(sc[0]==='m'){const[k,m]=sc.slice(2).split('|');const mod=`main#main[data-key="${k}"] .mod[data-mod="${m}"]`;return r.target==='modulo'?mod:t.in.split(',').map(s=>mod+' '+s.trim()).join(',')}
   return r.target==='modulo'?pre+'.mod':t.in.split(',').map(s=>pre+'.page '+s.trim()).join(',')}
 function ruleCss(p,target){const o=[],add=(k,v)=>o.push(k+':'+v+'!important'),px=v=>v+'px';
@@ -35,13 +36,13 @@ function ruleCss(p,target){const o=[],add=(k,v)=>o.push(k+':'+v+'!important'),px
   if(p.w!=null&&p.w!=='')add('width',px(p.w));if(p.h!=null&&p.h!=='')add(target==='modulo'||target==='fundo'?'min-height':'height',px(p.h));
   if(p.opacity!=null&&p.opacity!=='')add('opacity',p.opacity/100);if(p.hid)add('display','none');return o.join(';')}
 function applyRules(){let st=document.getElementById('userRules');if(!st){st=document.createElement('style');st.id='userRules';document.head.appendChild(st)}
-  const ord={g:0,p:1,t:2,m:3},rs=((S.ui&&S.ui.rules)||[]).slice().sort((a,b)=>ord[(a.scope||'g')[0]]-ord[(b.scope||'g')[0]]);
+  const ord={g:0,p:1,t:2,m:3,k:4},rs=((S.ui&&S.ui.rules)||[]).slice().sort((a,b)=>ord[(a.scope||'g')[0]]-ord[(b.scope||'g')[0]]);
   st.textContent=rs.map(r=>{const s=ruleSel(r),c=ruleCss(r.p||{},r.target);return s&&c?`${s}{${c}}`:''}).join('\n');applySel()}
 function applySel(){let st=document.getElementById('selHl');if(!st){st=document.createElement('style');st.id='selHl';document.head.appendChild(st)}
   const i=U.insp;st.textContent=(U.mode==='personalizar'&&i&&i.kind==='el')?`${ruleSel({target:i.target,scope:scopeOf(i)})}{outline:2px dashed var(--gold)!important;outline-offset:2px!important}`:''}
 /* ---- escopo da seleção ---- */
 function scopeOf(i){if(!i||i.kind!=='el')return'g';const t=TG[i.target];let sc=i.sc||(i.m?'m':'t');if(!t.sc.includes(sc))sc=t.sc[0];
-  if(sc==='g')return'g';if(sc==='p')return'p:'+U.page;if(sc==='t')return't:'+(i.key||curKey());return'm:'+i.key+'|'+i.m}
+  if(sc==='k'&&(i.ki==null||!i.m))sc='m';if(sc==='g')return'g';if(sc==='p')return'p:'+U.page;if(sc==='t')return't:'+(i.key||curKey());return sc==='k'?'k:'+i.key+'|'+i.m+'|'+i.ki:'m:'+i.key+'|'+i.m}
 const findRule=(scope,target,mk)=>{S.ui.rules=S.ui.rules||[];let r=S.ui.rules.find(x=>x.scope===scope&&x.target===target);if(!r&&mk){r={id:'r'+Date.now().toString(36)+Math.random().toString(36).slice(2,4),scope,target,p:{}};S.ui.rules.push(r)}return r};
 const rpv=p=>{const i=U.insp;if(!i||i.kind!=='el')return'';const r=findRule(scopeOf(i),i.target);return r&&r.p[p]!=null?r.p[p]:''};
 /* ---- edição ao vivo: um gesto vira um único passo de desfazer ---- */
@@ -78,8 +79,8 @@ function inspector(){const i=U.insp;if(U.mode!=='personalizar'||!i)return'';cons
   let body='';
   if(i.kind==='plat')body=tab==='estilo'?platForm():platContent();
   else{const sc=TG[i.target].sc,cur=(i.sc&&sc.includes(i.sc)?i.sc:i.m&&sc.includes('m')?'m':sc[0]);
-    const scSel=sc.length>1?fld('Aplicar a',`<select data-iscope>${sc.split('').map(s=>`<option value="${s}"${cur===s?' selected':''}>${SCN[s]}</option>`).join('')}</select>`,12):'';
-    body=`<div class="form">${scSel}</div>`+(tab==='estilo'?elStyle(i):tab==='conteudo'?elContent(i):elPos(i))}
+    const nAff=(()=>{try{return document.querySelectorAll(ruleSel({target:i.target,scope:scopeOf(i)})).length}catch(e){return 0}})();const aff=`<p class="mut small w12 affn">Afeta <b>${nAff}</b> elemento(s) agora. Eles aparecem com contorno tracejado antes de qualquer ajuste.</p><div class="w12 btns"><button class="btn sm" data-act="cpstyle">Copiar estilo</button><button class="btn sm" data-act="pastestyle"${U.cpStyle?'':' disabled'}>Colar estilo${U.cpStyle?'':' (nada copiado)'}</button></div>`;const scSel=sc.length>1?fld('Aplicar a',`<select data-iscope>${sc.split('').map(s=>`<option value="${s}"${cur===s?' selected':''}>${SCN[s]}</option>`).join('')}</select>`,12):'';
+    body=`<div class="form">${scSel}${aff}</div>`+(tab==='estilo'?elStyle(i):tab==='conteudo'?elContent(i):elPos(i))}
   return `<aside class="drawer insp" aria-label="Inspetor"><div class="dhead"><div><small>${esc(sub)}</small><h3>${title}</h3></div><button class="btn sm" data-act="closeinsp" title="Voltar para a plataforma">Plataforma</button></div>
   <div class="itabs" role="tablist">${tabs.map(x=>`<button role="tab" class="${tab===x?'on':''}" data-itab="${x}">${{estilo:'Estilo',conteudo:'Conteúdo',posicao:'Posição'}[x]}</button>`).join('')}</div>
   <div class="dbody insbody">${body}</div><div class="dfoot">${i.kind==='plat'?'<button class="btn sm" data-act="resetstyle">Restaurar estilo da plataforma</button>':'<button class="btn sm" data-act="resetel">Restaurar este elemento</button>'}<span class="mut small">Alterações aplicadas e salvas na hora</span></div></aside>`}
@@ -139,7 +140,7 @@ function delMod(){const i=U.insp,key=i.key;mutateUI(()=>{S.ui.custom[key]=(S.ui.
 function pickTarget(el){const order=['botao','chip','indicador','cartao','grafico','tabela','titulo'];for(const k of order){const h=el.closest(TG[k].in);if(h&&h.closest('.page'))return k}return el.closest('.mbody p,.mbody li,.modnote')?'texto':'modulo'}
 document.addEventListener('click',e=>{if(U.mode!=='personalizar')return;const pgEl=e.target.closest&&e.target.closest('.page');if(!pgEl)return;if(e.target.closest('.mbar,.cw'))return;
   e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();const mod=e.target.closest('.mod'),tg=mod?pickTarget(e.target):'fundo',key=curKey();
-  U.insp={kind:'el',target:tg,key,m:mod?mod.dataset.mod:null,sc:mod?'m':'p'};U.itab=U.itab||'estilo';render()},true);
+  const kel=mod&&tg==='indicador'?e.target.closest('[data-ki]'):null;U.insp={kind:'el',target:tg,key,m:mod?mod.dataset.mod:null,sc:kel?'k':mod?'m':'p',ki:kel?kel.dataset.ki:null};U.itab=U.itab||'estilo';render()},true);
 document.addEventListener('click',e=>{if(U.mode!=='personalizar'||!e.target.closest)return;
   const nv=e.target.closest('.side .nv'),tb=e.target.closest('.tabs button'),sd=e.target.closest('.side');
   let tg=null,sc='g';if(nv){tg='menuitem'}else if(tb){tg='aba';sc='p'}else if(sd&&!e.target.closest('button,a,input,select')){tg='menu'}

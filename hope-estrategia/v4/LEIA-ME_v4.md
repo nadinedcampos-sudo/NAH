@@ -12,8 +12,12 @@ Arquivo único: `HOPE_Central_Estrategica_v4.html`. Abra no navegador. Os dados 
 - Estilo novo "HOPE executivo" (paleta do briefing) como padrão; os 14 anteriores continuam.
 - Teto de referência de mídia de R$ 1.500 preservado, salvo alteração aprovada. Não é gasto registrado. O plano de 03 a 06/12 com R$ 0 é histórico.
 
+- Personalização: cada indicador pode ser estilizado sozinho ("Somente este indicador"), copiar/colar estilo, contagem de elementos afetados antes de aplicar.
+- Stories: quadros 9:16 com margens seguras em Estúdio › Produção.
+
 ## Não feito / limites
 - Preços, prazos, coberturas oficiais e dados técnicos seguem marcados como a confirmar.
 - Reels e Motions são roteiros prontos para montagem, não vídeos renderizados.
-- Personalização por KPI individual, copiar/colar estilo e prévia antes de mudança ampla não foram implementados nesta versão.
+- Opções de gráfico (tipo, cores de séries, espessura) e conexões ao selecionar público/semana/anúncio não foram feitas.
+- Carrosséis seguem com a prévia 1080×1350 já existente na ficha; não foram rediagramados.
 - Mobile não foi testado.
