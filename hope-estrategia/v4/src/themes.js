@@ -12,7 +12,7 @@ const mk=(o,b)=>Object.assign({},b,o);
 const STY={
 hope:{nome:'HOPE executivo',desc:'Identidade própria da HOPE: fundo frio claro, menu azul-noite, champagne, petróleo e ametista. Painéis adultos e sóbrios.',
  pal:mk({bg:'#F3F3F7',paper:'#FFFFFF',card:'#FFFFFF',sunk:'#ECECF2',sunk2:'#E4E4EC',sand:'#F1EBDD',line:'#DDDDE5',line2:'#E9E9EF',ink:'#292A3C',mut:'#5B6070',onink:'#FFFFFF',gold:'#B79A62',brown:'#A86645',blue:'#356C95',green:'#357553',purple:'#7258A1',dark:'#292B42',dark2:'#363859',tintb:'#E4ECF3',tintg:'#E3EFE8',tinto:'#F6ECE4',teal:'#287778',red:'#A43C37',link:'#286772'},P0),
- tipo:mk({ft:'serif',fx:'sans',tt:'none',ls:'-.015em',h1s:2.2,lbl:'uppercase',kw:600},T0),sup:mk({r:14,bw:1,shadow:'sutil',surf:'outline'},S0),comp:mk({gap:20,pad:20,base:14,dens:'normal',tabs:'under'},C0),
+ tipo:mk({ft:'serif',fx:'sans',tt:'none',ls:'-.015em',h1s:2.2,lbl:'uppercase',kw:600},T0),sup:mk({r:14,bw:1,shadow:'sutil',surf:'sheet'},S0),comp:mk({gap:20,pad:20,base:14,dens:'normal',tabs:'under'},C0),
  menu:mk({sideBg:'#292B42',sideInk:'#ECECF2',sideMut:'#A9ABC2',sideLine:'#ffffff22',sideHl:'#ffffff1f',sideW:232,side:'dark'},M0)},
 executivo:{nome:'Executivo contemporâneo',desc:'Faixas escuras, números grandes e leitura em um relance. O estilo original da central.',pal:P0,tipo:T0,sup:S0,comp:C0,menu:M0},
 editorial:{nome:'Editorial premium',desc:'Papel quente, títulos serifados grandes, filetes finos e muito respiro, como uma revista.',

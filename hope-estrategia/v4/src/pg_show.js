@@ -10,7 +10,7 @@ NEWM.galref={id:'galref',title:'Galeria de referências visuais',sub:'Direção 
  ${cat!=='todas'?`<p class="gnote"><b>${GCATS[cat][0]}.</b> ${GCATS[cat][1]}. Uso na campanha: ${GUSO[cat]}</p>`:''}
  <div class="gref">${list.map((r,i)=>`<figure class="gref-i"><img loading="lazy" src="${r.u}" alt="Referência ${esc(GCATS[r.c][0])}: ${esc(r.f)}"><figcaption><b>${esc(GCATS[r.c][0])}</b><span>${esc(r.f.replace(/\.[a-z]+$/i,''))}</span></figcaption></figure>`).join('')}</div>`}};
 document.addEventListener('click',e=>{const g=e.target.closest('[data-gcat]');if(g){U.gcat=g.dataset.gcat;render();return}
- const c=e.target.closest('[data-cptxt]');if(c){copyText(c.dataset.cptxt);toast('Mensagem copiada. Cole no Direct.')}
+ const c=e.target.closest('[data-cptxt]');if(c){copyText(c.dataset.cptxt,c.dataset.cplabel||'Mensagem copiada. Cole no Direct.')}
  const z=e.target.closest('[data-cob]');if(z){U.cob=z.dataset.cob;render()}
  const o=e.target.closest('[data-orcgen]');if(o){U.orc={pk:(document.getElementById('orc_pk')||{}).value||'duvida',md:(document.getElementById('orc_md')||{}).value||'',an:(document.getElementById('orc_an')||{}).value||'',us:(document.getElementById('orc_us')||{}).value||''};render()}});
 /* cobertura: zonas do carro visto de cima. A composição exata de cada cobertura depende da lista oficial de peças da HOPE */

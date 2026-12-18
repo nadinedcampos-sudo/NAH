@@ -40,7 +40,7 @@ function render(){
   const fkey=fo&&(fo.id||fo.dataset&&(fo.dataset.b||fo.dataset.flt||fo.dataset.gf));const fsel=fo&&fo.selectionStart!=null?[fo.selectionStart,fo.selectionEnd]:null;
   applyTheme();
   let content;try{content=recolor(PAGE_RENDER[U.page]?PAGE_RENDER[U.page]():modsHtml(curKey()))}catch(e){content=`<p class="warnt">Esta tela encontrou um erro: ${esc(e.message)}</p>`;console.error(e)}
-  $('#app').innerHTML=`<div class="app" data-mode="${U.mode}" data-insp="${U.mode==='personalizar'&&U.insp?1:0}">${sidebar()}<main id="main" tabindex="-1" data-pg="${U.page}" data-key="${curKey()}">${topbar()}${tabsBar()}${orientHtml()}${persBanner()}<div class="page" data-page="${U.page}">${content}</div></main>${U.mode==='trabalho'&&U.drill?drillPanel():''}${inspector()}${U.sel?workspace():''}</div>`;
+  $('#app').innerHTML=`<div class="app" data-mode="${U.mode}" data-insp="0"><div class="chrome">${topnav()}${ctxbar()}</div><main id="main" tabindex="-1" data-pg="${U.page}" data-key="${curKey()}">${orientHtml()}${persBanner()}<div class="page" data-page="${U.page}">${content}</div></main>${U.mode==='trabalho'&&U.drill?drillPanel():''}${U.sel?workspace():''}</div>`;
   const m2=$('#main');if(m2)m2.scrollTop=ms;const w2=$('.work .wbody');if(w2&&work)w2.scrollTop=ws;
   if(fkey){const el=[...document.querySelectorAll('[id],[data-b],[data-flt],[data-gf]')].find(e=>(e.id||e.dataset.b||e.dataset.flt||e.dataset.gf)===fkey&&/INPUT|TEXTAREA|SELECT/.test(e.tagName));if(el){el.focus();if(fsel&&el.setSelectionRange)try{el.setSelectionRange(fsel[0],fsel[1])}catch(_){}}}
   hydrateMedia();setHash();const sv=$('#savedst');if(sv&&SAVEERR)sv.title=SAVEERR}
