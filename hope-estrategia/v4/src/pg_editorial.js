@@ -8,7 +8,7 @@ function filtered(){const f=U.filters,q=(f.q||'').toLowerCase();
     if(f.data&&c.date!==f.data)return false;
     if(q){const hay=[c.titulo,c.msg,c.dor,c.briefing,c.just,c.caption,c.fmt,nm(c.serie),nm(c.aud),nm(c.fn)].join(' ').toLowerCase();if(!hay.includes(q))return false}
     return true}).sort(byDate)}
-function filterBar(opts={}){const f=U.filters;
+function filterBarFull(opts={}){const f=U.filters;
   const sel=(k,label,o)=>`<label class="f"><span>${label}</span><select data-flt="${k}"><option value="">Todos</option>${o.map(x=>`<option value="${esc(x[0])}"${f[k]===x[0]?' selected':''}>${esc(x[1])}</option>`).join('')}</select></label>`;
   const on=Object.entries(f).some(([k,v])=>v&&k!=='arq');
   return `<div class="filters" role="search"><label class="f grow"><span>Buscar</span><input type="search" data-flt="q" value="${esc(f.q||'')}" placeholder="Título, mensagem ou dor"></label>
