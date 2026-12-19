@@ -1,8 +1,8 @@
-# HOPE Central Estratégica v6.7: como usar
+# HOPE Central Estratégica v6.8: como usar
 
 ## O arquivo
-`HOPE_v6.7_FINAL.html` é a plataforma inteira em um só arquivo. Abra no navegador (Chrome, Edge). Não precisa instalar nada nem estar online.
-Confira: o título da aba termina em "v6.7" e há um selo dourado "v6.7" no topo.
+`HOPE_v6.8_FINAL.html` é a plataforma inteira em um só arquivo. Abra no navegador (Chrome, Edge). Não precisa instalar nada nem estar online.
+Confira: o título da aba termina em "v6.8" e há um selo dourado "v6.8" no topo.
 
 ## Os dados ficam no navegador
 O que você registra fica guardado no navegador, por arquivo e por pasta. Dois arquivos iguais em pastas diferentes têm dados diferentes. Use só um.

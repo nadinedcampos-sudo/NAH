@@ -475,3 +475,4 @@ main{padding:14px 18px 50px}
 .pmsr{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:12px}.pms{background:#fff1;border-radius:10px;padding:10px 12px}.pms b{display:block;font-size:.88rem}.pms small,.pms span{font-size:.76rem;opacity:.8}.pms u{display:block;height:8px;border-radius:5px;background:#fff3;margin:6px 0;overflow:hidden}.pms i{display:block;height:100%;background:#C5A575}
 .kanban .kcard .thumb,.kanban .kcard img{max-height:0;display:none}.kanban .kcard strong+small,.kanban .kcard strong+span{display:block;margin-top:3px}
 @media(max-width:900px){.pml3{grid-template-columns:1fr}}
+.vidw{margin:14px 0;padding:14px;border:1px solid var(--line,#ddd);border-radius:14px;background:var(--card,#fff)}.vidw h4{margin:0 0 8px}.vidw video{display:block;width:100%;max-width:300px;aspect-ratio:9/16;border-radius:12px;background:#000;margin:0 auto 8px}
