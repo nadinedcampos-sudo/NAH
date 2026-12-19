@@ -437,6 +437,9 @@ main{padding:14px 18px 50px}
 @media(max-width:1100px){.h5{grid-template-columns:1fr}.k6{grid-template-columns:repeat(3,1fr)}.o5{grid-template-columns:1fr}}
 @media(max-width:700px){.k6{grid-template-columns:repeat(2,1fr)}.h5t h2{font-size:1.6rem}.h5m{grid-template-rows:110px 100px}}
 .h5p.p3{grid-column:span 2}
+.uh{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px;align-items:center;padding:6px 4px 14px;border-bottom:1px solid var(--line2);margin-bottom:12px}.uht small{text-transform:uppercase;letter-spacing:.12em;font-size:.68rem;color:var(--mut);font-weight:700}.uht h1{font-family:var(--ft);font-size:1.7rem;line-height:1.15;margin:4px 0 6px;font-weight:600}.uht p{margin:0;color:var(--mut);font-size:.84rem;max-width:70ch}.uht p b{color:var(--ink)}
+.uhk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.uhk div{border-radius:12px;color:#fff;padding:10px 12px;min-height:64px;box-shadow:0 6px 14px #0002}.uhk b{display:block;font-family:var(--ft);font-size:1.35rem;line-height:1.1;overflow-wrap:anywhere}.uhk small{font-size:.7rem;opacity:.88}
+@media(max-width:1000px){.uh{grid-template-columns:1fr}}@media(max-width:700px){.uhk{grid-template-columns:repeat(2,1fr)}}
 
 </style>
 </head>
@@ -1726,7 +1729,7 @@ function topnav(){const p=curPage(),pend=pendReal().length,k=contratosAtivos().l
  const nav=orderedPages().map(x=>{const nm=pgName(x),sh=(nm===x.nome&&SHORTN[x.id])||nm;return `<button class="nv${U.page===x.id?' on':''}" data-nav="${x.id}" title="${esc(nm)}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${IC[S.ui.icons[x.id]]||IC[x.id]||''}"/></svg><span>${esc(sh)}</span>${x.id==='biblioteca'&&pend?`<em title="Pendências que bloqueiam conteúdos">${pend}</em>`:''}</button>`}).join('');
  return `<header class="topnav" aria-label="Navegação principal"><div class="tn1"><div class="brand">${logoHtml()}<b>HOPE</b></div><nav class="tnav" aria-label="Ambientes">${nav}</nav>
  <div class="tnk" title="Dados registrados"><span><b>${k}</b>/${m} contratos</span><span><b>${nc}</b> conversas</span></div>
- <b class="vstamp">v5.0</b><span class="saved" id="savedst">${SAVEERR?'⚠ não salvo':'✔ salvo'}</span></div>
+ <b class="vstamp">v5.1</b><span class="saved" id="savedst">${SAVEERR?'⚠ não salvo':'✔ salvo'}</span></div>
  <div class="tn2">${p.tabs?`<div class="tabs" role="tablist">${visTabs(p).map(t=>`<button role="tab" class="${curTab()===t[0]?'on':''}" data-tab="${t[0]}" aria-selected="${curTab()===t[0]}">${esc(tabName(p,t))}</button>`).join('')}</div>`:`<span class="tpg">${esc(pgName(p))}</span>`}
  <span class="tdesc">${esc(p.desc||'')}</span>
  <div class="tools"><label class="gs"><span class="sr">Buscar</span><input type="search" id="gsearch" placeholder="Buscar peça ou dor" value="${esc(U.filters.q||'')}"></label>
@@ -2777,6 +2780,9 @@ NEWM.ops5={id:'ops5',title:false,span:12,html:()=>{const L=live().filter(c=>c.st
 MERGE['central.visao']=[{it:['N:hero5','N:kpi6','N:evol','N:rings5','N:ops5','central.:semana','central.:producao','central.:distrib','central.:cad']}];
 SPANS['central.visao']={'central_~producao':6,'central_~distrib':6};
 document.addEventListener('click',e=>{if(e.target.closest('[data-act="regmodal"]')){e.stopPropagation();modal('Registrar conversa do Direct',NEWM.reg.html(),null,null,true)}},true);
+/* cabeçalho unificado de todos os ambientes: manchete editorial + indicadores em gradiente */
+function orientHtml(){const k=curKey(),o=ORIENT[k];if(!o||U.page==='central')return'';const p=pg(U.page),st=pstats(U.page);
+ return `<section class="uh" aria-label="${esc(pgName(p))}"><div class="uht"><small>${esc(pgName(p))}</small><h1>${esc(o[0])}</h1><p><b>Observe:</b> ${esc(o[1])} <b>Depois:</b> ${esc(o[2])}</p></div><div class="uhk">${st.map((s,i)=>`<div class="g${(i+U.page.length)%6+1}"><b>${esc(String(s[0]))}</b><small>${esc(String(s[1]))}</small></div>`).join('')}</div></section>`}
 
 /* ===== dados auxiliares, exportação, eventos e inicialização ===== */
 const FIELDL={titulo:'Título',msg:'Mensagem principal',dor:'Dor',prova:'Prova',obj:'Objetivo',cta:'Chamada para ação',just:'Justificativa',aud:'Público principal',aud2:'Público secundário',nivel:'Nível de consciência',fn:'Função principal',fn2:'Função secundária',serie:'Série',terr:'Território',briefing:'Briefing',caption:'Legenda',resp:'Responsável',recursos:'Recursos',disp:'Disponibilidade',lote:'Sessão de gravação',status:'Situação',aprov:'Aprovação',versao:'Versão',notas:'Observações',prio:'Prioridade',hora:'Horário'};

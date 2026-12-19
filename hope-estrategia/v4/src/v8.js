@@ -22,3 +22,6 @@ NEWM.ops5={id:'ops5',title:false,span:12,html:()=>{const L=live().filter(c=>c.st
 MERGE['central.visao']=[{it:['N:hero5','N:kpi6','N:evol','N:rings5','N:ops5','central.:semana','central.:producao','central.:distrib','central.:cad']}];
 SPANS['central.visao']={'central_~producao':6,'central_~distrib':6};
 document.addEventListener('click',e=>{if(e.target.closest('[data-act="regmodal"]')){e.stopPropagation();modal('Registrar conversa do Direct',NEWM.reg.html(),null,null,true)}},true);
+/* cabeçalho unificado de todos os ambientes: manchete editorial + indicadores em gradiente */
+function orientHtml(){const k=curKey(),o=ORIENT[k];if(!o||U.page==='central')return'';const p=pg(U.page),st=pstats(U.page);
+ return `<section class="uh" aria-label="${esc(pgName(p))}"><div class="uht"><small>${esc(pgName(p))}</small><h1>${esc(o[0])}</h1><p><b>Observe:</b> ${esc(o[1])} <b>Depois:</b> ${esc(o[2])}</p></div><div class="uhk">${st.map((s,i)=>`<div class="g${(i+U.page.length)%6+1}"><b>${esc(String(s[0]))}</b><small>${esc(String(s[1]))}</small></div>`).join('')}</div></section>`}
