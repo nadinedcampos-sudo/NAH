@@ -47,3 +47,14 @@ NEWM.plan8={id:'plan8',title:false,span:12,html:()=>{const L=live(),tot=L.length
  return `<div class="c6tb">${filterBar()}</div><div class="c6">${head}${rows}</div><div class="c6ft"><details class="fmore"><summary>Ver como calendário mensal</summary>${cal?cal.html():''}</details>${lanc?`<details class="fmore"><summary>Reprogramar o lançamento</summary>${lanc.html()}</details>`:''}</div>`}};
 MERGE['editorial.cal']=[{it:['N:plan8']},{it:['editorial.frentes:mf','editorial.frentes:sem']}];
 (function(){const m=MERGE['resultados.ind'];if(m&&!m._8){m._8=1;m.splice(1,0,{it:['N:evol','N:rings5']})}})();
+/* ===== Publicidade: comparador dos argumentos + verba de referência numa só composição ===== */
+NEWM.pub8={id:'pub8',title:false,span:12,html:()=>{const A=S.ads,ref=num(S.cfg.verbaRef)||1500,pa=num(S.cfg.pctAq)||70,aq=Math.round(ref*pa/100),re=ref-aq,cores=['#b8573e','#356C95','#5b4a8a','#1f6b5a'];
+ const rows=[['Etapa',a=>a.etapa],['Conjunto de anúncios',a=>a.etapa==='Reimpacto'?'Reimpacto de interessados (condicionado a público suficiente e saldo)':'Aquisição de novos interessados'],['Público',a=>[a.pub,a.pub2].filter(Boolean).map(i=>nm(i)).join(' + ')],['Nível de consciência',a=>nm(a.nivel)],['Dor',a=>a.dor],['Promessa',a=>a.promessa],['Gancho',a=>a.gancho],['Formato',a=>a.formato],['CTA',a=>a.cta],['Material necessário',a=>a.material],['Como avaliar',a=>a.criterios]];
+ const tpl=`grid-template-columns:130px repeat(${A.length},minmax(0,1fr))`;
+ const ativos=(S.ads||[]).filter(a=>a.status==='Ativo').length;
+ return `<div class="pb8"><div class="pb8h"><div class="pb8t"><small>Campanha</small><h2>${esc(S.campanha.nome)}</h2><p>${A.length} argumentos, uma campanha. Todo anúncio leva ao Direct do Instagram. Nenhum anúncio é ativado por esta central.</p></div>
+ <div class="pb8v"><small>Teto de referência: ${brl(ref)} · cenário ${pa}/${100-pa} · nada foi gasto nem aprovado</small><div class="pb8b"><i style="flex:${aq};background:linear-gradient(90deg,#12303f,#356C95)">Aquisição ${brl(aq)}</i><i style="flex:${re};background:linear-gradient(90deg,#8a4a2c,#c9a066)">Reimpacto ${brl(re)}</i></div></div></div>
+ <div class="pb8g" style="${tpl}"><span></span>${A.map((a,i)=>`<div class="pb8c" style="--c:${cores[i%4]}"><small>Argumento ${i+1}</small><b>${esc(a.nome)}</b><button data-open="${a.id}">Abrir criativo</button></div>`).join('')}
+ <span class="pb8r">Peça de origem</span>${A.map((a,i)=>{const c=a.origemRef&&C(a.origemRef);return `<div class="pb8o">${c?`<button data-open="${c.id}">${img(thumbOf(c),'',c.titulo)}<span>${esc(trunc(c.titulo,34))}<small>${esc(a.origem||'')}</small></span></button>`:'<span class="mut small">—</span>'}</div>`}).join('')}
+ ${rows.map(r=>`<span class="pb8r">${r[0]}</span>${A.map(a=>`<div class="pb8x">${esc(String(r[1](a)||'—'))}</div>`).join('')}`).join('')}</div></div>`}};
+MERGE['publicidade.camp']=[{it:['N:pub8']},{t:'Quando ajustar',it:['publicidade.painel:cri']}];
