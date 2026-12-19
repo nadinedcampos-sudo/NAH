@@ -4,7 +4,7 @@ function topnav(){const p=curPage(),pend=pendReal().length,k=contratosAtivos().l
  const nav=orderedPages().map(x=>{const nm=pgName(x),sh=(nm===x.nome&&SHORTN[x.id])||nm;return `<button class="nv${U.page===x.id?' on':''}" data-nav="${x.id}" title="${esc(nm)}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${IC[S.ui.icons[x.id]]||IC[x.id]||''}"/></svg><span>${esc(sh)}</span>${x.id==='biblioteca'&&pend?`<em title="Pendências que bloqueiam conteúdos">${pend}</em>`:''}</button>`}).join('');
  return `<header class="topnav" aria-label="Navegação principal"><div class="tn1"><div class="brand">${logoHtml()}<b>HOPE</b></div><nav class="tnav" aria-label="Ambientes">${nav}</nav>
  <div class="tnk" title="Dados registrados"><span><b>${k}</b>/${m} contratos</span><span><b>${nc}</b> conversas</span></div>
- <b class="vstamp">v5.7</b><span class="saved" id="savedst">${SAVEERR?'⚠ não salvo':'✔ salvo'}</span></div>
+ <b class="vstamp">v5.8</b><span class="saved" id="savedst">${SAVEERR?'⚠ não salvo':'✔ salvo'}</span></div>
  <div class="tn2">${p.tabs?`<div class="tabs" role="tablist">${visTabs(p).map(t=>`<button role="tab" class="${curTab()===t[0]?'on':''}" data-tab="${t[0]}" aria-selected="${curTab()===t[0]}">${esc(tabName(p,t))}</button>`).join('')}</div>`:`<span class="tpg">${esc(pgName(p))}</span>`}
  <span class="tdesc">${esc(p.desc||'')}</span>
  <div class="tools"><label class="gs"><span class="sr">Buscar</span><input type="search" id="gsearch" placeholder="Buscar peça ou dor" value="${esc(U.filters.q||'')}"></label>
