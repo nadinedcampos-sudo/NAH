@@ -38,3 +38,11 @@ const render8=render;render=function(){render8.apply(this,arguments);const c=U.s
  const d=document.createElement('details');d.className='fwdet mdet';d.innerHTML='<summary>Estratégia da peça e campos editáveis</summary>';while(vis.firstElementChild)d.appendChild(vis.firstElementChild);vis.appendChild(d);
  const nb=document.querySelector('.fwan button[data-fwa="visao"]');if(nb){nb.textContent='Mesa criativa';nb.dataset.fwa='mesa'}};
 function newBar(){return `<details class="fmore nb"><summary>＋ Novo conteúdo</summary><div class="newbar"><select id="newfmt">${FMTS.map(f=>`<option>${f}</option>`).join('')}</select><input id="newtit" placeholder="Nome do conteúdo"><button class="btn" data-act="newcontent">Criar ficha</button></div></details>`}
+/* ===== Planejamento: campanha em seis semanas, numa composição só ===== */
+NEWM.plan8={id:'plan8',title:false,span:12,html:()=>{const L=live(),tot=L.length,dow=['dom','seg','ter','qua','qui','sex','sáb'],h=hoje();
+ const head=`<div class="c6h"><span></span>${Array.from({length:7},(_,k)=>`<b>${dow[D(addDays(SEMANAS[0][0],k)).getDay()]}</b>`).join('')}</div>`;
+ const rows=SEMANAS.map((w,i)=>{let d='';for(let x=w[0];x<=w[1];x=addDays(x,1))d+=dayCell(x,0,D(x).getMonth()+1);const n=L.filter(c=>semOf(c.date)===i+1).length,ns=S.stories.filter(s=>semOf(s.date)===i+1).length,pub=L.filter(c=>semOf(c.date)===i+1&&c.status==='Publicado').length,atual=h>=w[0]&&h<=w[1];
+  return `<div class="c6w${atual?' now':''}"><div class="c6l"><b>Semana ${i+1}</b><small>${fmtS(w[0])} a ${fmtS(w[1])}</small><span>${n} peças · ${ns} Stories</span><i style="--p:${n?pub/n*100:0}%"></i></div><div class="cal wk7 c6c" role="grid">${d}</div></div>`}).join('');
+ const lanc=(MODS['editorial.cal']||[]).find(x=>x.id==='lanc'),cal=(MODS['editorial.cal']||[]).find(x=>x.id==='calendario');
+ return `<div class="c6tb">${filterBar()}</div><div class="c6">${head}${rows}</div><div class="c6ft"><details class="fmore"><summary>Ver como calendário mensal</summary>${cal?cal.html():''}</details>${lanc?`<details class="fmore"><summary>Reprogramar o lançamento</summary>${lanc.html()}</details>`:''}</div>`}};
+MERGE['editorial.cal']=[{it:['N:plan8']},{it:['editorial.frentes:mf','editorial.frentes:sem']}];
