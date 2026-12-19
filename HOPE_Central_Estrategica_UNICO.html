@@ -468,6 +468,7 @@ main{padding:14px 18px 50px}
 .posband{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:22px;align-items:stretch}.posband .pl small{color:var(--mut)}.posband .pl h2{color:var(--ink);font-size:1.5rem}.posband .pl p{color:var(--mut)}
 .posband .pf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.posband .pf button{text-align:left;border:0;border-radius:12px;padding:12px;color:#fff;cursor:pointer;background:linear-gradient(150deg,var(--c),color-mix(in srgb,var(--c) 55%,#0b1620));box-shadow:0 6px 14px #0002}.posband .pf b{font-family:var(--ft);font-size:1rem;display:block}.posband .pf span{display:block;font-size:.72rem;line-height:1.35;opacity:.92;margin:4px 0 6px;max-height:5.4em;overflow:hidden}.posband .pf em{font-style:normal;font-size:.7rem;font-weight:700;color:#f0d9a8}.posband .pf .on{outline:3px solid #c9a066}
 @media(max-width:1100px){.posband{grid-template-columns:1fr}.posband .pf{grid-template-columns:repeat(2,1fr)}}
+.cmact{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:14px 18px;border-radius:14px;background:linear-gradient(120deg,#17323a,#1d6b6b);color:#fff}.cmact b{display:block;font-family:var(--serif,Georgia,serif);font-size:1.1rem}.cmact span{font-size:.84rem;opacity:.85}.cmb{display:flex;gap:8px}.cmact .btn.ghost{color:#fff;border-color:#fff8}
 
 </style>
 </head>
@@ -1757,7 +1758,7 @@ function topnav(){const p=curPage(),pend=pendReal().length,k=contratosAtivos().l
  const nav=orderedPages().map(x=>{const nm=pgName(x),sh=(nm===x.nome&&SHORTN[x.id])||nm;return `<button class="nv${U.page===x.id?' on':''}" data-nav="${x.id}" title="${esc(nm)}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${IC[S.ui.icons[x.id]]||IC[x.id]||''}"/></svg><span>${esc(sh)}</span>${x.id==='biblioteca'&&pend?`<em title="Pendências que bloqueiam conteúdos">${pend}</em>`:''}</button>`}).join('');
  return `<header class="topnav" aria-label="Navegação principal"><div class="tn1"><div class="brand">${logoHtml()}<b>HOPE</b></div><nav class="tnav" aria-label="Ambientes">${nav}</nav>
  <div class="tnk" title="Dados registrados"><span><b>${k}</b>/${m} contratos</span><span><b>${nc}</b> conversas</span></div>
- <b class="vstamp">v6.1</b><span class="saved" id="savedst">${SAVEERR?'⚠ não salvo':'✔ salvo'}</span></div>
+ <b class="vstamp">v6.2</b><span class="saved" id="savedst">${SAVEERR?'⚠ não salvo':'✔ salvo'}</span></div>
  <div class="tn2">${p.tabs?`<div class="tabs" role="tablist">${visTabs(p).map(t=>`<button role="tab" class="${curTab()===t[0]?'on':''}" data-tab="${t[0]}" aria-selected="${curTab()===t[0]}">${esc(tabName(p,t))}</button>`).join('')}</div>`:`<span class="tpg">${esc(pgName(p))}</span>`}
  <span class="tdesc">${esc(p.desc||'')}</span>
  <div class="tools"><label class="gs"><span class="sr">Buscar</span><input type="search" id="gsearch" placeholder="Buscar peça ou dor" value="${esc(U.filters.q||'')}"></label>
@@ -3008,6 +3009,16 @@ ST18:'“Como contratar na HOPE: 5 passos.” Deslize e peça seu orçamento pel
 function applyMot8(){if(S.ui.mot8===1)return false;S.contents.forEach(c=>{const r=MOT8[c.id];if(!r||!c.prod||!c.prod.scenes)return;r.forEach((t,i)=>{const s=c.prod.scenes[i];if(s&&s.length>9)s[9]=t});c.prod.gancho=r[0]});
  (S.stories||[]).forEach(s=>{if(ST8[s.id])s.texto=ST8[s.id]});S.ui.mot8=1;return true}
 const load11=load;load=function(){const r=load11.apply(this,arguments);try{if(applyMot8())save()}catch(e){}return r};
+
+/* Comercial v6.2: ações no topo, formulários recolhidos, funil sem duplicação */
+NEWM.cmact={id:'cmact',title:false,span:12,html:()=>`<div class="cmact"><div><b>Registre a conversa assim que ela acontecer.</b><span>Cada contato abre o funil, a origem e o motivo de perda. Nada é simulado.</span></div><div class="cmb"><button class="btn" data-act="regmodal">Registrar conversa</button><button class="btn ghost" data-go="comercial.atend">Mensagens prontas</button></div></div>`};
+NEWM.ctrd={id:'ctrd',title:false,span:12,html:()=>`<details class="fmore nb"><summary>Registrar contrato</summary><div class="fmbody">${MODS['comercial.contratos'].find(m=>m.id==='ctr').html()}</div></details>`};
+NEWM.agdd={id:'agdd',title:false,span:12,html:()=>S.com.contratos.length?`<details class="fmore nb"><summary>Reservar instalação</summary><div class="fmbody">${MODS['comercial.contratos'].find(m=>m.id==='agd').html()}</div></details>`:''};
+NEWM.ctl={id:'ctl',title:'Contratos',span:12,html:()=>MODS['comercial.contratos'].find(m=>m.id==='lista').html()};
+MERGE['comercial.painel']=[{it:['N:cmact','N:funil6']},{t:'Quem está em cada etapa',it:['comercial.contatos:quadro']},{it:['comercial.painel:prop','comercial.painel:orig','comercial.painel:perd']}];
+MERGE['comercial.contratos']=[{it:['N:ctrd','N:agdd']},{t:'Contratos e agenda',it:['N:ctl']},{t:'Agenda e capacidade de instalação',it:['comercial.painel:agenda','comercial.painel:cap','comercial.painel:cen']}];
+Object.assign(SPANS,{'comercial.painel':{prop:6,orig:3,perd:3},'comercial.contratos':{lista:12}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act="addcontato"]');if(!b||!b.closest('.modal'))return;const n=S.com.contatos.length;setTimeout(()=>{if(S.com.contatos.length>n){document.querySelectorAll('.modal').forEach(m=>m.remove())}},80)});
 
 /* ===== dados auxiliares, exportação, eventos e inicialização ===== */
 const FIELDL={titulo:'Título',msg:'Mensagem principal',dor:'Dor',prova:'Prova',obj:'Objetivo',cta:'Chamada para ação',just:'Justificativa',aud:'Público principal',aud2:'Público secundário',nivel:'Nível de consciência',fn:'Função principal',fn2:'Função secundária',serie:'Série',terr:'Território',briefing:'Briefing',caption:'Legenda',resp:'Responsável',recursos:'Recursos',disp:'Disponibilidade',lote:'Sessão de gravação',status:'Situação',aprov:'Aprovação',versao:'Versão',notas:'Observações',prio:'Prioridade',hora:'Horário'};
