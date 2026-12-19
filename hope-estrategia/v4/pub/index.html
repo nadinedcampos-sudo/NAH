@@ -452,6 +452,7 @@ main{padding:14px 18px 50px}
 .c6tb{margin-bottom:10px}.c6{display:flex;flex-direction:column;gap:6px}.c6h,.c6w{display:grid;grid-template-columns:128px minmax(0,1fr);gap:8px}.c6h{grid-template-columns:128px repeat(7,minmax(0,1fr))}.c6h b{font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);text-align:center}
 .c6l{border-radius:12px;padding:10px;color:#fff;background:linear-gradient(150deg,#12303f,#1f6b5a);display:flex;flex-direction:column;gap:2px;position:relative;overflow:hidden}.c6w:nth-child(even) .c6l{background:linear-gradient(150deg,#4a3a7a,#356C95)}.c6w:nth-child(3n) .c6l{background:linear-gradient(150deg,#8a4a2c,#c9a066)}.c6w.now .c6l{outline:2px solid #c9a066}.c6l b{font-family:var(--ft)}.c6l small,.c6l span{font-size:.7rem;opacity:.9}.c6l i{position:absolute;left:0;bottom:0;height:4px;width:var(--p);background:#c9a066}
 .c6c.cal{grid-template-columns:repeat(7,minmax(0,1fr))}.c6c .day{min-height:96px}.c6ft{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px}
+.fvr u{display:block;height:20px;border-radius:6px;background:#ffffff26;text-decoration:none;overflow:hidden}.fvr u i{height:100%;border-radius:6px}
 
 </style>
 </head>
@@ -1741,7 +1742,7 @@ function topnav(){const p=curPage(),pend=pendReal().length,k=contratosAtivos().l
  const nav=orderedPages().map(x=>{const nm=pgName(x),sh=(nm===x.nome&&SHORTN[x.id])||nm;return `<button class="nv${U.page===x.id?' on':''}" data-nav="${x.id}" title="${esc(nm)}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${IC[S.ui.icons[x.id]]||IC[x.id]||''}"/></svg><span>${esc(sh)}</span>${x.id==='biblioteca'&&pend?`<em title="Pendências que bloqueiam conteúdos">${pend}</em>`:''}</button>`}).join('');
  return `<header class="topnav" aria-label="Navegação principal"><div class="tn1"><div class="brand">${logoHtml()}<b>HOPE</b></div><nav class="tnav" aria-label="Ambientes">${nav}</nav>
  <div class="tnk" title="Dados registrados"><span><b>${k}</b>/${m} contratos</span><span><b>${nc}</b> conversas</span></div>
- <b class="vstamp">v5.3</b><span class="saved" id="savedst">${SAVEERR?'⚠ não salvo':'✔ salvo'}</span></div>
+ <b class="vstamp">v5.4</b><span class="saved" id="savedst">${SAVEERR?'⚠ não salvo':'✔ salvo'}</span></div>
  <div class="tn2">${p.tabs?`<div class="tabs" role="tablist">${visTabs(p).map(t=>`<button role="tab" class="${curTab()===t[0]?'on':''}" data-tab="${t[0]}" aria-selected="${curTab()===t[0]}">${esc(tabName(p,t))}</button>`).join('')}</div>`:`<span class="tpg">${esc(pgName(p))}</span>`}
  <span class="tdesc">${esc(p.desc||'')}</span>
  <div class="tools"><label class="gs"><span class="sr">Buscar</span><input type="search" id="gsearch" placeholder="Buscar peça ou dor" value="${esc(U.filters.q||'')}"></label>
@@ -2726,7 +2727,7 @@ NEWM.treemap={id:'treemap',title:'Proporção do plano: séries e formatos',sub:
 NEWM.heat={id:'heat',title:'Formato por semana',sub:'Quantas peças cada formato tem em cada semana da campanha.',span:6,html:()=>heatSvg()};
 NEWM.sankey={id:'sankey',title:'Do público ao formato',sub:'Quem a peça atende, que função cumpre e em que formato sai.',span:6,html:()=>sankeySvg()};
 NEWM.funilviz={id:'funilviz',title:false,span:12,html:()=>{const f=funil(),k=contratosAtivos().length,st=[['Conversas',f[0].value,'#8a8f95'],['Qualificadas',f[1].value,'#C5A575'],['Propostas',f[2].value,'#356C95'],['Contratos',k,'#357553'],['Instalações agendadas',S.com.agenda.length,'#7258A1'],['Concluídas',instConcl(),'#287778']],mx=Math.max(1,...st.map(x=>x[1]));
- return `<div class="fv"><div class="fvt"><small>Funil comercial · dados registrados</small><h2>${k} de ${S.cfg.metaContratos} contratos</h2><p>${S.com.contatos.length?'Conversão real: '+(k/S.com.contatos.length*100).toFixed(1).replace('.',',')+'%':'Nenhuma conversa registrada: nenhuma taxa é calculada.'}</p></div><div class="fvb">${st.map((x,i)=>{const w=Math.max(8,x[1]/mx*100),prev=i?st[i-1][1]:0;return `<div class="fvr"><span>${x[0]}</span><i style="width:${w}%;background:linear-gradient(90deg,${x[2]},color-mix(in srgb,${x[2]} 55%,#fff));opacity:${x[1]?1:.35}"></i><b>${x[1]}</b><em>${i&&prev?Math.round(x[1]/prev*100)+'% da etapa anterior':''}</em></div>`}).join('')}</div></div>`}};
+ return `<div class="fv"><div class="fvt"><small>Funil comercial · dados registrados</small><h2>${k} de ${S.cfg.metaContratos} contratos</h2><p>${S.com.contatos.length?'Conversão real: '+(k/S.com.contatos.length*100).toFixed(1).replace('.',',')+'%':'Nenhuma conversa registrada: nenhuma taxa é calculada.'}</p></div><div class="fvb">${st.map((x,i)=>{const w=Math.max(8,x[1]/mx*100),prev=i?st[i-1][1]:0;return `<div class="fvr"><span>${x[0]}</span><u><i style="width:${x[1]?w:0}%;background:linear-gradient(90deg,${x[2]},color-mix(in srgb,${x[2]} 55%,#fff))"></i></u><b>${x[1]}</b><em>${i&&prev?Math.round(x[1]/prev*100)+'% da etapa anterior':''}</em></div>`}).join('')}</div></div>`}};
 MERGE['estrategia.mapas'].unshift({t:'Distribuição do plano',s:'Como as 30 peças se dividem e se conectam.',it:['N:treemap','N:sankey','N:heat']});
 MERGE['comercial.painel'][0].it=['N:funilviz','comercial.painel:meta','comercial.painel:funil','comercial.painel:orig','comercial.painel:perd'];
 MERGE['comercial.painel'][0].it=MERGE['comercial.painel'][0].it.filter(x=>x!=='comercial.painel:meta');
@@ -2816,6 +2817,7 @@ NEWM.plan8={id:'plan8',title:false,span:12,html:()=>{const L=live(),tot=L.length
  const lanc=(MODS['editorial.cal']||[]).find(x=>x.id==='lanc'),cal=(MODS['editorial.cal']||[]).find(x=>x.id==='calendario');
  return `<div class="c6tb">${filterBar()}</div><div class="c6">${head}${rows}</div><div class="c6ft"><details class="fmore"><summary>Ver como calendário mensal</summary>${cal?cal.html():''}</details>${lanc?`<details class="fmore"><summary>Reprogramar o lançamento</summary>${lanc.html()}</details>`:''}</div>`}};
 MERGE['editorial.cal']=[{it:['N:plan8']},{it:['editorial.frentes:mf','editorial.frentes:sem']}];
+(function(){const m=MERGE['resultados.ind'];if(m&&!m._8){m._8=1;m.splice(1,0,{it:['N:evol','N:rings5']})}})();
 
 /* ===== dados auxiliares, exportação, eventos e inicialização ===== */
 const FIELDL={titulo:'Título',msg:'Mensagem principal',dor:'Dor',prova:'Prova',obj:'Objetivo',cta:'Chamada para ação',just:'Justificativa',aud:'Público principal',aud2:'Público secundário',nivel:'Nível de consciência',fn:'Função principal',fn2:'Função secundária',serie:'Série',terr:'Território',briefing:'Briefing',caption:'Legenda',resp:'Responsável',recursos:'Recursos',disp:'Disponibilidade',lote:'Sessão de gravação',status:'Situação',aprov:'Aprovação',versao:'Versão',notas:'Observações',prio:'Prioridade',hora:'Horário'};

@@ -46,3 +46,4 @@ NEWM.plan8={id:'plan8',title:false,span:12,html:()=>{const L=live(),tot=L.length
  const lanc=(MODS['editorial.cal']||[]).find(x=>x.id==='lanc'),cal=(MODS['editorial.cal']||[]).find(x=>x.id==='calendario');
  return `<div class="c6tb">${filterBar()}</div><div class="c6">${head}${rows}</div><div class="c6ft"><details class="fmore"><summary>Ver como calendário mensal</summary>${cal?cal.html():''}</details>${lanc?`<details class="fmore"><summary>Reprogramar o lançamento</summary>${lanc.html()}</details>`:''}</div>`}};
 MERGE['editorial.cal']=[{it:['N:plan8']},{it:['editorial.frentes:mf','editorial.frentes:sem']}];
+(function(){const m=MERGE['resultados.ind'];if(m&&!m._8){m._8=1;m.splice(1,0,{it:['N:evol','N:rings5']})}})();
