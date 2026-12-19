@@ -465,6 +465,9 @@ main{padding:14px 18px 50px}
 .sh8d h3{font-family:var(--ft);font-size:1.3rem;margin:4px 0 6px;color:#fff}.sh8s{display:inline-block;border:1px solid var(--c);color:var(--c);border-radius:6px;padding:2px 8px;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em}.sh8d p{font-size:.84rem;line-height:1.5;color:#cbd0d6}.sh8i{height:150px;border-radius:10px;overflow:hidden;margin:8px 0 4px}.sh8i img{width:100%;height:100%;object-fit:cover;display:block}.sh8n{display:block;color:#8b939b!important;text-transform:none!important;letter-spacing:0!important;font-weight:400!important}
 .sh8r table{width:100%;border-collapse:collapse;font-size:.82rem}.sh8r th{text-align:left;color:#9aa3ac;font-size:.66rem;text-transform:uppercase;letter-spacing:.1em;padding:6px 8px}.sh8r td{padding:7px 8px;border-top:1px solid #ffffff17}.sh8r td:first-child{font-weight:600;color:#fff}.sh8r tr[data-zon]{cursor:pointer}.sh8r tr.on td,.sh8r tr[data-zon]:hover td{background:#c9a0661f}.sh8r i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:7px}.sh8r p{color:#8b939b}
 @media(max-width:1100px){.sh8b,.sh8l{grid-template-columns:1fr}}
+.posband{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:22px;align-items:stretch}.posband .pl small{color:var(--mut)}.posband .pl h2{color:var(--ink);font-size:1.5rem}.posband .pl p{color:var(--mut)}
+.posband .pf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.posband .pf button{text-align:left;border:0;border-radius:12px;padding:12px;color:#fff;cursor:pointer;background:linear-gradient(150deg,var(--c),color-mix(in srgb,var(--c) 55%,#0b1620));box-shadow:0 6px 14px #0002}.posband .pf b{font-family:var(--ft);font-size:1rem;display:block}.posband .pf span{display:block;font-size:.72rem;line-height:1.35;opacity:.92;margin:4px 0 6px;max-height:5.4em;overflow:hidden}.posband .pf em{font-style:normal;font-size:.7rem;font-weight:700;color:#f0d9a8}.posband .pf .on{outline:3px solid #c9a066}
+@media(max-width:1100px){.posband{grid-template-columns:1fr}.posband .pf{grid-template-columns:repeat(2,1fr)}}
 
 </style>
 </head>
@@ -1754,7 +1757,7 @@ function topnav(){const p=curPage(),pend=pendReal().length,k=contratosAtivos().l
  const nav=orderedPages().map(x=>{const nm=pgName(x),sh=(nm===x.nome&&SHORTN[x.id])||nm;return `<button class="nv${U.page===x.id?' on':''}" data-nav="${x.id}" title="${esc(nm)}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${IC[S.ui.icons[x.id]]||IC[x.id]||''}"/></svg><span>${esc(sh)}</span>${x.id==='biblioteca'&&pend?`<em title="Pendências que bloqueiam conteúdos">${pend}</em>`:''}</button>`}).join('');
  return `<header class="topnav" aria-label="Navegação principal"><div class="tn1"><div class="brand">${logoHtml()}<b>HOPE</b></div><nav class="tnav" aria-label="Ambientes">${nav}</nav>
  <div class="tnk" title="Dados registrados"><span><b>${k}</b>/${m} contratos</span><span><b>${nc}</b> conversas</span></div>
- <b class="vstamp">v5.6</b><span class="saved" id="savedst">${SAVEERR?'⚠ não salvo':'✔ salvo'}</span></div>
+ <b class="vstamp">v5.7</b><span class="saved" id="savedst">${SAVEERR?'⚠ não salvo':'✔ salvo'}</span></div>
  <div class="tn2">${p.tabs?`<div class="tabs" role="tablist">${visTabs(p).map(t=>`<button role="tab" class="${curTab()===t[0]?'on':''}" data-tab="${t[0]}" aria-selected="${curTab()===t[0]}">${esc(tabName(p,t))}</button>`).join('')}</div>`:`<span class="tpg">${esc(pgName(p))}</span>`}
  <span class="tdesc">${esc(p.desc||'')}</span>
  <div class="tools"><label class="gs"><span class="sr">Buscar</span><input type="search" id="gsearch" placeholder="Buscar peça ou dor" value="${esc(U.filters.q||'')}"></label>
@@ -2854,6 +2857,11 @@ NEWM.show8={id:'show8',title:false,span:12,html:()=>{const m=U.cob||'frontal',k=
  <div class="sh8r"><table><thead><tr><th>Peça</th><th>Frontal</th><th>Full</th></tr></thead><tbody>${rows}</tbody></table><p class="mut small">Lista conforme o material Atlas PPF enviado. A HOPE precisa confirmar a lista oficial de cada cobertura antes de qualquer publicação. Sem preço neste painel.</p></div></div></div>`}};
 document.addEventListener('click',e=>{const z=e.target.closest('[data-zon]');if(z){U.zon=z.dataset.zon;render()}},false);
 MERGE['showroom.cobertura']=[{it:['N:show8','N:show_cam']}];
+/* ===== Estratégia: posicionamento em faixa clara + mapa de relações em largura total ===== */
+(function(){const p=(MODS['estrategia.mapa']||[]).find(x=>x.id==='pos');if(p)p.tone='';
+ NEWM.sankey12={id:'sankey12',title:'Como a estratégia chega às peças',sub:'Largura de cada faixa = número de conteúdos. Público → função estratégica → formato.',span:12,html:()=>sankeySvg()};
+ MERGE['estrategia.arq'][0].it=['estrategia.mapa:pos','N:sankey12','estrategia.mapa:camadas','estrategia.mapa:foco','estrategia.hier:*'];
+ MERGE['estrategia.arq'][0].t='Posicionamento e arquitetura';})();
 
 /* ===== dados auxiliares, exportação, eventos e inicialização ===== */
 const FIELDL={titulo:'Título',msg:'Mensagem principal',dor:'Dor',prova:'Prova',obj:'Objetivo',cta:'Chamada para ação',just:'Justificativa',aud:'Público principal',aud2:'Público secundário',nivel:'Nível de consciência',fn:'Função principal',fn2:'Função secundária',serie:'Série',terr:'Território',briefing:'Briefing',caption:'Legenda',resp:'Responsável',recursos:'Recursos',disp:'Disponibilidade',lote:'Sessão de gravação',status:'Situação',aprov:'Aprovação',versao:'Versão',notas:'Observações',prio:'Prioridade',hora:'Horário'};

@@ -71,3 +71,8 @@ NEWM.show8={id:'show8',title:false,span:12,html:()=>{const m=U.cob||'frontal',k=
  <div class="sh8r"><table><thead><tr><th>Peça</th><th>Frontal</th><th>Full</th></tr></thead><tbody>${rows}</tbody></table><p class="mut small">Lista conforme o material Atlas PPF enviado. A HOPE precisa confirmar a lista oficial de cada cobertura antes de qualquer publicação. Sem preço neste painel.</p></div></div></div>`}};
 document.addEventListener('click',e=>{const z=e.target.closest('[data-zon]');if(z){U.zon=z.dataset.zon;render()}},false);
 MERGE['showroom.cobertura']=[{it:['N:show8','N:show_cam']}];
+/* ===== Estratégia: posicionamento em faixa clara + mapa de relações em largura total ===== */
+(function(){const p=(MODS['estrategia.mapa']||[]).find(x=>x.id==='pos');if(p)p.tone='';
+ NEWM.sankey12={id:'sankey12',title:'Como a estratégia chega às peças',sub:'Largura de cada faixa = número de conteúdos. Público → função estratégica → formato.',span:12,html:()=>sankeySvg()};
+ MERGE['estrategia.arq'][0].it=['estrategia.mapa:pos','N:sankey12','estrategia.mapa:camadas','estrategia.mapa:foco','estrategia.hier:*'];
+ MERGE['estrategia.arq'][0].t='Posicionamento e arquitetura';})();
