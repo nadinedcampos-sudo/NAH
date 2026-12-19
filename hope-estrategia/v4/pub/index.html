@@ -1758,7 +1758,7 @@ function topnav(){const p=curPage(),pend=pendReal().length,k=contratosAtivos().l
  const nav=orderedPages().map(x=>{const nm=pgName(x),sh=(nm===x.nome&&SHORTN[x.id])||nm;return `<button class="nv${U.page===x.id?' on':''}" data-nav="${x.id}" title="${esc(nm)}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${IC[S.ui.icons[x.id]]||IC[x.id]||''}"/></svg><span>${esc(sh)}</span>${x.id==='biblioteca'&&pend?`<em title="Pendências que bloqueiam conteúdos">${pend}</em>`:''}</button>`}).join('');
  return `<header class="topnav" aria-label="Navegação principal"><div class="tn1"><div class="brand">${logoHtml()}<b>HOPE</b></div><nav class="tnav" aria-label="Ambientes">${nav}</nav>
  <div class="tnk" title="Dados registrados"><span><b>${k}</b>/${m} contratos</span><span><b>${nc}</b> conversas</span></div>
- <b class="vstamp">v6.0</b><span class="saved" id="savedst">${SAVEERR?'⚠ não salvo':'✔ salvo'}</span></div>
+ <b class="vstamp">v6.1</b><span class="saved" id="savedst">${SAVEERR?'⚠ não salvo':'✔ salvo'}</span></div>
  <div class="tn2">${p.tabs?`<div class="tabs" role="tablist">${visTabs(p).map(t=>`<button role="tab" class="${curTab()===t[0]?'on':''}" data-tab="${t[0]}" aria-selected="${curTab()===t[0]}">${esc(tabName(p,t))}</button>`).join('')}</div>`:`<span class="tpg">${esc(pgName(p))}</span>`}
  <span class="tdesc">${esc(p.desc||'')}</span>
  <div class="tools"><label class="gs"><span class="sr">Buscar</span><input type="search" id="gsearch" placeholder="Buscar peça ou dor" value="${esc(U.filters.q||'')}"></label>
@@ -2978,6 +2978,37 @@ C30:[[null,'Cinco passos. Sem enrolação, sem surpresa.'],
  ['Pronto para começar?','Manda modelo e ano no Direct. Peça seu orçamento pelo Direct.']]};
 function applyCar8(){if(S.ui.car8===1)return false;S.contents.forEach(c=>{const r=CAR8[c.id];if(!r||!c.prod||!c.prod.slides)return;r.forEach((x,i)=>{const s=c.prod.slides[i];if(!s)return;if(x[0])s[1]=x[0];if(x[1])s[2]=x[1]})});S.ui.car8=1;return true}
 const load10=load;load=function(){const r=load10.apply(this,arguments);try{if(applyCar8())save()}catch(e){}return r};
+/* Motions: texto na tela (índice 9) por cena; Stories: texto do quadro. Sem preço, sem número inventado. */
+const MOT8={
+C01:['Uma película que apanha no lugar da sua pintura.','PPF: película transparente sobre a pintura','Fica na frente do verniz, não no lugar dele','Frente, laterais, teto: depende da cobertura','Peça seu orçamento pelo Direct: modelo e ano'],
+C06:['Toque no carro: veja o que está protegido.','Fica sobre o verniz, na superfície','Bem aplicada, quase invisível','Peça seu orçamento pelo Direct'],
+C12:['Arranhão leve que some? Calma, vamos explicar.','Calor: o material reage','Marcas leves suavizam','Depende do produto. Não vale para marcas profundas. [[CONFIRMAR]]','Pergunte no Direct se a película da HOPE tem isso'],
+C13:['Protegido. E ninguém percebe.','Só na borda, só de perto','No dia a dia, é o carro que você escolheu','Peça seu orçamento pelo Direct'],
+C17:['Uma película fina. Várias camadas trabalhando.','Camadas','Superfície · corpo · adesivo [[CONFIRMAR]]','Juntas, formam a proteção','Pergunte no Direct sobre a película da HOPE'],
+C22:['Quanto o seu carro sofre numa viagem de fim de ano?','Lavagens','Poeira e chuva','A película recebe o desgaste primeiro','Conte sua rotina no Direct e peça seu orçamento'],
+C27:['O cuidado com o acabamento não termina na instalação.','Com o uso','Com cuidado','Peça seu orçamento pelo Direct']};
+const ST8={
+ST01:'Figurinha de pergunta: “O que você já ouviu sobre PPF?” Responda a melhor no próximo Reel.',
+ST02:'15 s na bancada: amostra, microfibra e lanterna. Texto: “O PPF de perto. Quer ver o resto? Segue a gente.”',
+ST03:'“Qual cobertura faz sentido pro seu carro?” Botão de mensagem: mande modelo e ano e peça seu orçamento pelo Direct.',
+ST04:'Enquete: “Onde a pedra mais bate no seu carro?” Frente · Laterais · Teto. Resultado vira o Reel de áreas expostas.',
+ST05:'Carro novo na bancada, luz rasante. Texto: “Ele nunca vai estar tão bom quanto agora.” Peça seu orçamento pelo Direct.',
+ST06:'Quiz: “PPF ou vitrificação: qual protege de lasca de pedra?” Resposta no carrossel do feed.',
+ST07:'Figurinha de pergunta: “O que te impede de decidir sobre o PPF?” Todas as respostas viram conteúdo.',
+ST08:'Enquete: “O que pesa mais na sua decisão?” Aparência · Risco · Prazo.',
+ST09:'Preparo de um carro, sem identificar o cliente. Texto: “O que ninguém vê antes da película.”',
+ST10:'Quiz: “Mito ou verdade: PPF deixa o carro indestrutível?” Resposta: mito. Ajuda a reduzir, não elimina.',
+ST11:'Enquete: “Frente ou carro todo?” Quem votar “não sei” recebe a conversa pelo Direct.',
+ST12:'Macro de borda e curva em carro autorizado. Texto: “O detalhe que denuncia (ou esconde) uma aplicação.”',
+ST13:'Figurinha de pergunta: “Qual a sua dúvida sobre cobertura?” Respostas viram carrossel.',
+ST14:'“Mande 4 fotos do carro e a HOPE indica o caminho.” Botão de mensagem: peça seu orçamento pelo Direct.',
+ST15:'Enquete: “Quanto tempo você deixaria o carro na oficina?” Ajuda a montar a agenda.',
+ST16:'Entrega e orientações de cuidado, sem identificar o cliente. Texto: “O trabalho não acaba na entrega.”',
+ST17:'Figurinha: “Pergunte ao instalador.” As melhores respostas saem no Reel do dia 28/01.',
+ST18:'“Como contratar na HOPE: 5 passos.” Deslize e peça seu orçamento pelo Direct.'};
+function applyMot8(){if(S.ui.mot8===1)return false;S.contents.forEach(c=>{const r=MOT8[c.id];if(!r||!c.prod||!c.prod.scenes)return;r.forEach((t,i)=>{const s=c.prod.scenes[i];if(s&&s.length>9)s[9]=t});c.prod.gancho=r[0]});
+ (S.stories||[]).forEach(s=>{if(ST8[s.id])s.texto=ST8[s.id]});S.ui.mot8=1;return true}
+const load11=load;load=function(){const r=load11.apply(this,arguments);try{if(applyMot8())save()}catch(e){}return r};
 
 /* ===== dados auxiliares, exportação, eventos e inicialização ===== */
 const FIELDL={titulo:'Título',msg:'Mensagem principal',dor:'Dor',prova:'Prova',obj:'Objetivo',cta:'Chamada para ação',just:'Justificativa',aud:'Público principal',aud2:'Público secundário',nivel:'Nível de consciência',fn:'Função principal',fn2:'Função secundária',serie:'Série',terr:'Território',briefing:'Briefing',caption:'Legenda',resp:'Responsável',recursos:'Recursos',disp:'Disponibilidade',lote:'Sessão de gravação',status:'Situação',aprov:'Aprovação',versao:'Versão',notas:'Observações',prio:'Prioridade',hora:'Horário'};
