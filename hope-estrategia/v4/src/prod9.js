@@ -11,3 +11,10 @@ pdet('ses','Sessões de gravação','Roteiro de cada sessão e o que gravar',[()
 pdet('ped','Peças criadas por pedido e revisão','Pedidos para o Claude produzir e peças em revisão, aprovadas ou publicadas',[()=>pm('studio.painel','claude').html(),()=>pm('studio.painel','rev').html()]);
 pdet('fil','Filtros e distribuição','Filtrar painéis, formatos e situação',[()=>pm('studio.painel','gf').html(),()=>pm('studio.painel','fmt').html(),()=>pm('studio.painel','sit').html()]);
 MERGE['studio.producao']=[{it:['N:mesa']},{t:'Quadro de produção',it:['studio.painel:kan']},{t:'Stories: quadros 1080 × 1920',s:'Cada Story com a interação, a posição e a peça que ele aprofunda.',it:['N:stories']},{it:['N:pd_ses','N:pd_ped','N:pd_fil']}];
+/* v6.7: cada peça com uma imagem de capa diferente (referência de direção); fotos reais enviadas não são tocadas */
+function applyThumb9(){if(S.ui.th9===1)return false;const used=new Set();S.contents.forEach(c=>{if(c.thumb&&c.thumb.k==='media')used.add('media:'+c.thumb.v)});
+ const allk=Object.keys(IMGS);let n=0;
+ S.contents.forEach(c=>{if(c.thumb&&c.thumb.k==='media')return;const pool=(IMG_POOLS[THUMB_POOL[c.terr]||'estudio']||[]).filter(k=>IMGS[k]);
+  let k=pool.find(x=>!used.has(x))||allk.find(x=>!used.has(x))||pool[n%Math.max(1,pool.length)];used.add(k);c.thumb={k:'ref',v:k,t:'Referência visual'};n++});
+ S.ui.th9=1;return true}
+const load12=load;load=function(){const r=load12.apply(this,arguments);try{if(applyThumb9())save()}catch(e){}return r};

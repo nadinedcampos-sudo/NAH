@@ -1771,7 +1771,7 @@ function topnav(){const p=curPage(),pend=pendReal().length,k=contratosAtivos().l
  const nav=orderedPages().map(x=>{const nm=pgName(x),sh=(nm===x.nome&&SHORTN[x.id])||nm;return `<button class="nv${U.page===x.id?' on':''}" data-nav="${x.id}" title="${esc(nm)}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${IC[S.ui.icons[x.id]]||IC[x.id]||''}"/></svg><span>${esc(sh)}</span>${x.id==='biblioteca'&&pend?`<em title="Pendências que bloqueiam conteúdos">${pend}</em>`:''}</button>`}).join('');
  return `<header class="topnav" aria-label="Navegação principal"><div class="tn1"><div class="brand">${logoHtml()}<b>HOPE</b></div><nav class="tnav" aria-label="Ambientes">${nav}</nav>
  <div class="tnk" title="Dados registrados"><span><b>${k}</b>/${m} contratos</span><span><b>${nc}</b> conversas</span></div>
- <b class="vstamp">v6.6</b><span class="saved" id="savedst">${SAVEERR?'⚠ não salvo':'✔ salvo'}</span></div>
+ <b class="vstamp">v6.7</b><span class="saved" id="savedst">${SAVEERR?'⚠ não salvo':'✔ salvo'}</span></div>
  <div class="tn2">${p.tabs?`<div class="tabs" role="tablist">${visTabs(p).map(t=>`<button role="tab" class="${curTab()===t[0]?'on':''}" data-tab="${t[0]}" aria-selected="${curTab()===t[0]}">${esc(tabName(p,t))}</button>`).join('')}</div>`:`<span class="tpg">${esc(pgName(p))}</span>`}
  <span class="tdesc">${esc(p.desc||'')}</span>
  <div class="tools"><label class="gs"><span class="sr">Buscar</span><input type="search" id="gsearch" placeholder="Buscar peça ou dor" value="${esc(U.filters.q||'')}"></label>
@@ -3084,6 +3084,13 @@ pdet('ses','Sessões de gravação','Roteiro de cada sessão e o que gravar',[()
 pdet('ped','Peças criadas por pedido e revisão','Pedidos para o Claude produzir e peças em revisão, aprovadas ou publicadas',[()=>pm('studio.painel','claude').html(),()=>pm('studio.painel','rev').html()]);
 pdet('fil','Filtros e distribuição','Filtrar painéis, formatos e situação',[()=>pm('studio.painel','gf').html(),()=>pm('studio.painel','fmt').html(),()=>pm('studio.painel','sit').html()]);
 MERGE['studio.producao']=[{it:['N:mesa']},{t:'Quadro de produção',it:['studio.painel:kan']},{t:'Stories: quadros 1080 × 1920',s:'Cada Story com a interação, a posição e a peça que ele aprofunda.',it:['N:stories']},{it:['N:pd_ses','N:pd_ped','N:pd_fil']}];
+/* v6.7: cada peça com uma imagem de capa diferente (referência de direção); fotos reais enviadas não são tocadas */
+function applyThumb9(){if(S.ui.th9===1)return false;const used=new Set();S.contents.forEach(c=>{if(c.thumb&&c.thumb.k==='media')used.add('media:'+c.thumb.v)});
+ const allk=Object.keys(IMGS);let n=0;
+ S.contents.forEach(c=>{if(c.thumb&&c.thumb.k==='media')return;const pool=(IMG_POOLS[THUMB_POOL[c.terr]||'estudio']||[]).filter(k=>IMGS[k]);
+  let k=pool.find(x=>!used.has(x))||allk.find(x=>!used.has(x))||pool[n%Math.max(1,pool.length)];used.add(k);c.thumb={k:'ref',v:k,t:'Referência visual'};n++});
+ S.ui.th9=1;return true}
+const load12=load;load=function(){const r=load12.apply(this,arguments);try{if(applyThumb9())save()}catch(e){}return r};
 
 /* ===== dados auxiliares, exportação, eventos e inicialização ===== */
 const FIELDL={titulo:'Título',msg:'Mensagem principal',dor:'Dor',prova:'Prova',obj:'Objetivo',cta:'Chamada para ação',just:'Justificativa',aud:'Público principal',aud2:'Público secundário',nivel:'Nível de consciência',fn:'Função principal',fn2:'Função secundária',serie:'Série',terr:'Território',briefing:'Briefing',caption:'Legenda',resp:'Responsável',recursos:'Recursos',disp:'Disponibilidade',lote:'Sessão de gravação',status:'Situação',aprov:'Aprovação',versao:'Versão',notas:'Observações',prio:'Prioridade',hora:'Horário'};
