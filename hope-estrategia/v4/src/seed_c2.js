@@ -153,7 +153,7 @@ const SEED_C2=[
  prova:'Valores e condições aprovados pela HOPE.',
  obj:'Converter quem está pronto para pedir.',cta:'Peça seu orçamento no Direct.',
  prereq:['P-01','P-02','P-08'],recom:['C10','C24'],ad:{arg:'AR4',origem:'específico para mídia'},resp:'Claude (criação) · Responsável HOPE (aprovação)',prio:'Alta',recursos:'Preços, peças, prazos e garantia validados.',disp:'Versão A (com preços) só após P-01/02/08. Versão B (sem preços) pode sair antes.',lote:'',status:'Bloqueado',
- briefing:'Arte 1080×1350. Versão A: duas colunas Frontal e Full com valores a partir de, condições e o que está incluso. Versão B: “Como pedir seu orçamento”: modelo, ano, fotos. Valores históricos (R$ 4.990 e R$ 9.990) NÃO são usados sem confirmação.',
+ briefing:'Arte 1080×1350. Versão A: duas colunas Frontal e Full com valores a partir de, condições e o que está incluso. Versão B: “Como pedir seu orçamento”: modelo, ano, fotos. Sem valor confirmado, manter [valor confirmado].',
  caption:'Quanto custa proteger o seu carro? Depende do modelo, da cobertura e do produto. Mande modelo e ano no Direct e receba um orçamento claro, com o que está incluso.',
  prod:{mensagem:'O preço faz sentido quando você sabe o que está incluído.',texto:'PPF: conheça os preços.\n[[Versão A: Frontal R$ ___ / Full R$ ___ — CONFIRMAR]]\nVersão B: Peça seu orçamento no Direct.',composicao:'Duas colunas simétricas (Frontal | Full), mapa pequeno acima de cada uma, lista curta do que está incluso, valor, CTA na base.',referencia:'Tabela editorial limpa; sem selo de oferta; sem urgência artificial.'}},
 

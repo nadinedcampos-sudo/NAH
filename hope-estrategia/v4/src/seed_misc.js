@@ -35,8 +35,8 @@ kit:[
 {id:'DM-07',nome:'Contrato e agenda',quando:'Aceite da proposta.',conteudo:'Contrato (P-07) + data reservada. Permite venda com instalação futura confirmada.',peca:'C30'},
 {id:'DM-08',nome:'Reativação da base própria',quando:'Contatos antigos e clientes anteriores.',conteudo:'Mensagem curta lembrando a campanha, sem pressão. Sem usar contatos que não autorizaram.',peca:'C30'}],
 pend:[
-['P-01','Preço do Frontal','Valor confirmado, condições e validade. Referência histórica R$ 4.990 (apenas referência).','C25'],
-['P-02','Preço do Full','Valor confirmado, condições e validade. Referência histórica R$ 9.990 (apenas referência).','C25'],
+['P-01','Preço do Frontal','Valor confirmado, condições e validade. Até lá, usar [valor confirmado].','C25'],
+['P-02','Preço do Full','Valor confirmado, condições e validade. Até lá, usar [valor confirmado].','C25'],
 ['P-03','Peças da cobertura Frontal','Lista oficial de peças incluídas.','C05,C10,C24'],
 ['P-04','Peças da cobertura Full','Lista oficial de peças incluídas.','C05,C10,C24'],
 ['P-05','Película usada: material, linha e ficha técnica','Material (TPU ou PPU), linha, características e limites oficiais. Nenhuma espessura é afirmada sem ficha.','C07,C12,C17,C21'],
@@ -61,7 +61,7 @@ diverg:[
 ['D-06','Espessura','Referências anteriores citam espessura em micrômetros.','Não usada em nenhuma peça sem ficha técnica.','Pendente'],
 ['D-07','Garantia','Anúncios de fabricantes citam garantia de 10 anos; não vale para a HOPE.','Nenhuma peça cita garantia sem P-06.','Pendente'],
 ['D-08','Cobertura Frontal/Full','O mapa anterior era ilustrativo.','Rótulo “Mapa ilustrativo” até P-03 e P-04.','Pendente'],
-['D-09','Preços históricos','R$ 4.990 (Frontal) e R$ 9.990 (Full) aparecem apenas como referência.','Campos editáveis e marcados “a validar”. Nenhum preço é publicado.','Pendente'],
+['D-09','Preços históricos','Arquivos anteriores traziam valores antigos de Frontal e Full, não confirmados.','Campos editáveis e marcados “a validar”. Nenhum preço é publicado.','Pendente'],
 ['D-10','Capacidade de instalação','Histórico: 2 dias (Frontal) e 5 dias (Full), um carro por vez.','Tratada como hipótese, não fato.','Pendente'],
 ['D-11','Data de lançamento','Hoje é 18/12/2026; a semana 1 começa em 19/12 (sábado) e a primeira peça depende de criação imediata.','Data de lançamento editável com reprogramação sem retroagir.','Em aberto'],
 ['D-12','Anexos','O PDF do projeto executivo, os slides 20–24, as três referências e arquivos ZIP/HTML não estavam acessíveis.','Banco de 30 conteúdos reconstruído a partir da própria solicitação. Reenviar anexos para conciliar.','Pendente']

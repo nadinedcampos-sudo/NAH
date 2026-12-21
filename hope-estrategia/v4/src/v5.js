@@ -7,7 +7,7 @@ function pstats(id){const cs=S.contents.filter(c=>!c.arquivado),n=f=>cs.filter(c
  editorial:[[SEMANAS.length,'semanas'],[cs.length,'peças'],[S.cfg.maxPorDia,'principal por dia'],[(S.stories||[]).length,'Stories']],
  studio:[[n('Reel'),'Reels'],[n('Motion'),'Motions'],[n('Carrossel'),'carrosséis'],[n('Arte'),'artes']],
  showroom:[[2,'coberturas'],['Frontal','e Full'],['Direct','orçamento'],['—','sem preço']],
- publicidade:[[S.ads.length,'argumentos'],['R$ 1.500','teto de referência'],['0','campanhas ativas'],['70/30','cenário']],
+ publicidade:[[S.ads.length,'argumentos'],[brl(num(S.cfg.verbaRef)||1500).replace(',00',''),'teto de referência'],['0','campanhas ativas'],[(num(S.cfg.pctAq)||70)+'/'+(100-(num(S.cfg.pctAq)||70)),'cenário']],
  comercial:[[K.contatos.length,'conversas'],[K.contratos.length,'contratos'],[K.agenda.length,'instalações'],[S.cfg.metaContratos,'meta']],
  resultados:[[S.metricas.length,'registros'],[K.contatos.length,'conversas'],[k,'contratos'],['real','só dados digitados']],
  biblioteca:[[cs.length,'fichas'],['68','imagens de referência'],['só direção','visual'],['direitos','não liberados']],

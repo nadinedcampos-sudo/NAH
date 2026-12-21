@@ -1,8 +1,8 @@
-# HOPE Central Estratégica v6.8: como usar
+# HOPE Central Estratégica v6.9: como usar
 
 ## O arquivo
-`HOPE_v6.8_FINAL.html` é a plataforma inteira em um só arquivo. Abra no navegador (Chrome, Edge). Não precisa instalar nada nem estar online.
-Confira: o título da aba termina em "v6.8" e há um selo dourado "v6.8" no topo.
+`HOPE_v6.9_FINAL.html` é a plataforma inteira em um só arquivo. Abra no navegador (Chrome, Edge). Não precisa instalar nada nem estar online.
+Confira: o título da aba termina em "v6.9" e há um selo dourado "v6.9" no topo.
 
 ## Os dados ficam no navegador
 O que você registra fica guardado no navegador, por arquivo e por pasta. Dois arquivos iguais em pastas diferentes têm dados diferentes. Use só um.
@@ -34,5 +34,15 @@ Peças de cada cobertura, película usada e ficha técnica, garantia, contrato, 
 ## Primeira peça
 Motion "O que é PPF?" (C01), em Estúdio > Galeria, marcada para 19/12.
 
-## Não feito
-Ajuste para celular (cerca de 12 abas estouram a largura). Segunda página do Showroom (Frontal ou Full e orçamento).
+## O que mudou da v6.8 para a v6.9
+- Showroom, aba "Frontal ou Full e orçamento": as duas coberturas lado a lado no carro, duas perguntas de apoio e mensagem para o Direct que muda enquanto você preenche.
+- Celular e tablet: nenhuma aba nem ficha estoura a largura. O calendário vira lista por dia e a galeria fica em duas colunas.
+- Os valores antigos de Frontal e Full saíram. No lugar aparece **[valor confirmado]**. Dados salvos na v6.8 são limpos ao abrir, sem perder o resto.
+- Ficha da peça: a lista "a confirmar" mostrava código em algumas peças e uma tarja preta aparecia no rodapé. Corrigido.
+- Central: a contagem do dia da campanha estava um dia atrasada. Corrigido.
+
+## Como gerar o arquivo de novo
+`python3 hope-estrategia/v4/build.py` monta `HOPE_v6.9_FINAL.html` a partir de `hope-estrategia/v4/src`.
+
+## Falta confirmar com a HOPE
+Lista oficial de peças de cada cobertura, prazo, valores, película e garantia. As 16 pendências estão em Biblioteca > Materiais.

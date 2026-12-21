@@ -1,6 +1,6 @@
 # HOPE Central Estratégica v4
 
-Arquivo único: `HOPE_Central_Estrategica_v4.html`. Abra no navegador. Os dados ficam só neste navegador (exporte o backup em Configurações).
+Arquivo único: `HOPE_v6.9_FINAL.html`, na raiz do repositório. Abra no navegador. Os dados ficam só neste navegador (exporte o backup em Configurações).
 
 ## O que mudou
 - 10 ambientes, no máximo 3 abas cada (antes: dezenas de abas). Nada de conteúdo foi removido: virou seção dentro das abas.
@@ -32,4 +32,4 @@ Arquivo único: `HOPE_Central_Estrategica_v4.html`. Abra no navegador. Os dados 
 - Não feito: fichas próprias de Stories/Anúncio (usam o desenho anterior), grupos "Interações" e "Aparência", composições específicas por ambiente, teste em celular.
 
 ## v4.2 a v4.4
-Banner por ambiente; filtros recolhidos; player de storyboard em Reel/Motion; palco de carrossel; mapas de dados (proporção, fluxo, calor); funil comercial visual; fichas em tela inteira de Stories e Anúncio; grupo Interações (hover e velocidade) na personalização. Arquivo único: HOPE_Central_Estrategica_UNICO.html na raiz.
+Banner por ambiente; filtros recolhidos; player de storyboard em Reel/Motion; palco de carrossel; mapas de dados (proporção, fluxo, calor); funil comercial visual; fichas em tela inteira de Stories e Anúncio; grupo Interações (hover e velocidade) na personalização. 

@@ -4,7 +4,7 @@ const SEED_CORE={
 cfg:{lancamento:'2026-12-19',fim:'2027-01-31',metaContratos:20,maxPorDia:1,horaPadrao:'12:00',
  verbaRef:1500,verbaAprovada:'',saldoConfirmado:'',pctAq:70,publicoReimpacto:'',publicoMinimo:'',
  limiarConversas:20,capFrontal:2,capFull:5,mixFull:50,feriados:['2026-12-25','2027-01-01'],
- precoFrontalRef:4990,precoFullRef:9990,regiao:'Campinas/SP (cidades previstas nos anexos: a validar)',
+ precoFrontalRef:'',precoFullRef:'',regiao:'Campinas/SP (cidades previstas nos anexos: a validar)',
  endereco:'Rua Dona Luísa de Gusmão, 565, Taquaral, Campinas/SP',ig:'@hopedetailbr'},
 formatos:{Reel:{alvo:10,cor:'#70518C',sig:'▶'},Motion:{alvo:7,cor:'#356780',sig:'◆'},'Carrossel':{alvo:8,cor:'#884421',sig:'▤'},Arte:{alvo:5,cor:'#28634E',sig:'■'}},
 funcoes:[
