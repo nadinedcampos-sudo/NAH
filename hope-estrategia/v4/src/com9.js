@@ -1,0 +1,9 @@
+/* Comercial v6.2: ações no topo, formulários recolhidos, funil sem duplicação */
+NEWM.cmact={id:'cmact',title:false,span:12,html:()=>`<div class="cmact"><div><b>Registre a conversa assim que ela acontecer.</b><span>Cada contato abre o funil, a origem e o motivo de perda. Nada é simulado.</span></div><div class="cmb"><button class="btn" data-act="regmodal">Registrar conversa</button><button class="btn ghost" data-go="comercial.atend">Mensagens prontas</button></div></div>`};
+NEWM.ctrd={id:'ctrd',title:false,span:12,html:()=>`<details class="fmore nb"><summary>Registrar contrato</summary><div class="fmbody">${MODS['comercial.contratos'].find(m=>m.id==='ctr').html()}</div></details>`};
+NEWM.agdd={id:'agdd',title:false,span:12,html:()=>S.com.contratos.length?`<details class="fmore nb"><summary>Reservar instalação</summary><div class="fmbody">${MODS['comercial.contratos'].find(m=>m.id==='agd').html()}</div></details>`:''};
+NEWM.ctl={id:'ctl',title:'Contratos',span:12,html:()=>MODS['comercial.contratos'].find(m=>m.id==='lista').html()};
+MERGE['comercial.painel']=[{it:['N:cmact','N:funil6']},{t:'Quem está em cada etapa',it:['comercial.contatos:quadro']},{it:['comercial.painel:prop','comercial.painel:orig','comercial.painel:perd']}];
+MERGE['comercial.contratos']=[{it:['N:ctrd','N:agdd']},{t:'Contratos e agenda',it:['N:ctl']},{t:'Agenda e capacidade de instalação',it:['comercial.painel:agenda','comercial.painel:cap','comercial.painel:cen']}];
+Object.assign(SPANS,{'comercial.painel':{prop:6,orig:3,perd:3},'comercial.contratos':{lista:12}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act="addcontato"]');if(!b||!b.closest('.modal'))return;const n=S.com.contatos.length;setTimeout(()=>{if(S.com.contatos.length>n){document.querySelectorAll('.modal').forEach(m=>m.remove())}},80)});

@@ -1,0 +1,145 @@
+/* ===== v5.8: revisão criativa das 30 peças (título, gancho, legenda, CTA) — migração única ===== */
+const CRIA8={
+C01:{g:'Uma película que apanha no lugar da sua pintura.',c:'Peça seu orçamento pelo Direct: mande modelo e ano.',cap:'Pedrisco, inseto, areia, o roçar do dia a dia. Alguém precisa receber isso primeiro.\n\nPPF é uma película transparente aplicada sobre a pintura. Ela fica na linha de frente, e o acabamento que veio de fábrica fica protegido atrás dela.\n\nSalve este vídeo. Quer saber como ficaria no seu carro? Peça seu orçamento pelo Direct com modelo e ano.\n\nImagem ilustrativa.'},
+C02:{t:'O que está desgastando a sua pintura (e você não vê)',g:'Seu carro já passou por isso hoje.',c:'Conte no Direct quais você já viu e peça seu orçamento.',cap:'Lasca de pedra. Risco leve de lavagem. Resíduo de inseto que seca no sol. Nenhum deles faz barulho. Todos aparecem depois.\n\nO PPF ajuda a reduzir esses danos, mas não elimina todos, e a gente explica cada limite no carrossel.\n\nSalve, e conte no Direct quais desses você já viu no seu carro. Peça seu orçamento pelo Direct.'},
+C03:{g:'Preserve o acabamento original.',c:'Peça seu orçamento pelo Direct.',cap:'O acabamento que saiu da fábrica é parte do que você escolheu quando comprou o carro.\n\nPreserve o acabamento original. Peça seu orçamento pelo Direct, com modelo e ano.'},
+C04:{t:'PPF em 1 minuto, por quem instala',g:'Quem aplica PPF todo dia explica o que ninguém te conta.',c:'Peça seu orçamento pelo Direct: mande modelo e ano.',f:'Vou explicar o PPF em menos de um minuto, do jeito que a gente explica aqui na bancada.',cap:'Sem jargão e sem promessa exagerada: o que é o PPF, o que ele faz e o que ele não faz, explicado por quem instala.\n\nVocê não precisa decidir agora. Precisa entender. Salve para rever, e se quiser saber como ficaria no seu carro, peça seu orçamento pelo Direct com modelo e ano.'},
+C05:{g:'Frontal ou Full: o carro decide, não o catálogo.',c:'Peça seu orçamento pelo Direct: mande modelo e ano.',cap:'Existem dois caminhos de proteção na HOPE: Frontal e Full. A escolha depende de como você usa o carro, onde ele roda e o que mais te incomoda.\n\nMande modelo e ano e a gente indica o que faz sentido. Peça seu orçamento pelo Direct.'},
+C06:{t:'Onde a película fica no seu carro?',g:'Toque no carro: veja o que está protegido.',c:'Peça seu orçamento pelo Direct: mande modelo e ano.',cap:'Capô, para-choque, para-lamas: cada região tem um papel e uma exposição diferente.\n\nAs áreas incluídas dependem da cobertura escolhida e de uma avaliação do carro.\n\nQuer ver como fica no seu modelo? Peça seu orçamento pelo Direct com modelo e ano.'},
+C07:{t:'PPF ou vitrificação: qual resolve o seu problema?',g:'Duas proteções. Dois trabalhos diferentes.',c:'Mande sua dúvida no Direct e peça seu orçamento.',cap:'Muita gente compara PPF e vitrificação como se fossem a mesma coisa. Elas cuidam de problemas diferentes.\n\nNo carrossel, a diferença em linguagem simples e o que faz sentido em cada caso.\n\nFicou na dúvida? Conte sua rotina no Direct e peça seu orçamento.'},
+C08:{g:'Acabou de buscar o carro?',c:'Peça seu orçamento pelo Direct: mande modelo e ano.',f:'Acabou de buscar o carro? Então esse vídeo é pra você.',cap:'A pintura nunca vai estar tão perfeita quanto agora. Decidir no começo é mais simples do que consertar depois.\n\nSe o carro é novo, a hora de pensar na proteção é antes do primeiro dano.\n\nPeça seu orçamento pelo Direct: mande modelo e ano.'},
+C09:{g:'Veja de perto o que a foto não mostra.',c:'Quer ver pessoalmente? Combine pelo Direct.',cap:'Foto engana. De perto, dá para ver a transparência, o encaixe nas bordas e o acabamento.\n\nQuer ver pessoalmente? Combine pelo Direct e peça seu orçamento.'},
+C10:{g:'Frontal ou Full?',c:'Peça seu orçamento pelo Direct: mande modelo, ano e rotina.',cap:'Frontal protege a frente, onde o carro mais apanha. Full cobre mais. Cada uma serve a um tipo de uso.\n\nNo carrossel, a diferença sem enrolação. Mande modelo, ano e rotina e peça seu orçamento pelo Direct.'},
+C11:{t:'Onde o seu carro mais sofre?',g:'Onde o carro apanha primeiro? Aqui.',c:'Conte sua rotina no Direct e peça seu orçamento.',cap:'Depende de onde você roda e de como usa o carro, mas existem regiões que apanham mais.\n\nConta sua rotina no Direct e a gente indica as áreas que mais fazem sentido proteger. Peça seu orçamento pelo Direct.'},
+C12:{g:'Arranhão leve que some? Calma, vamos explicar.',c:'Pergunte no Direct se a película que a HOPE usa tem essa característica.',cap:'Autorregeneração é uma característica de alguns tipos de película: marcas muito leves podem diminuir com calor.\n\nNem toda película tem, e nem toda marca some. A gente explica o que é real e o que é exagero.\n\nQuer saber sobre a película que a HOPE usa? Pergunte no Direct.'},
+C13:{g:'Protegido. E ninguém percebe.',c:'Peça seu orçamento pelo Direct: mande modelo e ano.',cap:'A proposta do PPF é proteger sem mudar o jeito que o seu carro parece. A transparência é o ponto.\n\nQuer ver como fica no seu modelo? Peça seu orçamento pelo Direct com modelo e ano.'},
+C14:{t:'Instalação passo a passo: o que acontece na HOPE',g:'Do carro sujo à película assentada: veja cada etapa.',c:'Peça seu orçamento pelo Direct: mande modelo e ano.',f:'Quer saber o que acontece com o seu carro aqui dentro? Acompanha.',cap:'Preparação, corte, aplicação e acabamento. Cada etapa existe por um motivo, e a gente mostra todas.\n\nQuer entender o processo para o seu carro? Peça seu orçamento pelo Direct com modelo e ano.'},
+C15:{g:'Antes do primeiro dano.',c:'Peça seu orçamento pelo Direct antes do primeiro dano.',cap:'O primeiro dano é o único que dá para evitar sem arrependimento.\n\nPeça seu orçamento pelo Direct, com modelo e ano.'},
+C16:{t:'O que o PPF não faz (e por que a gente diz isso)',g:'Vamos contar o que o PPF NÃO faz.',c:'Peça seu orçamento pelo Direct e tire suas dúvidas.',cap:'PPF não deixa o carro à prova de dano. Não corrige o que já existe. Não dispensa cuidado.\n\nA gente fala isso porque confiança vem antes de venda.\n\nQuer entender o que faz sentido para o seu carro? Peça seu orçamento pelo Direct.'},
+C17:{t:'Por dentro da película: as camadas',g:'Uma película fina. Várias camadas trabalhando.',c:'Pergunte no Direct sobre a película que a HOPE usa.',cap:'Cada camada cumpre um papel: proteger a superfície, absorver o impacto, fixar na pintura.\n\nAs espessuras e a composição exata dependem do produto: peça os dados no Direct.'},
+C18:{g:'Seu acabamento, do jeito que saiu de fábrica.',c:'Peça seu orçamento pelo Direct.',cap:'Preserve o acabamento original. Peça seu orçamento pelo Direct.'},
+C19:{g:'O que olhar num trabalho de PPF bem feito?',c:'Quer ver o acabamento pessoalmente? Combine pelo Direct.',f:'Se você vai contratar PPF, olhe para isto.',cap:'Borda, encaixe, transparência, ausência de bolhas e de sujeira sob a película. Esses detalhes separam um trabalho caprichado de um trabalho comum.\n\nQuer ver pessoalmente? Combine pelo Direct e peça seu orçamento.'},
+C20:{t:'Vale investir em PPF? 3 perguntas antes de decidir',g:'Antes de pagar por PPF, responda estas 3 perguntas.',c:'Peça seu orçamento pelo Direct: mande modelo, ano e rotina.',f:'Antes de pagar por PPF, responda estas três perguntas.',cap:'Tem carro novo ou que você quer manter como novo? Roda muito em estrada ou cidade? Pretende vender com a pintura bem conservada?\n\nSe a resposta for sim para alguma, vale conversar. Peça seu orçamento pelo Direct com modelo, ano e rotina e a gente te diz com honestidade se faz sentido.'},
+C21:{t:'Como escolher uma película sem cair em promessa',g:'Os sinais de que uma oferta de PPF merece desconfiança.',c:'Quer comparar com um orçamento da HOPE? Mande no Direct.',cap:'Preço baixo demais, promessa de proteção total, falta de informação sobre o produto: o carrossel mostra o que perguntar antes de fechar com qualquer lugar.\n\nQuer comparar? Peça seu orçamento pelo Direct.'},
+C22:{t:'Estrada, viagem e rotina: o que o carro enfrenta',g:'Quanto o seu carro sofre numa viagem de fim de ano?',c:'Conte sua rotina no Direct e peça seu orçamento.',cap:'Rodovia, chuva, inseto, brita. Viagem é o melhor teste de uma pintura.\n\nConte sua rotina no Direct e a gente indica o que faz sentido. Peça seu orçamento pelo Direct.'},
+C23:{t:'Precisa ir até a loja? Avaliação antes da instalação',g:'Dá para começar sem sair de casa.',c:'Mande fotos e modelo no Direct e peça seu orçamento.',f:'Precisa ir até a loja? Nem sempre.',cap:'Mande fotos e o modelo do carro no Direct. A avaliação começa por aí, e a gente diz o que dá para fazer antes de você se deslocar.\n\nPeça seu orçamento pelo Direct.'},
+C24:{t:'Frontal ou Full: qual faz sentido pra você?',g:'Poucas perguntas dizem qual cobertura combina com você.',c:'Mande sua rotina no Direct e peça seu orçamento.',cap:'Rotina, tipo de estrada, quanto tempo pretende ficar com o carro: o carrossel mostra como cada resposta aponta para uma cobertura.\n\nMande sua rotina no Direct e peça seu orçamento.'},
+C25:{t:'PPF: como funciona o orçamento',g:'Sem tabela pronta. Com orçamento feito para o seu carro.',c:'Peça seu orçamento pelo Direct.',cap:'Cada carro tem um modelo, um ano e uma rotina. O orçamento da HOPE nasce disso, e não de uma tabela genérica.\n\nPeça seu orçamento pelo Direct.'},
+C26:{t:'Depois da aplicação: como cuidar da película',g:'Instalou o PPF? Faça (e não faça) isto.',c:'Dúvida sobre cuidados? Pergunte no Direct.',cap:'Os primeiros dias importam, e a rotina de lavagem também. O carrossel reúne os cuidados na ordem em que você vai precisar deles. Confirme sempre as orientações específicas da HOPE para o seu carro.'},
+C27:{t:'Preservação ao longo do uso',g:'O cuidado com o acabamento não termina na instalação.',c:'Quer conversar sobre preservação? Peça seu orçamento pelo Direct.',cap:'Preservar não é só aplicar uma vez: é cuidar do carro de um jeito que mantenha o acabamento.\n\nPeça seu orçamento pelo Direct.'},
+C28:{t:'Um projeto real, da chegada à entrega',g:'Acompanhe um carro de verdade do começo ao fim.',c:'Quer um projeto assim? Peça seu orçamento pelo Direct.',f:'Esse carro chegou assim. Veja como sai.',cap:'Chegada, avaliação, preparação, aplicação e entrega. Um projeto real, sem atalhos.\n\nQuer um projeto assim? Peça seu orçamento pelo Direct com modelo e ano.'},
+C29:{g:'Mandem as dúvidas. O instalador responde.',c:'Tem outra dúvida? Mande no Direct.',cap:'Vocês perguntaram. O instalador respondeu, sem enrolação e sem promessa que a película não cumpre.\n\nTem outra dúvida? Mande no Direct e peça seu orçamento.'},
+C30:{t:'Como contratar na HOPE: do Direct à instalação',g:'Contratar PPF sem complicação: o caminho todo.',c:'Comece pelo Direct. Peça seu orçamento.',cap:'Você chama no Direct, manda modelo e ano, recebe a avaliação e o orçamento, agenda a instalação.\n\nComece agora: peça seu orçamento pelo Direct.'}};
+function applyCria8(){if(!S.ui)S.ui={};if(S.ui.cria8===1)return false;let n=0;
+ S.contents.forEach(c=>{const r=CRIA8[c.id];if(!r)return;if(r.t)c.titulo=r.t;if(r.c)c.cta=r.c;if(r.cap)c.caption=r.cap;c.prod=c.prod||{};if(r.g)c.prod.gancho=r.g;
+  if(c.fmt==='Reel'&&c.prod.scenes&&c.prod.scenes[0]){if(r.g)c.prod.scenes[0][5]=r.g;if(r.f)c.prod.scenes[0][2]=r.f}
+  if(c.fmt==='Carrossel'&&c.prod.slides&&c.prod.slides[0]&&r.g)c.prod.slides[0][1]=r.g;
+  if(c.fmt==='Motion'&&c.prod.scenes&&c.prod.scenes[0]&&r.g&&c.prod.scenes[0].length>9)c.prod.scenes[0][9]=r.g;n++});
+ S.ui.cria8=1;return n}
+const load8=load;load=function(){const r=load8.apply(this,arguments);try{if(applyCria8())save()}catch(e){}return r};
+/* roteiros cena a cena dos Reels: [fala, texto na tela] das cenas 2 em diante (null = mantém) */
+const ROT8={
+C04:[['“PPF é uma película transparente que a gente aplica por cima da pintura. Ela não muda a cor. O pedrisco, o risco leve, a sujeira do dia a dia batem nela primeiro, não no verniz.”','“Transparente” · “Bate nela primeiro”'],['“Olha a amostra. Fina, transparente, acompanha a curva da peça. De longe, você nem vê. É isso que a gente quer: proteção que não aparece.”','“Amostra real”'],['“Agora a parte que quase ninguém conta: ela ajuda a reduzir o dano, não resolve tudo. Saber isso faz parte de decidir bem. Quer ver como fica no seu carro? Manda modelo e ano no Direct e peça seu orçamento.”','“Peça seu orçamento pelo Direct”']],
+C08:[['“A pintura nunca vai estar tão boa quanto agora. A cada semana entra pedra, lavagem, poeira. Proteger no começo é bem mais simples do que lidar com o dano depois.”','“No auge da pintura”'],['“Por cima, uma película transparente. Você continua vendo a cor de fábrica e o brilho. A diferença é quem recebe o desgaste.”','“Cor de fábrica visível”'],['“Carro novo é o melhor momento pra decidir. Manda modelo e ano no Direct e peça seu orçamento.”','“Peça seu orçamento pelo Direct”']],
+C09:[['“Este é o painel pintado. Aqui, a película aplicada. Repare na borda: dá para ver a pintura por baixo.”','“Borda da película”'],['“Água: escorre. Microfibra: o toque é liso. É assim que ela se comporta no dia a dia.”','“Gotas” · “Toque”'],['“Isso mostra como a película é. Não prova que nada vai acontecer, porque nenhuma proteção promete isso. Quer ver pessoalmente? Combine pelo Direct e peça seu orçamento.”','“Ela ajuda a reduzir, não elimina”']],
+C11:[['“Aqui na frente: capô, para-choque, faróis. É onde a pedrinha da estrada bate primeiro.”','“Frente”'],['“Nas laterais e atrás dos para-lamas, o que pega é lama, pedra e lavagem repetida.”','“Laterais” · “Partes baixas”'],['“Mas depende de você: onde roda, quanto roda, como lava. Conta sua rotina no Direct, a gente indica a área e você pede seu orçamento.”','“Conte sua rotina”']],
+C14:[['“Primeiro, lavagem e descontaminação. Película nenhuma assenta bem em superfície suja. Depois, o preparo das peças.”','“1 Limpeza” · “2 Preparo”'],['“Aplicamos peça por peça e acabamos as bordas com calma. É aqui que o trabalho se vê.”','“3 Aplicação” · “4 Bordas”'],['“No fim, inspeção e entrega. Quer entender como seria no seu carro? Manda modelo e ano no Direct e peça seu orçamento.”','“5 Inspeção” · “Peça seu orçamento pelo Direct”']],
+C19:[['“Primeiro, a borda. Tem que ficar rente, sem levantar. É ali que o acabamento se denuncia.”','“Borda”'],['“Depois, as curvas e os cantos. A película tem que acompanhar o formato sem dobra.”','“Curvas e cantos”'],['“Agora você sabe o que olhar. Vem ver o nosso trabalho pessoalmente: combina no Direct e peça seu orçamento.”','“Peça seu orçamento pelo Direct”']],
+C20:[['“Primeira: quanto você usa o carro? Quem roda todo dia acumula desgaste mais rápido.”','“1 Uso”'],['“Segunda: quanto tempo você pretende ficar com ele? Quem quer vender bem conservado pensa diferente.”','“2 Tempo”'],['“Terceira: o acabamento original importa pra você? Se importa, a conversa já começou.”','“3 Acabamento”'],['“Se respondeu sim para duas, vale conversar. Manda modelo, ano e rotina no Direct e peça seu orçamento.”','“Peça seu orçamento pelo Direct”']],
+C23:[['“A gente olha o estado da pintura: falhas, repintura, marcas. Isso muda o que dá pra fazer.”','“Estado da pintura”'],['“Pra começar pelo Direct, manda modelo, ano e fotos da frente, das laterais e dos detalhes. Foto com luz natural ajuda muito.”','“Fotos úteis”'],['“Só pedimos avaliação presencial quando ela faz diferença técnica. Manda no Direct e peça seu orçamento.”','“Direct: modelo, ano e fotos”']],
+C28:[['“Primeiro, avaliação: pintura, falhas, o que dá pra fazer e o que não dá.”','“Avaliação”'],['“Aí limpamos, preparamos e aplicamos, peça por peça.”','“Preparo” · “Aplicação”'],['“Na entrega, a gente orienta sobre os cuidados com a película.”','“Entrega”'],['“Quer um projeto assim? Manda modelo e ano no Direct e peça seu orçamento.”','“Peça seu orçamento pelo Direct”']],
+C29:[[null,null],[null,null],['[[Pergunta real]] “Tem outra dúvida? Manda no Direct e peça seu orçamento.”','“Pergunta 5” · “Direct”']]};
+function applyRot8(){if(S.ui.rot8===1)return false;S.contents.forEach(c=>{const r=ROT8[c.id];if(!r||!c.prod||!c.prod.scenes)return;r.forEach((x,i)=>{const s=c.prod.scenes[i+1];if(!s)return;if(x[0])s[2]=x[0];if(x[1])s[5]=x[1]})});S.ui.rot8=1;return true}
+const load9=load;load=function(){const r=load9.apply(this,arguments);try{if(applyRot8())save()}catch(e){}return r};
+/* carrosséis: [título, texto] por slide (null mantém). Capa: só o subtítulo. Marcadores [[CONFIRMAR]] mantidos. */
+const CAR8={
+C02:[[null,'Três danos que acontecem no dia a dia. E o que uma película muda em cada um.'],
+ ['Lasca de pedra: o dano que nasce na estrada','Uma pedrinha levantada pelo carro da frente parece nada. Na pintura, vira um ponto que só cresce com o tempo. Quase sempre bate na frente.'],
+ ['Risco fino: o que aparece só na luz forte','Lavagem, poeira, uma mão que encosta. Cada uma deixa uma marca mínima. Somadas, tiram o brilho que você pagou pra ter.'],
+ ['Inseto e resíduo: o que seca e marca','Ficou dias sobre o verniz? Pode deixar marca. Quanto mais tempo parado, mais difícil de sair sem esforço.'],
+ ['A película vira a primeira linha de frente','O PPF é transparente e fica por cima da pintura. O desgaste do dia a dia chega primeiro nele, não no verniz.'],
+ ['Sem exagero: ela ajuda a reduzir, não elimina','Impacto forte ainda pode causar dano. A gente conta o limite antes, porque decidir com clareza vale mais que prometer demais.'],
+ ['Qual desses você já viu no seu carro?','Manda no Direct com modelo e ano. A gente mostra onde faz sentido proteger. Peça seu orçamento pelo Direct.']],
+C07:[[null,'PPF e vitrificação não competem: cada uma faz um trabalho. Veja qual é o seu.'],
+ ['PPF: uma película física sobre a pintura','Transparente, aplicada peça por peça. Ela fica entre o mundo e o verniz, e recebe o impacto primeiro.'],
+ ['Vitrificação: um revestimento sobre a pintura','Líquido que forma uma camada fina. Foco em brilho e facilidade de limpeza. [[CONFIRMAR conforme o produto usado pela HOPE]]'],
+ ['Uma é barreira. A outra é acabamento','Película física protege contra desgaste. Revestimento fino cuida do brilho e da limpeza. São funções diferentes.'],
+ ['Nenhuma das duas faz o carro indestrutível','Saber o limite evita frustração. Conversa honesta primeiro, aplicação depois. [[CONFIRMAR com ficha técnica]]'],
+ ['Dá pra usar as duas juntas?','Em alguns casos, sim. Depende do carro e do uso. [[CONFIRMAR com a HOPE]]'],
+ ['Qual resolve o seu caso?','Manda modelo e ano no Direct e a HOPE indica o caminho que faz sentido. Peça seu orçamento pelo Direct.']],
+C10:[[null,'Duas coberturas. Uma decisão que muda o que fica protegido no seu carro.'],
+ ['Frontal: proteja onde a pedra bate primeiro','Foco nas áreas mais expostas na frente do carro, as que mais sofrem na estrada. [[CONFIRMAR peças]]'],
+ ['Full: o carro todo, sem ponto cego','Amplia a proteção para laterais, teto e traseira. Menos pontos expostos. [[CONFIRMAR peças]]'],
+ ['O que muda de um para o outro','Áreas cobertas, tempo de instalação e investimento. A HOPE passa tudo isso no seu orçamento. [[Tempo e valor: CONFIRMAR]]'],
+ ['Frontal faz sentido se…','Você roda muito em estrada e quer começar pelas áreas mais castigadas, com um passo menor.'],
+ ['Full faz sentido se…','Você quer o carro todo coberto e mais tranquilidade no longo prazo.'],
+ ['Qual combina com o seu carro?','Manda modelo, ano e rotina no Direct. A gente indica. Peça seu orçamento pelo Direct.']],
+C16:[[null,'Antes de você decidir, a gente conta o que a película não resolve.'],
+ ['Não impede todo impacto','Pedra grande ou pancada forte ainda podem causar dano. A película ajuda a reduzir. Reduzir não é eliminar.'],
+ ['Não conserta pintura já danificada','Se já tem falha, precisa ser avaliada antes. A película não esconde nem repara o que já aconteceu.'],
+ ['Não dispensa cuidado','Lavar certo e fazer manutenção continua importante pra ela durar. [[CONFIRMAR orientações do fabricante]]'],
+ ['Não apaga marca profunda','Marcas leves podem suavizar em alguns produtos. Profundas, não. [[CONFIRMAR conforme ficha]]'],
+ ['Saber o limite é decidir melhor','Avaliação honesta evita frustração. É assim que a HOPE trabalha.'],
+ ['Quer entender pro seu carro?','Manda modelo e ano no Direct. Peça seu orçamento pelo Direct.']],
+C21:[[null,'Cinco perguntas que valem mais que qualquer desconto. Use em qualquer orçamento.'],
+ ['1. Cobertura: o que está incluído?','Peça a lista de peças por escrito. “PPF completo” sem lista não diz nada.'],
+ ['2. Produto: qual película, de qual fabricante?','Pergunte a marca, a linha e a ficha técnica. Quem usa produto bom mostra. [[CONFIRMAR]]'],
+ ['3. Método: como e em quanto tempo?','Como é a instalação, quantos dias, onde o carro fica. Processo claro é sinal de seriedade.'],
+ ['4. Garantia: o que cobre, e por quanto tempo?','Peça por escrito: o que cobre, o que não cobre, condições. Garantia sem detalhe vira promessa. [[CONFIRMAR]]'],
+ ['5. Atendimento: quem avalia, instala e responde depois?','Saber com quem falar depois da aplicação importa tanto quanto a aplicação.'],
+ ['Compare lado a lado','Pegue dois orçamentos, responda as cinco perguntas e veja qual deixa menos coisa no ar.'],
+ ['Quer comparar com o da HOPE?','Manda modelo e ano no Direct. Peça seu orçamento pelo Direct e compare com calma.']],
+C24:[[null,'Três perfis de rotina. Veja em qual você se encaixa.'],
+ ['Você roda muito em estrada','A frente apanha mais: pedra, inseto, vento. A cobertura Frontal costuma ser um bom começo. [[CONFIRMAR]]'],
+ ['Você roda mais na cidade','Laterais e partes baixas aparecem mais: estacionamento, portas, lavagem. Vale avaliar a cobertura completa. [[CONFIRMAR]]'],
+ ['Você quer o carro todo protegido','A cobertura Full cobre mais áreas e deixa menos pontos expostos. [[CONFIRMAR peças]]'],
+ ['Três perguntas pra decidir','1. Onde você roda? 2. Quanto tempo vai ficar com o carro? 3. Quanto importa o acabamento original?'],
+ ['Quem confirma é a avaliação','A HOPE avalia o seu carro e confirma a indicação antes de qualquer decisão.'],
+ ['Qual é a sua rotina?','Manda modelo, ano e rotina no Direct. Peça seu orçamento pelo Direct.']],
+C26:[[null,'O que fazer (e o que evitar) pra película e o acabamento durarem mais.'],
+ ['1. Respeite o tempo de cura','Esperar o prazo certo antes da primeira lavagem é parte do resultado. [[CONFIRMAR prazo do produto]]'],
+ ['2. Lave com cuidado','Lavagem manual, produto adequado e pano macio. Pressão e atrito demais são inimigos. [[CONFIRMAR]]'],
+ ['3. Tire resíduo logo','Inseto, resina e sujeira seca saem mais fácil se não ficarem dias. Retire com calma, sem raspar.'],
+ ['4. Fuja de abrasivos','Escova dura, esponja áspera e produto agressivo marcam. Se não é indicado pra película, não use.'],
+ ['5. Volte para revisar','Uma revisão periódica enxerga o que passa despercebido. [[CONFIRMAR]]'],
+ ['Ficou com dúvida de cuidado?','Pergunta no Direct. A gente orienta. Peça seu orçamento pelo Direct.']],
+C30:[[null,'Cinco passos. Sem enrolação, sem surpresa.'],
+ ['1. Chame no Direct','Manda modelo, ano e o que te preocupa. É só isso pra começar.'],
+ ['2. Receba a proposta','Frontal ou Full, com o que está incluído explicado por escrito.'],
+ ['3. Avaliação, se precisar','Presencial só quando há necessidade técnica. Se não precisa, não complicamos.'],
+ ['4. Formalize o contrato','Escopo, condições e garantia no papel, antes de qualquer aplicação. [[CONFIRMAR]]'],
+ ['5. Reserve a data','Escolha o dia da instalação e leve o carro. A gente cuida do resto.'],
+ ['Pronto para começar?','Manda modelo e ano no Direct. Peça seu orçamento pelo Direct.']]};
+function applyCar8(){if(S.ui.car8===1)return false;S.contents.forEach(c=>{const r=CAR8[c.id];if(!r||!c.prod||!c.prod.slides)return;r.forEach((x,i)=>{const s=c.prod.slides[i];if(!s)return;if(x[0])s[1]=x[0];if(x[1])s[2]=x[1]})});S.ui.car8=1;return true}
+const load10=load;load=function(){const r=load10.apply(this,arguments);try{if(applyCar8())save()}catch(e){}return r};
+/* Motions: texto na tela (índice 9) por cena; Stories: texto do quadro. Sem preço, sem número inventado. */
+const MOT8={
+C01:['Uma película que apanha no lugar da sua pintura.','PPF: película transparente sobre a pintura','Fica na frente do verniz, não no lugar dele','Frente, laterais, teto: depende da cobertura','Peça seu orçamento pelo Direct: modelo e ano'],
+C06:['Toque no carro: veja o que está protegido.','Fica sobre o verniz, na superfície','Bem aplicada, quase invisível','Peça seu orçamento pelo Direct'],
+C12:['Arranhão leve que some? Calma, vamos explicar.','Calor: o material reage','Marcas leves suavizam','Depende do produto. Não vale para marcas profundas. [[CONFIRMAR]]','Pergunte no Direct se a película da HOPE tem isso'],
+C13:['Protegido. E ninguém percebe.','Só na borda, só de perto','No dia a dia, é o carro que você escolheu','Peça seu orçamento pelo Direct'],
+C17:['Uma película fina. Várias camadas trabalhando.','Camadas','Superfície · corpo · adesivo [[CONFIRMAR]]','Juntas, formam a proteção','Pergunte no Direct sobre a película da HOPE'],
+C22:['Quanto o seu carro sofre numa viagem de fim de ano?','Lavagens','Poeira e chuva','A película recebe o desgaste primeiro','Conte sua rotina no Direct e peça seu orçamento'],
+C27:['O cuidado com o acabamento não termina na instalação.','Com o uso','Com cuidado','Peça seu orçamento pelo Direct']};
+const ST8={
+ST01:'Figurinha de pergunta: “O que você já ouviu sobre PPF?” Responda a melhor no próximo Reel.',
+ST02:'15 s na bancada: amostra, microfibra e lanterna. Texto: “O PPF de perto. Quer ver o resto? Segue a gente.”',
+ST03:'“Qual cobertura faz sentido pro seu carro?” Botão de mensagem: mande modelo e ano e peça seu orçamento pelo Direct.',
+ST04:'Enquete: “Onde a pedra mais bate no seu carro?” Frente · Laterais · Teto. Resultado vira o Reel de áreas expostas.',
+ST05:'Carro novo na bancada, luz rasante. Texto: “Ele nunca vai estar tão bom quanto agora.” Peça seu orçamento pelo Direct.',
+ST06:'Quiz: “PPF ou vitrificação: qual protege de lasca de pedra?” Resposta no carrossel do feed.',
+ST07:'Figurinha de pergunta: “O que te impede de decidir sobre o PPF?” Todas as respostas viram conteúdo.',
+ST08:'Enquete: “O que pesa mais na sua decisão?” Aparência · Risco · Prazo.',
+ST09:'Preparo de um carro, sem identificar o cliente. Texto: “O que ninguém vê antes da película.”',
+ST10:'Quiz: “Mito ou verdade: PPF deixa o carro indestrutível?” Resposta: mito. Ajuda a reduzir, não elimina.',
+ST11:'Enquete: “Frente ou carro todo?” Quem votar “não sei” recebe a conversa pelo Direct.',
+ST12:'Macro de borda e curva em carro autorizado. Texto: “O detalhe que denuncia (ou esconde) uma aplicação.”',
+ST13:'Figurinha de pergunta: “Qual a sua dúvida sobre cobertura?” Respostas viram carrossel.',
+ST14:'“Mande 4 fotos do carro e a HOPE indica o caminho.” Botão de mensagem: peça seu orçamento pelo Direct.',
+ST15:'Enquete: “Quanto tempo você deixaria o carro na oficina?” Ajuda a montar a agenda.',
+ST16:'Entrega e orientações de cuidado, sem identificar o cliente. Texto: “O trabalho não acaba na entrega.”',
+ST17:'Figurinha: “Pergunte ao instalador.” As melhores respostas saem no Reel do dia 28/01.',
+ST18:'“Como contratar na HOPE: 5 passos.” Deslize e peça seu orçamento pelo Direct.'};
+function applyMot8(){if(S.ui.mot8===1)return false;S.contents.forEach(c=>{const r=MOT8[c.id];if(!r||!c.prod||!c.prod.scenes)return;r.forEach((t,i)=>{const s=c.prod.scenes[i];if(s&&s.length>9)s[9]=t});c.prod.gancho=r[0]});
+ (S.stories||[]).forEach(s=>{if(ST8[s.id])s.texto=ST8[s.id]});S.ui.mot8=1;return true}
+const load11=load;load=function(){const r=load11.apply(this,arguments);try{if(applyMot8())save()}catch(e){}return r};
