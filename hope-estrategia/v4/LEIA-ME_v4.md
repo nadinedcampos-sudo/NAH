@@ -1,6 +1,6 @@
 # HOPE Central Estratégica v4
 
-Arquivo único: `HOPE_v6.9_FINAL.html`, na raiz do repositório. Abra no navegador. Os dados ficam só neste navegador (exporte o backup em Configurações).
+Arquivo único: `HOPE_v6.10_FINAL.html`, na raiz do repositório. Abra no navegador. Os dados ficam só neste navegador (exporte o backup em Configurações).
 
 ## O que mudou
 - 10 ambientes, no máximo 3 abas cada (antes: dezenas de abas). Nada de conteúdo foi removido: virou seção dentro das abas.
