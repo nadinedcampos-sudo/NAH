@@ -511,3 +511,4 @@ input,select,textarea{font-size:16px!important}
 /* etapas da ficha usam a mesma classe da fita de cenas: aqui voltam a ser texto normal */
 .mstrip:has(>.ms){display:grid;overflow:visible}.mstrip .ms span{position:static;background:none;color:inherit;padding:0;font-size:1rem}
 @media(max-width:700px){.kanban.pd{grid-auto-flow:row}.kanban.pd .kcol{min-height:0}.kanban.pd .kcol:first-child{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.cmact{min-width:0}.cmact>*{min-width:0}.cmb{display:flex;flex-wrap:wrap;gap:8px}.cmb .btn{flex:1 1 auto}}
