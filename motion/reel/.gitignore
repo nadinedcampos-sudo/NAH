@@ -1,0 +1,10 @@
+node_modules/
+__pycache__/
+plates/
+ppf/blender/model/
+*.wav
+# de out/ só entram as entregas
+out/ppf/*
+!out/ppf/final.mp4
+!out/ppf/poster_9x16.png
+!out/ppf/previa_quadros.jpg
