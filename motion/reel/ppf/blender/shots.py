@@ -128,7 +128,7 @@ def pose(shot,S,p,u):
         aim(S['top'],(.05+.75*p,-.9,3.0),(.6,-1.5,.7)); strength(S['top'],11); strength(S['L'],5); S['hl'].inputs['Emission Strength'].default_value=0
         look(cam,lp((1.25,-2.62,1.36),(1.02,-2.30,1.36),p),lp((.78,-1.75,.80),(.66,-1.52,.82),p),62,roll=lp(-.30,-.16,p),fstop=4.5,focus=lp(1.05,1.0,p))
     if shot=='C':
-        pp=min(1,p/.94); f=lp(-1.74,-.42,.45*pp+.55*sm(pp)); lay(S,f); aim(S['top'],(-.5+.9*p,-.6,3.0),(0,-1.5,.7)); strength(S['L'],6); S['hl'].inputs['Emission Strength'].default_value=13
+        pp=min(1,p/.94); f=lp(-1.74,-.42,.45*pp+.55*sm(pp)); lay(S,f); aim(S['top'],(-.5+.9*p,-.6,3.0),(0,-1.5,.7)); strength(S['L'],6); strength(S['R'],0); S['hl'].inputs['Emission Strength'].default_value=13   # R apagada: na película ela desenhava um gancho
         look(cam,lp((1.0,-3.42,1.50),(.70,-3.30,1.56),sm(p)),lp((.30,-1.86,.72),(.20,-1.84,.72),sm(p)),50)
     if shot=='D':
         sh=1-sm((u-21.4)/1.0); g=.17*sh; Z={'chapa':-g*1.2,'pint':0,'vern':g,'film':2*g+.60*(1-ease((u-16.7)/2.4))}

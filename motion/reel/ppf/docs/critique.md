@@ -24,3 +24,20 @@ Veredito: outra rodada.
 
 Som: 17 de 18 batidas a menos de 20 ms do áudio (mediana 3,8 ms). A exceção é o tempo 0, 21 ms, início do arquivo. -14,0 LUFS, pico -1,2 dBTP.
 Veredito: outra rodada, com todos os quadros 3D definitivos.
+
+## Rodada 3
+Feita sobre o vídeo codificado, com todos os quadros 3D definitivos.
+
+| gancho | leitura | movimento | variedade | marca | som | mín. |
+|--|--|--|--|--|--|--|
+| 8 | 8 | 8 | 9 | 8 | 9 | 8 |
+
+1. [13, cena C] O reflexo de uma luz na película formava um gancho parecido com o logo da Nike. Luz apagada e cena renderizada de novo.
+2. [17-23] O pontilhado de marcas na película cintila um pouco na parte de cima. Mantido: mostra o desgaste ficando na película.
+3. [27-32] O carro fica parado e só a câmera se aproxima. Mantido, e a chamada foi adiantada em 0,4 s: o cartão fica completo por cerca de 1,5 s.
+
+Maior intervalo sem novidade na tela: 2 s (tempos 2 a 5,2, com a luz em movimento).
+Som final: 16 de 18 batidas a menos de 20 ms (mediana 4,2 ms). As exceções são o tempo 0 e o toque da chamada, no 28.
+Som medido, não ouvido: vale ouvir uma vez antes de publicar.
+
+Veredito: pronto.

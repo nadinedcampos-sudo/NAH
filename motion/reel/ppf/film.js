@@ -26,7 +26,7 @@ const HITS = [
   [22, 'camadas encostam', 'thud', { gain: 0.42 }],
   [23, 'carro', 'impact', { gain: 0.42 }],
   [27, 'HOPE', 'impact+bell', { pitch: 'C6', gain: 0.5 }],
-  [28.5, 'CTA', 'tick'],
+  [28, 'CTA', 'tick'],
 ];
 
 // linha de texto que sobe por trás de uma máscara, glifo a glifo; sai pelo mesmo caminho
@@ -107,9 +107,9 @@ function fim(ctx, u, t, IMG) {
     line(ctx, 'HOPE', W / 2, 500, 196, C.ivory, u, 26.3, 99, { w: 600, track: 0.09, step: 0.06, align: 'center' });
     line(ctx, 'AUTODETAIL', W / 2, 574, 46, C.champ, u, 26.9, 99, { w: 500, track: 0.40, step: 0.03, align: 'center' });
   }
-  line(ctx, 'Peça seu orçamento', W / 2, 766, 82, C.ivory, u, 28.4, 99, { track: -0.022, step: 0.012, align: 'center' });
-  line(ctx, 'pelo Direct.', W / 2, 862, 82, C.ivory, u, 28.65, 99, { track: -0.022, step: 0.012, align: 'center' });
-  line(ctx, 'Envie modelo e ano do carro', W / 2, 1576, 60, C.ivory, u, 29.4, 99, { track: -0.008, step: 0.008, align: 'center' });
+  line(ctx, 'Peça seu orçamento', W / 2, 766, 82, C.ivory, u, 27.75, 99, { track: -0.022, step: 0.012, align: 'center' });
+  line(ctx, 'pelo Direct.', W / 2, 862, 82, C.ivory, u, 28, 99, { track: -0.022, step: 0.012, align: 'center' });
+  line(ctx, 'Envie modelo e ano do carro', W / 2, 1576, 60, C.ivory, u, 28.7, 99, { track: -0.008, step: 0.008, align: 'center' });
 }
 
 // grão fino depois do borrão de movimento: tira o degradê em faixas dos pretos

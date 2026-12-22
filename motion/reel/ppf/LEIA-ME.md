@@ -29,3 +29,4 @@ Nada aqui publica no Instagram nem ativa anúncio.
 3. `python3 ppf/blender/prep.py plates ppf/plates` (precisa de ffmpeg)
 4. `MOTION_REEL_SKILL=<skill> uv run ppf/audio/score.py`
 5. `node <skill>/scripts/render.mjs --film ppf --format 9x16 --fps 30 --hits`, depois `--video-only`, `sfx.mjs ppf` e `mix.mjs ppf`
+6. Para um arquivo mais leve, sem perda visível: `ffmpeg -i out/ppf/final.mp4 -c:v libx264 -crf 19 -pix_fmt yuv420p -c:a copy -movflags +faststart leve.mp4`
